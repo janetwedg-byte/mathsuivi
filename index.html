@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>MathSuivi</title>
+<style>
+  body {
+    font-family: Arial, sans serif;
+    background-color: #faf7f0;
+    background-image: linear-gradient(rgba(250, 247, 240, 0.78), rgba(250, 247, 240, 0.78)), url("Assitant_image.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #3a3344;
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+  }
+  h1 {
+    color: #000000;
+  }
+  P {
+    color: #4f475c;
+  }
+  button {
+    background-color: #8a7bab;
+    color: #fffdf7;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #74679a;
+  }
+  .carte {
+    background-color: rgba(255, 253, 247, 0.92);
+    border-radius: 12px;
+    padding-top: 20px;
+    margin-top: 24px;
+  }
+  input {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #b9aed0;
+    border-radius: 8px solid
+  }
+</style>
+</head>
+<body>
+  <h1>MathSuivi</h1>
+  <p>Suivi individuel en mathématiques : 6e, 3e, terminale.</p>
+  <button>Espace élève</button>
+  <button>Espace enseignant</button>
+  <button>Espace administration</button>
+  <div class="carte">
+    <h2> Exercice - 3e</h2>
+    <p>Résous l'équation : <strong>3x - 5 = 16</strong></p>
+    <input id="reponse" placeholder="Ta réponse">
+    <button onclick="verifier()"> Vérifier</button>
+    <p id="message"></p>
+  </div>
+  <script>
+    function verifier() {
+      let saisie = document.getElementById("reponse").value;
+      let message = document.getElementById("message");
+
+      if (saisie.trim() === "7") {
+        message.textContent = "Bravo, c'est juste! 3x=21, donc x = 7.";
+        message.style.color = "#2f7a4f";
+      } else {
+        message.textContent = "Pas encore. Commence par ajouter 5 des deux côtés.";
+        message.style.color = "#a33b3b";
+      }
+    }
+</script>
+</body>
+</html>
