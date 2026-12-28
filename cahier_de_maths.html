@@ -47,7 +47,9 @@ main{padding:28px 0 72px}
 <style>
 #jeu .cahier{border-top-width:2px;margin-top:14px;padding-top:24px;padding-bottom:28px;min-height:420px}
 #en{font-size:clamp(20px,4.4vw,28px);line-height:1.35;font-weight:700;background:var(--bg);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-#op{display:grid;gap:10px;margin:22px 0;max-width:620px}#op button{text-align:left;font-size:18px;min-height:52px;color:var(--ink)}#op button[aria-pressed=true]{background:var(--bleu);color:var(--sur);border-color:var(--bleu)}.consigne{margin:14px 0 4px;font-size:16px;color:var(--bleu)}
+#op{display:grid;gap:10px;margin:22px 0;max-width:620px}#op button{text-align:left;font-size:18px;min-height:52px;color:var(--ink)}#op button[aria-pressed=true]{background:var(--bleu);color:var(--sur);border-color:var(--bleu)}.consigne{margin:14px 0 4px;font-size:16px;color:var(--bleu)}.etat{margin:12px 0 0;font-weight:700;color:var(--bleu)}
+#puces{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}#puces button{min-height:34px;min-width:38px;padding:2px 6px;font-size:14px}#puces button.fait{background:#e3ecfa}#puces button[aria-current]{outline:3px solid var(--rouge)}
+.corr td{vertical-align:top}.corr .ok{color:#1f7a3f;font-weight:700}.corr .ko{color:var(--rouge);font-weight:700}
 #sai{margin:22px 0}#rep{font-size:22px;width:230px;height:56px}#sai .t{min-width:48px;font-size:20px}
 #fb{background:var(--bg);border:2px solid var(--trait);padding:12px 16px;margin-top:16px;max-width:660px}#fb.o{border-color:var(--bleu)}#fb.f{border-color:var(--rouge)}#fb p{margin:4px 0}
 .act{margin-top:16px}#pg{height:6px;background:var(--trait);margin-top:10px}#pg i{display:block;height:6px;background:var(--rouge)}
@@ -88,11 +90,14 @@ main{padding:28px 0 72px}
  <details id="geoAide"><summary>ℹ️ À quoi sert chaque outil ?</summary><ul id="geoAideL"></ul></details>
  <svg id="geoSvg" role="img" aria-label="Espace de construction, quadrillage de 1 cm"></svg>
  <p id="geoSt" role="status"></p>
- <div id="geoNomB" hidden><label for="geoNom" id="geoNomT">Nom :</label> <input id="geoNom" maxlength="5" autocomplete="off" autocapitalize="characters"><button type="button" data-ins="Δ" tabindex="-1">Δ</button><button type="button" data-ins="′" tabindex="-1">′</button><button type="button" id="geoNomOk">OK</button></div>
- <div class="r" id="geoV" hidden><button class="p" id="geoOk" type="button">Rendre ma figure</button></div>
+ <div id="geoNomB" hidden><label for="geoNom" id="geoNomT">Nom :</label> <input id="geoNom" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" data-ins="(" tabindex="-1">(</button><button type="button" data-ins=")" tabindex="-1">)</button><button type="button" data-ins="[" tabindex="-1">[</button><button type="button" data-ins="]" tabindex="-1">]</button><button type="button" data-ins="Δ" tabindex="-1">Δ</button><button type="button" data-ins="′" tabindex="-1">′</button><button type="button" id="geoNomOk">OK</button></div>
+ <div class="r" id="geoV" hidden><button class="p" id="geoOk" type="button">Enregistrer ma figure</button></div>
 </div>
 <div id="fb" role="status" hidden></div>
-<div class="r act"><button id="nsp">Je ne sais pas</button><button id="stop">Arrêter</button></div></div></div></section>
+<p id="etat" class="etat" role="status"></p>
+<div class="r act"><button id="prec" type="button">← Question précédente</button><button id="suiv" type="button">Question suivante →</button><button id="nsp" type="button">Je ne sais pas</button></div>
+<div id="puces" aria-label="Aller à une question"></div>
+<div class="r act"><button class="p" id="rendre" type="button">Rendre le devoir</button><button id="stop" type="button">Arrêter (je reprendrai plus tard)</button></div></div></div></section>
 <section id="v-fin" hidden></section>
 <section id="v-bilan" hidden></section>
 <section id="v-prof" hidden>
@@ -970,53 +975,90 @@ const pret=()=>{if(moi.code)return true;$('codeM').className='ko';$('codeM').tex
 $('chs').onclick=e=>{const b=e.target.closest('.ch');if(b&&pret()){const x=CH.find(x=>x.cl===moi.cl&&x.n==b.dataset.n);lancer('chapitre',x.q,`Chapitre ${x.n} : ${x.t}`)}};
 $('test').onclick=()=>{if(!pret())return;const n={};mes().forEach(t=>{if(t.contexte==='test')n[t.code_exercice]=(n[t.code_exercice]||0)+1});
  lancer('test',CH.filter(x=>x.cl===moi.cl&&x.n<=+$('jusq').value).map(x=>{const c=x.q.filter(q=>q.kind!=='construction');return c.reduce((a,b)=>(n[b.code]||0)<(n[a.code]||0)?b:a)}),'Test '+CL[moi.cl])};
-/* ---- séance ---- */
-function lancer(ctx,qs,titre){if(!qs.length)return;voir('jeu');S={ctx,qs,titre,i:0,res:[]};poser()}
+/* ---- séance : un devoir qu'on parcourt librement, puis qu'on rend ; la correction vient à la fin ---- */
+const BR=lire('br',{})||{};const cleBr=()=>moi.code+'|'+S.ctx+'|'+S.titre;
+function lancer(ctx,qs,titre){if(!qs.length)return;voir('jeu');const n=qs.length;
+ S={ctx,qs,titre,i:0,rep:Array(n).fill(null),temps:Array(n).fill(0),refs:Array(n).fill(0),ops:Array(n).fill(null),confirme:0};
+ const b=BR[cleBr()];let repris=false;if(b&&b.codes.join()===qs.map(q=>q.code).join()){Object.assign(S,{rep:b.rep,temps:b.temps,refs:b.refs,ops:b.ops,i:b.i||0});repris=true}
+ poser();if(repris)etat("Tu reprends ton devoir là où tu l'avais laissé.")}
+function sauverBr(){BR[cleBr()]={codes:S.qs.map(q=>q.code),rep:S.rep,temps:S.temps,refs:S.refs,ops:S.ops,i:S.i};garder('br',BR)}
 const ecoule=()=>S.cum+(S.t0?performance.now()-S.t0:0);
 document.addEventListener('visibilitychange',()=>{if(!S||S.fini)return;if(document.hidden){S.cum=ecoule();S.t0=0}else S.t0=performance.now()});
-const chrono=()=>{S.cum=0;S.t0=performance.now();clearInterval(tic);const f=()=>{if(S)$('chrono').textContent=Math.floor(ecoule()/1000)+' s'};f();tic=setInterval(f,500)};
-function poser(){const q=S.q=S.qs[S.i];S.fini=false;S.essai=0;S.ind=0;S.ref=0;$('refo').hidden=true;$('pcqB').textContent='🤔 Je ne comprends pas la question';
- $('jT').textContent=S.titre;$('jN').textContent=`Question ${S.i+1} sur ${S.qs.length}`;$('pg').firstChild.style.width=100*S.i/S.qs.length+'%';
+const chrono=()=>{S.cum=S.temps[S.i]||0;S.t0=performance.now();clearInterval(tic);const f=()=>{if(S&&!S.fini)$('chrono').textContent=Math.floor(ecoule()/1000)+' s'};f();tic=setInterval(f,500)};
+const etat=t=>{$('etat').textContent=t||''};
+const repondues=()=>S.rep.filter(Boolean).length;
+function poser(){const q=S.q=S.qs[S.i],r=S.rep[S.i],n=S.qs.length;S.fini=false;S.ref=S.refs[S.i];$('refo').hidden=true;$('pcqB').textContent='🤔 Je ne comprends pas la question';
+ $('jT').textContent=S.titre;$('jN').textContent=`Question ${S.i+1} sur ${n}`;$('pg').firstChild.style.width=100*repondues()/n+'%';
  $('jC').innerHTML=`<span class="rub">${E(q.rub)}</span>${E(q.comp)}`;$('en').textContent=q.en;
- $('op').hidden=!q.qcm;$('sai').hidden=q.qcm||q.kind==='construction';$('rep').value='';$('fb').hidden=true;
+ $('op').hidden=!q.qcm;$('sai').hidden=q.qcm||q.kind==='construction';$('fb').hidden=true;
+ $('rep').value=r&&r.a!=null&&!q.qcm?r.a:'';
  document.querySelectorAll('#sai .t').forEach(b=>b.hidden=q.kind!=='nombre');$('rep').setAttribute('inputmode',q.kind==='nombre'?'decimal':'text');$('rep').placeholder=q.kind==='texte'?'Écris un mot':'';
- if(q.qcm){const o=[q.r,...q.er.map(e=>e[0])];for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}S.op=o;S.choix=null;$('op').innerHTML=o.map((x,i)=>`<button data-i="${i}" aria-pressed="false">${E(x)}</button>`).join('')}
- $('opV').hidden=true;const cs=consigne(q);$('consigne').hidden=!cs;$('consigne').textContent=cs;
- GEO.preparer(q);
- boutons();chrono();$('en').focus({preventScroll:true})}
-function boutons(){const f=S.fini;$('nsp').hidden=f;$('geoOk').disabled=f;
- document.querySelectorAll('#op button,#sai button,#rep').forEach(b=>{if(f)b.disabled=true;else if(!b.classList.contains('faux'))b.disabled=false})}
+ S.choix=null;if(q.qcm){if(!S.ops[S.i]){const o=[q.r,...q.er.map(e=>e[0])];for(let i=o.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[o[i],o[k]]=[o[k],o[i]]}S.ops[S.i]=o}
+  const o=S.ops[S.i];if(r&&r.a!=null)S.choix=o.indexOf(r.a);$('op').innerHTML=o.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===S.choix}">${E(x)}</button>`).join('')}
+ $('opV').hidden=S.choix==null;const cs=consigne(q);$('consigne').hidden=!cs;$('consigne').textContent=cs;
+ GEO.preparer(q,r&&r.fig);
+ etat(r?(r.nsp?'Tu as répondu « Je ne sais pas ». Tu peux encore répondre.':'✔ Réponse enregistrée. Tu peux encore la changer.'):'');
+ $('prec').disabled=S.i===0;$('suiv').textContent=S.i+1<n?'Question suivante →':'Fin des questions';$('suiv').disabled=S.i+1>=n;
+ $('puces').innerHTML=S.qs.map((x,i)=>`<button type="button" data-i="${i}" class="${S.rep[i]?'fait':''}" ${i===S.i?'aria-current="step"':''} title="Question ${i+1}${S.rep[i]?' (répondue)':''}">${i+1}</button>`).join('');
+ $('rendre').textContent=`Rendre le devoir (${repondues()}/${n} réponses)`;S.confirme=0;
+ chrono();$('en').focus({preventScroll:true})}
+function boutons(){}
 const date=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
 let serie=0;
-function noter(a,nsp,jug,fig){const q=S.q,[r,ty]=nsp?['faux','']:(jug||juger(q,a)),k=moi.code+'|'+q.code;
- const t={id_trace:moi.code+'-'+Date.now().toString(36)+(serie++).toString(36),code_eleve:moi.code,code_exercice:q.code,reponse_donnee:nsp?'':a,resultat:r,type_erreur:ty,numero_essai:mes().filter(x=>x.code_exercice===q.code&&x.contexte===S.ctx).length+1,indices_vus:S.ind,correction_ouverte:VU[k]?'oui':'non',temps_reponse_s:Math.max(1,Math.round(ecoule()/1000)),je_ne_sais_pas:nsp?'oui':'non',date_heure:date(),contexte:S.ctx,classe:CL[q.ch.cl],chapitre:q.ch.t,competence:q.comp,niveau:q.niv,rubrique:q.rub,enonce:q.en,bonne_reponse:q.r,figure:fig||'',reformulation_vue:S.ref?'oui':'non'};
- T.push(t);garder('traces',T.map(arr));S.essai++;if(S.essai===1)S.res.push({q,ok:r==='juste',a:nsp?'Je ne sais pas':a});return t}
+function noter(q,i,a,nsp,jug,fig){const [r,ty]=nsp?['faux','']:(jug||juger(q,a));
+ const t={id_trace:moi.code+'-'+Date.now().toString(36)+(serie++).toString(36),code_eleve:moi.code,code_exercice:q.code,reponse_donnee:nsp?'':a,resultat:r,type_erreur:ty,numero_essai:mes().filter(x=>x.code_exercice===q.code&&x.contexte===S.ctx).length+1,indices_vus:0,correction_ouverte:'non',temps_reponse_s:Math.max(1,Math.round((S.temps[i]||0)/1000)),je_ne_sais_pas:nsp?'oui':'non',date_heure:date(),contexte:S.ctx,classe:CL[q.ch.cl],chapitre:q.ch.t,competence:q.comp,niveau:q.niv,rubrique:q.rub,enonce:q.en,bonne_reponse:q.r,figure:fig||'',reformulation_vue:S.refs[i]?'oui':'non'};
+ T.push(t);return t}
 function dire(h,k){$('fb').hidden=false;$('fb').className=k||'';$('fb').innerHTML=h}
-const aide=ty=>TY[ty]?`<p><b>🔍 ${E(TY[ty].nom)}</b></p><p>📏 ${E(TY[ty].regle)}</p><p>💡 ${E(TY[ty].astuce)}</p>`:'';
-function repondre(a,nsp,bt,jug,fig){if(!S||S.fini)return;noter(a,nsp,jug,fig);S.fini=true;suivant()}
-function suivant(){S.vuCor=false;if(++S.i<S.qs.length)poser();else fin()}
-$('op').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.choix=+b.dataset.i;$('op').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('opV').hidden=false};
-$('opOk').onclick=()=>{if(S&&S.choix!=null)repondre(S.op[S.choix])};
 /* Les élèves écrivent souvent l'unité (« 1250 m ») : on la retire si le reste est bien un nombre. */
 const UNITES=/\s*(?:mm|cm|dm|km|m²|m2|m|kg|g|l|f|fcfa|francs?|°c|°|degrés?|%|s|min|h|ans?|u\.?\s?a\.?|unités? d'aire|élèves?|habitants?)\.?$/i;
 const sansUnite=a=>{const b=a.replace(UNITES,'').trim();return b&&val(b)!==null?b:a};
 function consigne(q){if(q.kind==='nombre'){const m=q.en.match(/,\s*en\s+([^ ?.,]+(?:\s?²)?)\s*\?/),u=m?m[1]:'';
   return u?`✏️ Écris seulement le nombre, sans l'unité : par exemple « 25 » et non « 25 ${u} ».`:'✏️ Écris seulement un nombre, par exemple 12, −4, 3,5 ou 5/7.'}
- if(q.kind==='texte')return"✏️ Écris seulement le mot (ou les mots) qui manque(nt).";if(q.kind==='qcm')return"✏️ Choisis une réponse, puis clique sur « Valider ma réponse ».";
- if(q.kind==='construction')return"✏️ Fais la figure, puis clique sur « Rendre ma figure ».";return''}
-$('sai').onsubmit=e=>{e.preventDefault();const a=$('rep').value.trim(),q=S.q;
- if(q.kind==='texte'){if(!a){dire('<p class="ko">Écris ta réponse.</p>');return}repondre(a);return}
- const b=sansUnite(a);if(val(b)===null){dire('<p class="ko">Écris seulement un nombre, sans unité : par exemple 12, −4, 3,5 ou 5/7.</p>');return}repondre(net(b))};
+ if(q.kind==='texte')return"✏️ Écris seulement le mot (ou les mots) qui manque(nt), puis « Valider ».";if(q.kind==='qcm')return"✏️ Choisis une réponse, puis clique sur « Valider ma réponse ».";
+ if(q.kind==='construction')return"✏️ Fais la figure, puis clique sur « Enregistrer ma figure ».";return''}
+// Lit la saisie de la question affichée ; renvoie null si elle n'est pas valable.
+function saisie(q){const a=$('rep').value.trim();if(!a)return'';if(q.kind==='texte')return a;const b=sansUnite(a);return val(b)===null?null:net(b)}
+// Garde le brouillon de la question affichée avant de la quitter.
+function quitter(){const q=S.q,i=S.i;S.temps[i]=ecoule();S.refs[i]=S.refs[i]||S.ref;
+ if(q.kind==='construction'){const e=GEO.etat();if(e.O.length||e.P.some(p=>p.vis||p.n))S.rep[i]={fig:e};else if(S.rep[i]&&S.rep[i].fig)S.rep[i]=null}
+ else if(q.qcm){if(S.choix!=null)S.rep[i]={a:S.ops[i][S.choix]}}
+ else{const a=saisie(q);if(a===null){dire('<p class="ko">Écris seulement un nombre, sans unité : par exemple 12, −4, 3,5 ou 5/7.</p>');return false}if(a)S.rep[i]={a};else if(S.rep[i]&&!S.rep[i].nsp)S.rep[i]=null}
+ sauverBr();return true}
+function aller(k,garderBrouillon=true){if(garderBrouillon&&!quitter())return;sauverBr();
+ if(k>=S.qs.length){S.i=S.qs.length-1;poser();etat("C'était la dernière question. Vérifie tes réponses, puis clique sur « Rendre le devoir ».");return}
+ S.i=Math.max(0,k);poser()}
+function enregistrer(r){S.temps[S.i]=ecoule();S.refs[S.i]=S.refs[S.i]||S.ref;S.rep[S.i]=r;aller(S.i+1,false)}
+$('op').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.choix=+b.dataset.i;$('op').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('opV').hidden=false};
+$('opOk').onclick=()=>{if(S&&S.choix!=null)enregistrer({a:S.ops[S.i][S.choix]})};
+$('sai').onsubmit=e=>{e.preventDefault();const a=saisie(S.q);
+ if(a===''){dire('<p class="ko">Écris ta réponse, ou clique sur « Je ne sais pas ».</p>');return}
+ if(a===null){dire('<p class="ko">Écris seulement un nombre, sans unité : par exemple 12, −4, 3,5 ou 5/7.</p>');return}enregistrer({a})};
 document.querySelectorAll('#sai .t').forEach(b=>b.onclick=()=>{const r=$('rep'),p=r.selectionStart==null?r.value.length:r.selectionStart;r.value=r.value.slice(0,p)+b.dataset.c+r.value.slice(r.selectionEnd==null?p:r.selectionEnd);r.focus();r.setSelectionRange(p+1,p+1)});
-$('nsp').onclick=()=>repondre('',true);
+$('nsp').onclick=()=>{$('rep').value='';enregistrer({nsp:true})};
+function figureEnregistree(){enregistrer({fig:GEO.etat()})}
+$('prec').onclick=()=>aller(S.i-1);$('suiv').onclick=()=>aller(S.i+1);
+$('puces').onclick=e=>{const b=e.target.closest('button');if(b)aller(+b.dataset.i)};
 const autrement=q=>{if(REF[q.code])return REF[q.code];const d={qcm:'Lis chaque proposition, puis choisis celle qui est juste.',texte:'Écris le mot qui manque.',nombre:'Écris un seul nombre comme réponse.',construction:"Fais la figure dans l'espace de construction."};return d[q.kind]};
 $('pcqB').onclick=()=>{if(!S)return;const z=$('refo');if(!z.hidden){z.hidden=true;$('pcqB').textContent='🤔 Je ne comprends pas la question';return}
- S.ref=1;const q=S.q,m=motsDe(q.en);
+ S.ref=1;S.refs[S.i]=1;const q=S.q,m=motsDe(q.en);
  z.innerHTML=`<p><b>Autrement dit :</b> ${E(autrement(q))}</p>`+(m.length?`<p><b>Les mots à connaître :</b></p><ul>${m.map(([a,b])=>`<li><b>${E(a)}</b> : ${E(b)}</li>`).join('')}</ul>`:'');
  z.hidden=false;$('pcqB').textContent='Masquer l\'explication'};
-$('stop').onclick=()=>S.res.length?fin():voir('exos');
-function fin(){const s=S,n=s.res.length;voir('fin');
- $('v-fin').innerHTML=`<h2>Devoir rendu : ${n} réponse${n>1?'s':''}</h2><p>${E(s.titre)}. ${memo?'Tes réponses sont enregistrées sur cet appareil.':'Télécharge ton fichier avant de fermer la page.'} Ton professeur corrigera ton devoir.</p><div class="r"><button class="p" id="fD">Fichier pour le professeur</button><button id="fR">Retour aux chapitres</button></div><h3>Mes réponses</h3><div class="scroll"><table><tr><th>Question</th><th>Ma réponse</th></tr>${s.res.map(r=>`<tr><td>${E(r.q.en)}</td><td>${E(r.a)}</td></tr>`).join('')}</table></div>`;
+$('stop').onclick=()=>{if(quitter())voir('exos')};
+$('rendre').onclick=()=>{if(!quitter())return;const vides=S.rep.map((r,i)=>r?0:i+1).filter(Boolean);
+ if(vides.length&&Date.now()-S.confirme>6000){S.confirme=Date.now();poser();S.confirme=Date.now();
+  etat(`Il reste ${vides.length} question${vides.length>1?'s':''} sans réponse (${vides.slice(0,12).join(', ')}${vides.length>12?'…':''}). Clique encore sur « Rendre le devoir » pour rendre quand même.`);return}
+ corriger()};
+function corriger(){const s=S,L=[];s.fini=true;clearInterval(tic);
+ s.qs.forEach((q,i)=>{const r=s.rep[i];let t,manque=[];
+  if(q.kind==='construction'){if(r&&r.fig){const v=GEO.evaluer(q,r.fig);manque=v.manque;t=noter(q,i,v.resume,false,v.manque.length?['faux','geometrie']:['juste',''],v.fig+(v.manque.length?' || manque : '+v.manque.join(', '):''))}else t=noter(q,i,'',true)}
+  else if(!r||r.nsp)t=noter(q,i,'',true);else t=noter(q,i,r.a);
+  L.push({q,t,r,manque})});
+ garder('traces',T.map(arr));delete BR[cleBr()];garder('br',BR);fin(s,L)}
+function fin(s,L){const n=L.filter(x=>x.t.resultat==='juste').length;voir('fin');
+ const ta=x=>x.q.kind==='construction'?(x.r&&x.r.fig?'Ta figure':'Pas de figure'):x.t.je_ne_sais_pas==='oui'?(x.r?'Je ne sais pas':'Pas de réponse'):x.t.reponse_donnee;
+ $('v-fin').innerHTML=`<h2>Devoir rendu : ${n} bonne${n>1?'s':''} réponse${n>1?'s':''} sur ${L.length}</h2><p>${E(s.titre)}. ${memo?'Tes réponses sont enregistrées sur cet appareil.':'Télécharge ton fichier avant de fermer la page.'}</p>
+ <div class="r"><button class="p" id="fD">Fichier pour le professeur</button><button id="fR">Retour aux chapitres</button></div>
+ <h3>Correction</h3><div class="scroll"><table class="corr"><tr><th>Question</th><th>Ta réponse</th><th>Bonne réponse et correction</th></tr>${L.map((x,i)=>`<tr><td><b>${i+1}.</b> ${E(x.q.en)}</td><td><span class="${x.t.resultat==='juste'?'ok':'ko'}">${x.t.resultat==='juste'?'✔':'✘'}</span> ${E(ta(x))}${x.manque.length?`<br><span class="d">Il manquait : ${E(x.manque.join(', '))}.</span>`:''}</td><td>${x.q.kind==='construction'?'':`<b>${E(String(x.q.r).split('|')[0])}</b><br>`}${E(x.q.cor)}</td></tr>`).join('')}</table></div>`;
  $('fD').onclick=envoyer;$('fR').onclick=()=>voir('exos')}
 
 /* =================== ESPACE DE CONSTRUCTION =================== */
@@ -1040,7 +1082,7 @@ const GEO=(()=>{
   demi:"Demi-droite : pose la règle, clique l'origine sur son bord, puis un deuxième endroit du bord.",
   compas:"Compas : clique où tu plantes la pointe, puis où tu poses la mine (l'écartement). Tourne autour de la pointe, puis clique pour arrêter le tracé.",
   compas2:"Compas : il garde son écartement. Clique où tu plantes la pointe, tourne, puis clique pour arrêter. Pour un autre écartement : « Changer l'écartement ».",
-  nommer:"Nommer : clique sur un point ou sur une droite, puis écris son nom (A, M, (d)…).",
+  nommer:"Nommer : clique sur un point, un segment ou une droite, puis écris son nom comme dans ton cahier.",
   gomme:"Gomme : clique sur un point ou un tracé pour l'effacer."};
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const pt=id=>P.find(p=>p.id===id);
@@ -1055,6 +1097,12 @@ const GEO=(()=>{
   LR=Math.max(8,Math.min(15,Math.floor(LW-1.5)));const F=FORME.regle;F.edges[0].b=[LR,0];F.edges[1].b=[LR+0.5,2.5];F.move=[LR/2,1.6];F.rot=[LR-0.3,1.6];return{w,h:LH*SC}}
  function brut(ev){const r=sv.getBoundingClientRect();return{x:(ev.clientX-r.left)/SC,y:(ev.clientY-r.top)/SC}}
  const mond=(n,[px,py])=>{const i=INS[n],c=Math.cos(i.a),s=Math.sin(i.a);return{x:i.x+c*px-s*py,y:i.y+s*px+c*py}};
+ const versLocal=(n,c)=>{const i=INS[n],co=Math.cos(i.a),si=Math.sin(i.a),dx=c.x-i.x,dy=c.y-i.y;return{x:co*dx+si*dy,y:-si*dx+co*dy}};
+ // Le corps de l'instrument (loin de ses bords) sert à l'attraper ; ses bords servent à tracer.
+ function corpsSous(c){for(const n of['regle','equerre','rap']){if(!INS[n].vis||!insDispo(n))continue;const l=versLocal(n,c);
+   if(n==='regle'&&l.x>-0.5&&l.x<LR+0.5&&l.y>0.55&&l.y<1.95)return n;
+   if(n==='equerre'&&l.x>0.5&&l.y>0.5&&(40-5*l.x-8*l.y)/Math.sqrt(89)>0.5&&!(l.x>1.2&&l.y>0.9&&(l.x-1.2)/3.7+(l.y-0.9)/2.3<1))return n;
+   if(n==='rap'){const r=Math.hypot(l.x,l.y);if(l.y<-0.5&&r<5.1&&r>0.7)return n}}return null}
  function bordsIns(sauf){const L=[];for(const n in INS){if(!INS[n].vis||n===sauf||!insDispo(n))continue;
   FORME[n].edges.forEach((e,k)=>{const a=mond(n,e.a),b=mond(n,e.b),l=dist(a,b);L.push({n,k,a,b,L:l,ux:(b.x-a.x)/l,uy:(b.y-a.y)/l,grad:e.grad})})}return L}
  function proj(e,c){const t=(c.x-e.a.x)*e.ux+(c.y-e.a.y)*e.uy;return{t,d:Math.abs(-(c.x-e.a.x)*e.uy+(c.y-e.a.y)*e.ux)}}
@@ -1146,9 +1194,9 @@ const GEO=(()=>{
  function demanderNom(cible,type,c){edition={cible,type,c};const r=sv.getBoundingClientRect(),z=$('geo').getBoundingClientRect();
   let x,y;if(type==='point'){x=cible.x;y=cible.y}else{const p=c||dLigne(cible,{x:LW/2,y:LH/2}).p;x=p.x;y=p.y}
   boiteNom.style.left=Math.min(r.width-190,Math.max(0,x*SC+10))+(r.left-z.left)+'px';boiteNom.style.top=(y*SC+(r.top-z.top)-44)+'px';
-  inp.value=cible.n||'';boiteNom.hidden=false;$('geoNomT').textContent=type==='point'?'Nom du point :':'Nom de la droite :';setTimeout(()=>inp.focus(),0)}
+  inp.value=cible.n||'';boiteNom.hidden=false;$('geoNomT').textContent=type==='point'?'Nom du point :':'Nom du tracé :';setTimeout(()=>inp.focus(),0)}
  function fermerNom(garder){if(!edition)return;const edition0=edition,{cible,type}=edition;edition=null;boiteNom.hidden=true;
-  if(garder){let v=inp.value.trim().slice(0,5);if(type==='ligne')v=v.replace(/^\(|\)$/g,'');if(v!==(cible.n||'')){garderH();cible.n=v;if(type==='point')cible.vis=true;if(type==='ligne'&&edition0&&edition0.c){const g=geom(cible);cible.t=(edition0.c.x-g.a.x)*g.ux+(edition0.c.y-g.a.y)*g.uy}}}dessiner()}
+  if(garder){let v=inp.value.trim().slice(0,8);if(v!==(cible.n||'')){garderH();cible.n=v;if(type==='point')cible.vis=true;if(type==='ligne'&&edition0&&edition0.c){const g=geom(cible);cible.t=(edition0.c.x-g.a.x)*g.ux+(edition0.c.y-g.a.y)*g.uy}}}dessiner()}
  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fermerNom(true)}if(e.key==='Escape'){e.preventDefault();fermerNom(false)}});
  $('geoNomOk').onclick=()=>fermerNom(true);
  boiteNom.addEventListener('pointerdown',e=>{if(e.target.dataset.ins){e.preventDefault();inp.setRangeText(e.target.dataset.ins,inp.selectionStart,inp.selectionEnd,'end');inp.focus()}});
@@ -1162,7 +1210,7 @@ const GEO=(()=>{
   return`<path class="${cls}" d="M${X(p0.x)} ${X(p0.y)}A${X(r)} ${X(r)} 0 ${Math.abs(sw)>Math.PI?1:0} ${sw>0?1:0} ${X(p1.x)} ${X(p1.y)}"/>`}
  function nomLigne(o){const g=geom(o);let t=o.t!=null?o.t:g.k==='seg'?g.L*0.5:Math.min(LW,LH)*0.3;let p=surBord(g,t);
   if(o.t==null&&g.k==='droite'){for(const s of[4,-4,2,-2,0]){const z=surBord(g,s);if(z.x>0.5&&z.x<LW-1&&z.y>0.7&&z.y<LH-0.3){p=z;break}}}
-  return`<text class="nom" x="${X(p.x-0.35*g.uy)+4}" y="${X(p.y+0.35*g.ux)+4}">(${E(o.n)})</text>`}
+  return`<text class="nom" x="${X(p.x-0.35*g.uy)+4}" y="${X(p.y+0.35*g.ux)+4}">${E(o.n)}</text>`}
  const g=(n,inner)=>{const i=INS[n];return`<g class="ins" transform="translate(${X(i.x)} ${X(i.y)}) rotate(${(i.a/DEG).toFixed(2)})">${inner}</g>`};
  const poignees=n=>{const [mx,my]=FORME[n].move,[rx,ry]=FORME[n].rot,r=X(0.5);
   return`<g class="poi" data-h="${n}:move"><title>Faire glisser pour déplacer</title><circle cx="${X(mx)}" cy="${X(my)}" r="${r}"/><text x="${X(mx)}" y="${X(my)}">✥</text></g><g class="poi" data-h="${n}:rot"><title>Faire glisser pour tourner</title><circle cx="${X(rx)}" cy="${X(ry)}" r="${r}"/><text x="${X(rx)}" y="${X(ry)}">⟳</text></g>`};
@@ -1197,13 +1245,15 @@ const GEO=(()=>{
  // ---------- évènements ----------
  sv.addEventListener('pointerdown',e=>{e.preventDefault();const h=e.target.closest('[data-h]');
   if(h){if(annulerEnCours());fermerNom(true);const [n,m]=h.dataset.h.split(':');drag={n,m,depart:brut(e),orig:{...INS[n]}};try{sv.setPointerCapture(e.pointerId)}catch(_){}return}
+  const c=brut(e),corps=!clics.length&&!arc&&!pointProche(c,true)&&!objetProche(c)&&corpsSous(c);
+  if(corps){fermerNom(true);drag={n:corps,m:'move',depart:c,orig:{...INS[corps]}};try{sv.setPointerCapture(e.pointerId)}catch(_){}return}
   cliquer(e)});
  sv.addEventListener('pointermove',e=>{const c=brut(e);
   if(drag){const i=INS[drag.n],o=drag.orig;
    if(drag.m==='move'){i.x=o.x+c.x-drag.depart.x;i.y=o.y+c.y-drag.depart.y;i.a=o.a;aimanterDeplacement(drag.n)}
    else{const ph0=Math.atan2(drag.depart.y-o.y,drag.depart.x-o.x),ph=Math.atan2(c.y-o.y,c.x-o.x);i.a=o.a+ph-ph0;aimanterRotation(drag.n)}
    dessiner();return}
-  if(clics.length||arc){survol(c);dessiner()}});
+  if(clics.length||arc){survol(c);dessiner()}else sv.style.cursor=corpsSous(c)?'grab':'crosshair'});
  sv.addEventListener('pointerup',()=>{drag=null});
  sv.addEventListener('pointercancel',()=>{drag=null});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!edition&&annulerEnCours())dessiner()});
@@ -1230,7 +1280,7 @@ const GEO=(()=>{
   s+=`</span><span class="grp"><button type="button" data-a="ecart" hidden title="Régler un autre écartement du compas">Changer l'écartement</button><button type="button" data-a="annuler" title="Retirer seulement le dernier tracé">↶ Annuler le dernier tracé</button><button type="button" data-a="vider" title="Effacer toute la figure (il faut confirmer)">🗑 Tout effacer</button></span>`;
   $('geoOut').innerHTML=s;
   const L=$('geoAideL');L.innerHTML=['point','seg','droite','demi','compas','nommer','gomme'].filter(ok).map(t=>`<li>${E(AIDE[t])}</li>`).join('')+
-   [['regle',"Règle : « 📏 Règle » la pose sur la feuille. Fais glisser ✥ pour la déplacer et ⟳ pour la tourner autour du 0. Elle s'accroche aux points et aux droites."],['equerre',"Équerre : même chose. Pose un côté de l'angle droit sur une droite, puis trace le long de l'autre côté."],['rap',"Rapporteur : pose son centre sur le sommet, tourne-le pour mettre le 0 sur un côté, puis marque un point à la bonne graduation."]].filter(x=>ok(x[0])).map(x=>`<li>${E(x[1])}</li>`).join('')+
+   [['regle',"Règle : « 📏 Règle » la pose sur la feuille, « 📏 Règle » encore une fois la range. Attrape-la par le milieu (ou par ✥) pour la déplacer, et fais glisser ⟳ pour la tourner autour du 0. Elle s'accroche aux points et aux droites. On trace le long de ses bords."],['equerre',"Équerre : attrape-la par le milieu pour la déplacer, ⟳ pour la tourner autour de l'angle droit. Pose un côté de l'angle droit sur une droite, puis trace le long de l'autre côté."],['rap',"Rapporteur : attrape-le par le milieu pour le déplacer, ⟳ pour le tourner autour de son centre. Pose le centre sur le sommet, le 0 sur un côté, puis marque un point à la bonne graduation."]].filter(x=>ok(x[0])).map(x=>`<li>${E(x[1])}</li>`).join('')+
    `<li>${E("« ↶ Annuler le dernier tracé » retire seulement le dernier tracé. « 🗑 Tout effacer » efface toute la figure, après confirmation. Un tracé commencé et pas terminé s'annule tout seul si tu changes d'outil ou appuies sur Échap.")}</li>`}
  // ---------- vérification d'une construction ----------
  function nomsDemandes(en){const pts=new Set(),lig=new Set();
@@ -1252,17 +1302,20 @@ const GEO=(()=>{
    else if(k==='para'){let ok=false;for(let i=0;i<lin.length&&!ok;i++)for(let j=i+1;j<lin.length;j++)if(angDir(dir(lin[i]),dir(lin[j]))<=1){ok=true;break}if(!ok)manque.push('deux droites parallèles')}
    else if(k==='milieu'){if(!segs.some(o=>{const a=pt(o.a),b=pt(o.b),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};return P.some(p=>visible(p)&&p.id!==o.a&&p.id!==o.b&&dist(p,m)<=0.1)}))manque.push("le milieu d'un segment, marqué d'un point")}});
   const N=nomsDemandes(q.en);
-  N.pts.forEach(x=>{if(!P.some(p=>p.n===x))manque.push(`le point ${x} (outil « ✍ Nommer »)`)});
-  N.lig.forEach(x=>{if(!O.some(o=>lineaire(o)&&(o.n===x||(x==='Δ'&&/^delta$/i.test(o.n)))))manque.push(`la droite (${x}) (outil « ✍ Nommer »)`)});
+  N.pts.forEach(x=>{if(!P.some(p=>(p.n||'').trim()===x))manque.push(`le point nommé ${x}`)});
+  N.lig.forEach(x=>{if(!O.some(o=>lineaire(o)&&(o.n||'').replace(/\s/g,'')===`(${x})`))manque.push(`la droite nommée (${x})`)});
   return manque}
  function resume(){const s=O.map(o=>o.k==='arc'?(Math.abs(o.sw)>=2*Math.PI-0.1?'cercle':'arc'):(o.k==='seg'?'segment':o.k)+(o.n?` (${o.n})`:''));return s.join(' ; ')||'figure vide'}
  function serialiser(){const n=id=>{const p=pt(id);return p?(p.n||'·'):'?'},r=v=>Math.round(v*100)/100;
   return P.filter(visible).map(p=>`${p.n||'·'}(${r(p.x)};${r(p.y)})`).join(' ')+' | '+O.map(o=>o.k==='arc'?`arc ${n(o.c)} r=${r(o.r)} ${Math.round(o.sw/DEG)}°`:`${o.k}${o.n?'('+o.n+')':''} ${n(o.a)}${n(o.b)} ${r(dist(pt(o.a),pt(o.b)))}`).join(' ; ')}
  $('geoB').onclick=()=>{$('geo').hidden=!$('geo').hidden;$('geoB').textContent=$('geo').hidden?"📐 Ouvrir l'espace de construction":"Fermer l'espace de construction";if(!$('geo').hidden)dessiner()};
- $('geoOk').onclick=()=>{if(!S||S.fini||!q)return;fermerNom(true);annulerEnCours();const manque=verifier(q.r),ok=!manque.length,fig=serialiser();
-  repondre(resume(),false,null,ok?['juste','']:['faux','geometrie'],fig+(ok?'':' || manque : '+manque.join(', ')))};
- return{preparer(nq){q=nq;const geom_=nq.rub==='Géométrie',cons=nq.kind==='construction';
+ $('geoOk').onclick=()=>{if(!S||S.fini||!q)return;fermerNom(true);annulerEnCours();figureEnregistree()};
+ const copie=x=>JSON.parse(JSON.stringify(x));
+ return{etat(){fermerNom(true);return copie({P,O})},
+  evaluer(nq,et){const sq=q,sP=P,sO=O;q=nq;P=copie(et.P);O=copie(et.O);const manque=verifier(nq.r),fig=serialiser(),res=resume();q=sq;P=sP;O=sO;return{manque,fig,resume:res}},
+  preparer(nq,et){q=nq;const geom_=nq.rub==='Géométrie',cons=nq.kind==='construction';
   P=[];O=[];H=[];clics=[];arc=null;ecart=0;msg='';edition=null;boiteNom.hidden=true;for(const n in INS)INS[n].vis=false;
+  if(et){P=copie(et.P);O=copie(et.O)}
   dispo=cons?outilsPour(nq.r):null;barre();outil='point';const b0=$('geoOut').querySelector('[data-t="point"]');if(b0)b0.setAttribute('aria-pressed','true');
   $('geoB').hidden=!geom_||cons;$('geo').hidden=!cons;$('geoV').hidden=!cons;$('geoB').textContent="📐 Ouvrir l'espace de construction";if(cons)requestAnimationFrame(dessiner)},
   _t:{get P(){return P},get O(){return O},INS,verifier:s=>verifier(s)}}
