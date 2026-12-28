@@ -591,7 +591,7 @@ intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapp
 2¦Géométrie¦Longueurs sur une droite¦A, B, C et D sont placés sur une droite dans cet ordre, avec AB = 3 cm, BC = 2 cm et CD = 4 cm. Combien mesure AD, en cm ?¦9¦7~oubli_etape//5~oubli_etape//6~oubli_etape¦AD = AB + BC + CD.¦3 + 2 + 4 = 9 cm.
 2¦Géométrie¦Milieu¦FG = 6 cm et H est le milieu du segment [FG]. Combien mesure FH, en cm ?¦3¦6~cours//12~cours¦Le milieu partage le segment en deux longueurs égales.¦FH = FG ÷ 2 = 6 ÷ 2 = 3 cm.
 2¦Géométrie¦Construction d'un segment¦@Construis un segment [AB] de longueur 6 cm.¦seg=6¦¦Pose la règle. Marque A sur la graduation 0 et B sur la bonne graduation, trace le segment le long de la règle, puis nomme A et B.¦On place A, puis B à 6 cm de A sur la règle.
-3¦Géométrie¦Construction du milieu¦@Construis un segment [AB] de 6 cm, puis place son milieu M.¦seg=6&milieu¦¦Le milieu est à la moitié de la longueur. Pose le 0 de la règle sur A, le long de [AB], marque M à la bonne graduation et nomme-le.¦Le milieu M est sur [AB], à 3 cm de A et à 3 cm de B.
+3¦Géométrie¦Construction du milieu¦@Construis un segment [AB] de 6 cm, puis place son milieu M.¦seg=6&milieu¦¦Le milieu est à la moitié de la longueur : mesure-la avec la règle, ou trace au compas deux cercles de même rayon centrés en A et en B, puis la droite qui passe par leurs deux points communs. Marque M et nomme-le.¦Le milieu M est sur [AB], à 3 cm de A et à 3 cm de B.
 3¦Géométrie¦Droites parallèles¦@Trace une droite (D), place un point E en dehors, puis trace la droite (Δ) qui passe par E et qui est parallèle à (D).¦para¦¦Avec l'équerre, trace la perpendiculaire à (D) qui passe par E, puis la perpendiculaire à cette droite qui passe par E. Nomme (D), E et (Δ).¦(Δ) passe par E et ne coupe jamais (D).
 3¦Problème¦Longueurs sur une droite¦Sur un segment [AB] de 6 cm, on place le point M tel que AM = 3,5 cm. Calcule BM, en cm.¦2,5¦9,5~geometrie//3,5~lecture¦M est entre A et B, donc AM + MB = AB.¦BM = AB − AM = 6 − 3,5 = 2,5 cm.
 3¦Problème¦Longueurs sur une droite¦Sur une route droite, le marché, l'école et le dispensaire sont placés dans cet ordre. Du marché à l'école : 650 m ; du marché au dispensaire : 1 900 m. Quelle distance sépare l'école du dispensaire, en m ?¦1250¦2550~geometrie//650~lecture¦L'école est entre le marché et le dispensaire.¦1 900 − 650 = 1 250 m.
@@ -1074,12 +1074,12 @@ const GEO=(()=>{
   regle:{edges:[{a:[0,0],b:[15,0],grad:1},{a:[-0.5,2.5],b:[15.5,2.5]}],move:[7.5,1.6],rot:[14.7,1.6]},
   equerre:{edges:[{a:[0,0],b:[8,0],grad:1},{a:[0,0],b:[0,5],grad:1},{a:[8,0],b:[0,5]}],move:[1.9,1.6],rot:[6.6,0.55]},
   rap:{edges:[{a:[-6.4,0],b:[6.4,0]}],move:[0,-2.3],rot:[-4.6,-1.1],R:6}};
- const NOMS_OUTILS={point:'✕ Point',seg:'Segment',droite:'Droite',demi:'Demi-droite',compas:'Compas',nommer:'✍ Nommer',gomme:'🧽 Gomme'};
+ const NOMS_OUTILS={point:'✕ Point',seg:'✏️ Tracer un segment',droite:'✏️ Tracer une droite',demi:'✏️ Tracer une demi-droite',compas:'Compas',nommer:'✍ Nommer',gomme:'🧽 Gomme'};
  const AIDE={
   point:"Point : clique pour marquer un point (✕), puis écris son nom. Près d'une règle, il se place sur une graduation.",
-  seg:"Segment : pose d'abord la règle (ou l'équerre). Clique sur son bord au début du segment, puis à la fin. Le trait suit le bord.",
-  droite:"Droite : pose la règle, puis clique deux endroits de son bord. La droite est prolongée des deux côtés.",
-  demi:"Demi-droite : pose la règle, clique l'origine sur son bord, puis un deuxième endroit du bord.",
+  seg:"Tracer un segment : clique sur le bord de la règle (ou de l'équerre) au début du segment, puis à la fin : le trait suit le bord. Tu peux aussi cliquer sur un point marqué, puis sur un autre.",
+  droite:"Tracer une droite : clique deux endroits du bord de la règle, ou deux points marqués. La droite est prolongée des deux côtés.",
+  demi:"Tracer une demi-droite : clique l'origine, puis un deuxième endroit, sur le bord de la règle ou sur des points marqués.",
   compas:"Compas : clique où tu plantes la pointe, puis où tu poses la mine (l'écartement). Tourne autour de la pointe, puis clique pour arrêter le tracé.",
   compas2:"Compas : il garde son écartement. Clique où tu plantes la pointe, tourne, puis clique pour arrêter. Pour un autre écartement : « Changer l'écartement ».",
   nommer:"Nommer : clique sur un point, un segment ou une droite, puis écris son nom comme dans ton cahier.",
@@ -1151,8 +1151,14 @@ const GEO=(()=>{
  function cliquer(ev){if(!q)return;fermerNom(true);const c=brut(ev);msg='';
   if(outil==='point'){const a=accroche(c);garderH();const id=point(a,true);dessiner();demanderNom(pt(id),'point');return}
   if(['seg','droite','demi'].includes(outil)){
-   if(!clics.length){const b=bordProche(c);if(!b){msg="Pose d'abord la règle"+(insDispo('equerre')?" ou l'équerre":"")+" : on trace un trait droit le long de son bord.";dessiner();return}
-    clics=[{...accroche(c,b),bord:b}];souris=null}
+   if(!clics.length){const b=bordProche(c),pm=pointProche(c,false);
+    if(b)clics=[{...accroche(c,b),bord:b}];
+    else if(pm)clics=[{x:pm.x,y:pm.y,id:pm.id,libre:true}];
+    else{if(insDispo('regle')&&!INS.regle.vis){INS.regle.vis=true;const r=INS.regle;r.x=Math.max(0.6,Math.min(LW-LR-1,c.x-1));r.y=Math.max(0.3,Math.min(LH-2.8,c.y-0.1));r.a=0;msg="Voici la règle : clique sur son bord pour commencer le trait.";}
+     else msg="Clique sur le bord de la règle"+(insDispo('equerre')?" ou de l'équerre":"")+", ou sur un point marqué (✕).";dessiner();return}
+    souris=null}
+   else if(clics[0].libre){const pm=pointProche(c,false);if(!pm||pm.id===clics[0].id){msg="Clique maintenant sur un deuxième point marqué (✕).";dessiner();return}
+    garderH();O.push({id:'o'+nid(),k:outil,a:clics[0].id,b:pm.id,n:''});clics=[];souris=null}
    else{const b=clics[0].bord,c2=accroche(c,b);if(dist(c2,clics[0])<0.1)return;garderH();const a=point(clics[0]),bb=point(c2);O.push({id:'o'+nid(),k:outil,a,b:bb,n:''});clics=[];souris=null}
    dessiner();return}
   if(outil==='compas'){
@@ -1163,7 +1169,7 @@ const GEO=(()=>{
   if(outil==='gomme'){const p=pointProche(c,false);if(p){garderH();P=P.filter(x=>x!==p);O=O.filter(o=>![o.a,o.b,o.c].includes(p.id));nettoyerPoints()}
    else{const o=objetProche(c);if(o){garderH();O=O.filter(x=>x!==o);nettoyerPoints()}else msg='Rien à effacer ici.'}dessiner()}}
  function survol(c){
-  if(['seg','droite','demi'].includes(outil)&&clics.length)souris=accroche(c,clics[0].bord);
+  if(['seg','droite','demi'].includes(outil)&&clics.length){if(clics[0].libre){const pm=pointProche(c,false);souris=pm?{x:pm.x,y:pm.y}:c}else souris=accroche(c,clics[0].bord)}
   else if(outil==='compas'&&arc){const C=arc.c,ang=Math.atan2(c.y-C.y,c.x-C.x);if(arc.a0===null){arc.a0=ang;arc.der=ang}else{let d=ang-arc.der;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;arc.sw=Math.max(-2*Math.PI,Math.min(2*Math.PI,arc.sw+d));arc.der=ang}souris=c}
   else if(outil==='compas'&&clics.length)souris=accroche(c);
   else souris=null}
@@ -1232,7 +1238,7 @@ const GEO=(()=>{
   for(let x=0;x<=LW;x+=0.5)s+=`<line class="${x%1?'g1':'g2'}" x1="${X(x)}" y1="0" x2="${X(x)}" y2="${h}"/>`;
   for(let y=0;y<=LH;y+=0.5)s+=`<line class="${y%1?'g1':'g2'}" x1="0" y1="${X(y)}" x2="${w}" y2="${X(y)}"/>`;
   O.forEach(o=>{if(o.k==='arc')s+=arcSvg(pt(o.c),o.r,o.a0,o.sw,'o');else{s+=ligneSvg(o,'o');if(o.n)s+=nomLigne(o)}});
-  if(clics.length&&clics[0].bord&&souris)s+=`<line class="tmp" x1="${X(clics[0].x)}" y1="${X(clics[0].y)}" x2="${X(souris.x)}" y2="${X(souris.y)}"/>`;
+  if(clics.length&&(clics[0].bord||clics[0].libre)&&souris)s+=`<line class="tmp" x1="${X(clics[0].x)}" y1="${X(clics[0].y)}" x2="${X(souris.x)}" y2="${X(souris.y)}"/>`;
   if(arc&&arc.a0!==null)s+=arcSvg(arc.c,arc.r,arc.a0,arc.sw,'tmp');
   P.forEach(p=>{if(!visible(p))return;const k=0.16;s+=`<path class="croix" d="M${X(p.x-k)} ${X(p.y-k)}L${X(p.x+k)} ${X(p.y+k)}M${X(p.x-k)} ${X(p.y+k)}L${X(p.x+k)} ${X(p.y-k)}"/>`;if(p.n)s+=`<text class="nom" x="${X(p.x)+7}" y="${X(p.y)-7}">${E(p.n)}</text>`});
   clics.forEach(c=>{if(c.x!==undefined)s+=`<circle class="pt" cx="${X(c.x)}" cy="${X(c.y)}" r="3" opacity=".6"/>`});
@@ -1273,7 +1279,8 @@ const GEO=(()=>{
    if(k==='para')['droite','equerre'].forEach(x=>t.add(x));
    if(k==='perp')['droite','demi','equerre'].forEach(x=>t.add(x));
    if(k==='angle')['demi','rap'].forEach(x=>t.add(x));
-   if(k==='cercle')t.add('compas')});return t}
+   if(k==='cercle')t.add('compas');
+   if(k==='milieu')['compas','droite'].forEach(x=>t.add(x))});return t}
  function barre(){const ok=x=>!dispo||dispo.has(x);let s='<span class="grp">';
   ['point','seg','droite','demi','compas','nommer','gomme'].filter(ok).forEach(t=>{s+=`<button type="button" data-t="${t}" title="${E(AIDE[t].split(' : ')[1]||'')}">${NOMS_OUTILS[t]}</button>`});
   s+='</span><span class="grp">';[['regle','📏 Règle',"Sortir ou ranger la règle graduée"],['equerre','📐 Équerre',"Sortir ou ranger l'équerre"],['rap','◠ Rapporteur',"Sortir ou ranger le rapporteur"]].filter(x=>ok(x[0])).forEach(([n,l,ti])=>{s+=`<button type="button" data-i="${n}" title="${ti}">${l}</button>`});
@@ -1317,6 +1324,7 @@ const GEO=(()=>{
   P=[];O=[];H=[];clics=[];arc=null;ecart=0;msg='';edition=null;boiteNom.hidden=true;for(const n in INS)INS[n].vis=false;
   if(et){P=copie(et.P);O=copie(et.O)}
   dispo=cons?outilsPour(nq.r):null;barre();outil='point';const b0=$('geoOut').querySelector('[data-t="point"]');if(b0)b0.setAttribute('aria-pressed','true');
+  if(cons&&insDispo('regle')){const r=INS.regle;r.vis=true;r.x=0.8;r.y=LH-3.2;r.a=0}
   $('geoB').hidden=!geom_||cons;$('geo').hidden=!cons;$('geoV').hidden=!cons;$('geoB').textContent="📐 Ouvrir l'espace de construction";if(cons)requestAnimationFrame(dessiner)},
   _t:{get P(){return P},get O(){return O},INS,verifier:s=>verifier(s)}}
 })();
