@@ -28,7 +28,7 @@ header h1{font-size:26px;padding-bottom:10px}nav{display:flex}nav button{border:
 #avis{background:var(--rouge);color:var(--sur);padding:10px 0;font-weight:700}
 main{padding:28px 0 72px}
 </style>
-<header><div class="l"><h1>Cahier de maths</h1><nav aria-label="Pages"><button data-v="exos" id="n1">Exercices</button><button data-v="bilan" id="n2">Mon bilan</button><button data-v="prof" id="n3">Professeur</button></nav></div></header>
+<header><div class="l"><h1>Cahier de maths</h1><nav aria-label="Pages"><button data-v="exos" id="n1">Exercices</button><button data-v="bilan" id="n2">Mon travail</button><button data-v="prof" id="n3">Professeur</button></nav></div></header>
 <div id="avis" role="alert" hidden><div class="l" id="avisT"></div></div>
 <main><div class="l">
 <style>
@@ -41,27 +41,33 @@ main{padding:28px 0 72px}
 <div class="r"><label for="code"><b>Mon code élève</b></label><input id="code" autocomplete="off" autocapitalize="characters" placeholder="E0347" maxlength="6" style="width:120px"><span class="d" id="codeM" role="status">Le code donné par le professeur, jamais ton nom.</span></div>
 <div id="cl" role="group" aria-label="Classe"></div>
 <div class="cahier" id="chs"></div>
-<div class="modes"><div><h3 style="margin-top:0">Révision</h3><p id="revT"></p><button id="rev">Refaire mes erreurs</button></div>
-<div><h3 style="margin-top:0">Test, sans aide</h3><p>Une question par chapitre, un seul essai, ni indice ni correction.</p><div class="r"><label for="jusq">Jusqu'au chapitre</label><select id="jusq"></select><button id="test">Commencer</button></div></div></div>
+<div class="modes"><div><h3 style="margin-top:0">Comment ça marche</h3><p>C'est un devoir : une seule réponse par question. Si tu ne comprends pas une question, clique sur « 🤔 Je ne comprends pas la question ». Si tu ne sais pas, dis-le avec « Je ne sais pas ».</p></div>
+<div><h3 style="margin-top:0">Test de niveau</h3><p>Une question par chapitre.</p><div class="r"><label for="jusq">Jusqu'au chapitre</label><select id="jusq"></select><button id="test">Commencer</button></div></div></div>
 </section>
 <style>
 #jeu .cahier{border-top-width:2px;margin-top:14px;padding-top:24px;padding-bottom:28px;min-height:420px}
 #en{font-size:clamp(20px,4.4vw,28px);line-height:1.35;font-weight:700;background:var(--bg);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-#op{display:grid;gap:10px;margin:22px 0;max-width:620px}#op button{text-align:left;font-size:18px;min-height:52px;color:var(--ink)}#op button.faux{border-color:var(--rouge);text-decoration:line-through}
+#op{display:grid;gap:10px;margin:22px 0;max-width:620px}#op button{text-align:left;font-size:18px;min-height:52px;color:var(--ink)}#op button[aria-pressed=true]{background:var(--bleu);color:var(--sur);border-color:var(--bleu)}.consigne{margin:14px 0 4px;font-size:16px;color:var(--bleu)}
 #sai{margin:22px 0}#rep{font-size:22px;width:230px;height:56px}#sai .t{min-width:48px;font-size:20px}
 #fb{background:var(--bg);border:2px solid var(--trait);padding:12px 16px;margin-top:16px;max-width:660px}#fb.o{border-color:var(--bleu)}#fb.f{border-color:var(--rouge)}#fb p{margin:4px 0}
 .act{margin-top:16px}#pg{height:6px;background:var(--trait);margin-top:10px}#pg i{display:block;height:6px;background:var(--rouge)}
 .rub{display:inline-block;background:var(--bleu);color:var(--sur);font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px;margin-right:6px;letter-spacing:.02em}
 </style>
 <style>
-#geo{margin:18px 0 6px;background:var(--bg);border:2px solid var(--bleu);border-radius:6px;padding:8px}
-#geoOut{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-#geoOut button{min-height:36px;padding:3px 8px;font-size:13px;font-weight:700;border-width:1px}#geoOut button[aria-pressed=true]{background:var(--bleu);color:var(--sur)}
-#geoSvg{display:block;width:100%;height:340px;touch-action:none;background:var(--bg);border:1px solid var(--trait);cursor:crosshair}
-#geoSvg .g1{stroke:var(--car);stroke-width:1}#geoSvg .g2{stroke:var(--car2);stroke-width:1}
-#geoSvg .o{stroke:var(--ink);stroke-width:2;fill:none}#geoSvg .tmp{stroke:var(--rouge);stroke-width:2;fill:none;stroke-dasharray:6 4}
-#geoSvg .pt{fill:var(--rouge)}#geoSvg text{fill:var(--ink);font:13px "Trebuchet MS",sans-serif}#geoSvg .mes{fill:var(--bleu);font-weight:700}
-#geoSvg .sel{stroke:var(--rouge);stroke-width:3}
+#geo{position:relative;margin:18px 0 6px;background:var(--bg);border:2px solid var(--bleu);border-radius:6px;padding:8px}
+#geoOut{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}#geoOut .grp{display:flex;flex-wrap:wrap;gap:5px}
+#geoOut button{min-height:36px;padding:3px 9px;font-size:13px;font-weight:700;border-width:1px}#geoOut button[aria-pressed=true]{background:var(--bleu);color:var(--sur)}
+#geoAide{font-size:14px;margin:0 0 6px}#geoAide summary{cursor:pointer;color:var(--bleu);font-weight:700}#geoAide ul{margin:6px 0;padding-left:20px}#geoAide li{margin:3px 0}
+#geoSvg{display:block;width:100%;height:390px;touch-action:none;background:var(--bg);border:1px solid var(--trait);cursor:crosshair;user-select:none}
+#geoSvg .g1{stroke:var(--car);stroke-width:1;pointer-events:none}#geoSvg .g2{stroke:var(--car2);stroke-width:1;pointer-events:none}
+#geoSvg .o{stroke:var(--ink);stroke-width:1.6;fill:none}#geoSvg .tmp{stroke:var(--rouge);stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+#geoSvg .pt{fill:var(--rouge)}#geoSvg .croix{stroke:var(--ink);stroke-width:1.6}#geoSvg .nom{fill:var(--ink);font:bold 15px "Trebuchet MS",sans-serif}
+#geoSvg .ins *{pointer-events:none}#geoSvg .corps{stroke-width:1}#geoSvg .regle{fill:rgba(244,226,150,.55);stroke:#9c8530}#geoSvg .equerre{fill:rgba(160,205,240,.5);stroke:#4a7fa8}#geoSvg .rap{fill:rgba(200,235,200,.5);stroke:#4f8a4f}
+#geoSvg .grad{stroke:#333;stroke-width:1}#geoSvg .num{fill:#333;font:10px sans-serif;text-anchor:middle;dominant-baseline:central}#geoSvg .num.petit{font-size:8px;fill:#666}
+#geoSvg .poi,#geoSvg .poi *{pointer-events:all;cursor:grab}#geoSvg .poi circle{fill:#fff;stroke:var(--bleu);stroke-width:2}#geoSvg .poi text{fill:var(--bleu);font:bold 15px sans-serif;text-anchor:middle;dominant-baseline:central}
+#geoSvg .compas line{stroke:#555;stroke-width:4;stroke-linecap:round}#geoSvg .compas circle{fill:#777}#geoSvg .compas .tete{stroke-width:6}#geoSvg .compas .mine{fill:var(--rouge)}
+#geoNomB{position:absolute;z-index:5;background:#fff;border:2px solid var(--bleu);border-radius:6px;padding:5px 7px;display:flex;gap:5px;align-items:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#geoNomB[hidden]{display:none}#geoNomB input{width:70px;font-size:16px;padding:3px 5px;min-height:0}#geoNomB button{min-height:30px;padding:2px 8px;font-size:14px}
 #geoSt{margin:6px 0 0;font-size:15px;color:var(--doux)}
 #pcqB{margin-top:10px;font-size:15px}
 #refo{margin:10px 0 4px;padding:12px 14px;background:#f3eefc;border-left:4px solid #8e6bc8;border-radius:6px;font-size:17px;line-height:1.45}
@@ -73,21 +79,20 @@ main{padding:28px 0 72px}
 <p><button id="pcqB" type="button">🤔 Je ne comprends pas la question</button></p>
 <div id="refo" role="status" hidden></div>
 <div id="op"></div>
+<div class="r" id="opV" hidden><button class="p" id="opOk" type="button">Valider ma réponse</button></div>
+<p id="consigne" class="consigne" hidden></p>
 <form id="sai" class="r"><label for="rep"><b>Réponse</b></label><input id="rep" autocomplete="off" inputmode="text" maxlength="40"><button type="button" class="t" data-c="-" aria-label="Signe moins">−</button><button type="button" class="t" data-c="," aria-label="Virgule">,</button><button type="button" class="t" data-c="/" aria-label="Barre de fraction">/</button><button class="p">Valider</button></form>
 <p><button id="geoB" type="button">📐 Ouvrir l'espace de construction</button></p>
 <div id="geo" hidden>
- <div id="geoOut" role="toolbar" aria-label="Outils de géométrie">
-  <button data-t="point">• Point</button><button data-t="seg">Segment</button><button data-t="droite">Droite</button><button data-t="demi">Demi-droite</button>
-  <button data-t="cercle">Compas</button><button data-t="perp">Équerre ⊥</button><button data-t="para">Parallèle ∥</button><button data-t="milieu">Milieu</button>
-  <button data-t="regle">📏 Règle</button><button data-t="rap">Rapporteur</button><button data-t="gomme">Gomme</button>
-  <button data-a="annuler">↶ Annuler</button><button data-a="vider">Tout effacer</button>
- </div>
+ <div id="geoOut" role="toolbar" aria-label="Outils de géométrie"></div>
+ <details id="geoAide"><summary>ℹ️ À quoi sert chaque outil ?</summary><ul id="geoAideL"></ul></details>
  <svg id="geoSvg" role="img" aria-label="Espace de construction, quadrillage de 1 cm"></svg>
  <p id="geoSt" role="status"></p>
- <div class="r" id="geoV" hidden><button class="p" id="geoOk" type="button">Vérifier ma figure</button></div>
+ <div id="geoNomB" hidden><label for="geoNom" id="geoNomT">Nom :</label> <input id="geoNom" maxlength="5" autocomplete="off" autocapitalize="characters"><button type="button" data-ins="Δ" tabindex="-1">Δ</button><button type="button" data-ins="′" tabindex="-1">′</button><button type="button" id="geoNomOk">OK</button></div>
+ <div class="r" id="geoV" hidden><button class="p" id="geoOk" type="button">Rendre ma figure</button></div>
 </div>
 <div id="fb" role="status" hidden></div>
-<div class="r act"><button id="suiv" class="p">Question suivante</button><button id="ind">Indice</button><button id="nsp">Je ne sais pas</button><button id="cor">Voir la correction</button><button id="stop">Arrêter</button></div></div></div></section>
+<div class="r act"><button id="nsp">Je ne sais pas</button><button id="stop">Arrêter</button></div></div></div></section>
 <section id="v-fin" hidden></section>
 <section id="v-bilan" hidden></section>
 <section id="v-prof" hidden>
@@ -153,6 +158,7 @@ limite¦Erreur de calcul de limite¦En l'infini, un polynôme ou un quotient se 
 derivee¦Erreur de dérivation¦(xⁿ)' = n xⁿ⁻¹ ; la dérivée d'une constante est 0 ; (u + v)' = u' + v' ; (u/v)' = (u'v − uv')/v².¦Vérifie chaque terme avec le tableau des dérivées usuelles avant d'assembler.
 derivee_composee¦Dérivée d'une composée incomplète¦(uⁿ)' = n u' uⁿ⁻¹, (√u)' = u'/(2√u), (cos u)' = −u' sin u : il faut toujours multiplier par u'.¦Repère la fonction « intérieure » u, calcule u' à part, puis multiplie.
 primitive¦Erreur de primitive¦Une primitive F de f vérifie F' = f : une primitive de xⁿ est xⁿ⁺¹/(n + 1). Pour une intégrale, on calcule F(b) − F(a).¦Vérifie toujours ta primitive en la dérivant : tu dois retrouver f.
+notation_figure¦Notation des figures mal lue¦[AB] est le segment, (AB) la droite, [AB) la demi-droite d'origine A passant par B, et AB la longueur. Dans l'angle ABC (chapeau sur B), la lettre du milieu est le sommet.¦Le crochet ferme du côté où la figure s'arrête ; la parenthèse montre qu'elle continue. Pour un angle, regarde toujours la lettre du milieu.
 </script>
 
 <!-- BANQUE DE QUESTIONS, modifiable.
@@ -183,8 +189,8 @@ Ligne : code de la question¦texte plus simple. La réponse ne doit pas y appara
 6E-01-14¦Quatre points sont alignés dans l'ordre A, B, C, D. On connaît les trois petits morceaux : AB, BC et CD. On veut la longueur totale, de A jusqu'à D.
 6E-01-15¦Le segment [FG] mesure 6 cm. H est au milieu, donc il coupe [FG] en deux morceaux égaux. Combien mesure un morceau ?
 6E-01-16¦Dans l'espace de construction, trace un segment de 6 cm et appelle ses deux bouts A et B.
-6E-01-17¦Trace d'abord un segment [AB] de 6 cm. Ensuite, place le point M exactement au milieu (à égale distance de A et de B).
-6E-01-18¦Trace une droite. Place un point E qui n'est pas sur elle. Trace ensuite une deuxième droite qui passe par E et qui ne croise jamais la première (même direction).
+6E-01-17¦Trace d'abord un segment [AB] de 6 cm. Ensuite, marque le point M exactement au milieu (à égale distance de A et de B), et écris son nom.
+6E-01-18¦Trace une droite et appelle-la (D). Marque un point E qui n'est pas sur elle. Trace ensuite une deuxième droite qui passe par E et qui ne croise jamais (D) : appelle-la (Δ).
 6E-01-19¦Le segment [AB] mesure 6 cm. M est sur ce segment, à 3,5 cm de A. Combien reste-t-il de M jusqu'à B ?
 6E-01-20¦Sur une route, on rencontre d'abord le marché, puis l'école, puis le dispensaire. On connaît la distance marché–école et la distance marché–dispensaire. On cherche la distance école–dispensaire.
 6E-02-01¦Dans le nombre 47,382, regarde les chiffres après la virgule. Lequel est à la place des centièmes (le 2e après la virgule) ?
@@ -566,11 +572,11 @@ intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapp
 # 6E¦1¦Éléments de géométrie
 1¦Cours¦Droites et points¦!Complète : par deux points distincts A et B, il passe … droite.¦une|1|une seule|une et une seule¦deux~cours//2~cours//plusieurs~cours¦Essaie de tracer deux droites différentes qui passent par A et par B.¦Par deux points distincts, il passe une et une seule droite.
 1¦Cours¦Droites sécantes¦!Complète : deux droites sécantes ont … point commun.¦un|1|un seul¦deux~cours//2~cours//aucun~cours//0~cours¦« Sécantes » veut dire qui se coupent.¦Deux droites sécantes ont un seul point commun : leur point d'intersection.
-1¦Cours¦Notations¦?Quelle notation désigne le segment d'extrémités A et B ?¦[AB]¦(AB)~notation//[AB)~notation//AB~notation¦Un segment est limité des deux côtés.¦[AB] est le segment, (AB) la droite, [AB) la demi-droite et AB la longueur.
-1¦Cours¦Notations¦?Que désigne [AB) ?¦la demi-droite d'origine A passant par B¦la demi-droite d'origine B passant par A~inversion//le segment d'extrémités A et B~notation//la droite (AB)~notation¦Le crochet montre l'origine.¦Le crochet est du côté de A : la demi-droite commence en A, passe par B et ne s'arrête pas.
+1¦Cours¦Notations¦?Quelle notation désigne le segment d'extrémités A et B ?¦[AB]¦(AB)~notation_figure//[AB)~notation_figure//AB~notation_figure¦Un segment est limité des deux côtés.¦[AB] est le segment, (AB) la droite, [AB) la demi-droite et AB la longueur.
+1¦Cours¦Notations¦?Que désigne [AB) ?¦la demi-droite d'origine A passant par B¦la demi-droite d'origine B passant par A~inversion//le segment d'extrémités A et B~notation_figure//la droite (AB)~notation_figure¦Le crochet montre l'origine.¦Le crochet est du côté de A : la demi-droite commence en A, passe par B et ne s'arrête pas.
 1¦Cours¦Vrai ou faux¦?Vrai ou faux : on peut mesurer la longueur de la demi-droite [AB).¦Faux¦Vrai~geometrie¦Une demi-droite s'arrête-t-elle quelque part ?¦Faux : une demi-droite est illimitée. On ne mesure que la longueur d'un segment.
-1¦Cours¦Appartenance¦?M est un point du segment [AB]. On écrit :¦M ∈ [AB]¦M ⊂ [AB]~notation//[AB] ∈ M~notation//M ∉ [AB]~notation¦Un point est un élément : quel symbole relie un élément à un ensemble ?¦Un point appartient à un ensemble de points : M ∈ [AB].
-1¦Cours¦Symboles¦!Complète : le symbole ⊂ se lit « est … dans ».¦inclus¦appartient~notation//contenu~notation¦On l'utilise entre deux ensembles de points.¦⊂ se lit « est inclus dans » ; il s'utilise entre deux ensembles, par exemple [BC] ⊂ [AD].
+1¦Cours¦Appartenance¦?M est un point du segment [AB]. On écrit :¦M ∈ [AB]¦M ⊂ [AB]~notation//[AB] ∈ M~notation//M ∉ [AB]~geometrie¦Un point est un élément : quel symbole relie un élément à un ensemble ?¦Un point appartient à un ensemble de points : M ∈ [AB].
+1¦Cours¦Symboles¦!Complète : le symbole ⊂ se lit « est … dans ».¦inclus|contenu¦appartient~notation¦On l'utilise entre deux ensembles de points.¦⊂ se lit « est inclus dans » ; il s'utilise entre deux ensembles, par exemple [BC] ⊂ [AD].
 2¦Géométrie¦Appartenance et inclusion¦?A, B, C et D sont placés sur une droite dans cet ordre. Complète : B … [AC]¦∈¦∉~geometrie//⊂~notation//⊄~notation¦B est-il entre A et C ? B est-il un point ou un ensemble ?¦B est entre A et C, et c'est un point : B ∈ [AC].
 2¦Géométrie¦Appartenance et inclusion¦?A, B, C et D sont placés sur une droite dans cet ordre. Complète : D … [AC]¦∉¦∈~geometrie//⊂~notation//⊄~notation¦D est-il entre A et C ?¦D est après C, il n'est pas sur le segment : D ∉ [AC].
 2¦Géométrie¦Appartenance et inclusion¦?A, B, C et D sont placés sur une droite dans cet ordre. Complète : [BC] … [AD]¦⊂¦∈~notation//⊄~geometrie//∉~notation¦[BC] est un ensemble de points.¦Tous les points de [BC] sont sur [AD] : [BC] ⊂ [AD].
@@ -579,9 +585,9 @@ intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapp
 2¦Géométrie¦Intersection et réunion¦?A, B, C et D sont placés sur une droite dans cet ordre. [AB] ∩ [CD] est égal à…¦∅¦{B}~intersection//[BC]~intersection//[AD]~intersection¦Ces deux segments se touchent-ils ?¦Ils n'ont aucun point commun : leur intersection est l'ensemble vide ∅.
 2¦Géométrie¦Longueurs sur une droite¦A, B, C et D sont placés sur une droite dans cet ordre, avec AB = 3 cm, BC = 2 cm et CD = 4 cm. Combien mesure AD, en cm ?¦9¦7~oubli_etape//5~oubli_etape//6~oubli_etape¦AD = AB + BC + CD.¦3 + 2 + 4 = 9 cm.
 2¦Géométrie¦Milieu¦FG = 6 cm et H est le milieu du segment [FG]. Combien mesure FH, en cm ?¦3¦6~cours//12~cours¦Le milieu partage le segment en deux longueurs égales.¦FH = FG ÷ 2 = 6 ÷ 2 = 3 cm.
-2¦Géométrie¦Construction d'un segment¦@Construis un segment [AB] de longueur 6 cm.¦seg=6¦¦Prends l'outil Segment : la longueur s'affiche pendant que tu traces.¦On place A, puis B à 6 cm de A sur la règle.
-3¦Géométrie¦Construction du milieu¦@Construis un segment [AB] de 6 cm, puis place son milieu M.¦seg=6&milieu¦¦Trace d'abord le segment, puis utilise l'outil Milieu.¦Le milieu M est sur [AB], à 3 cm de A et à 3 cm de B.
-3¦Géométrie¦Droites parallèles¦@Trace une droite (D), place un point E en dehors, puis trace la droite (Δ) qui passe par E et qui est parallèle à (D).¦para¦¦Outil Droite, puis outil Parallèle : clique sur (D), puis sur E.¦(Δ) passe par E et ne coupe jamais (D).
+2¦Géométrie¦Construction d'un segment¦@Construis un segment [AB] de longueur 6 cm.¦seg=6¦¦Pose la règle. Marque A sur la graduation 0 et B sur la bonne graduation, trace le segment le long de la règle, puis nomme A et B.¦On place A, puis B à 6 cm de A sur la règle.
+3¦Géométrie¦Construction du milieu¦@Construis un segment [AB] de 6 cm, puis place son milieu M.¦seg=6&milieu¦¦Le milieu est à la moitié de la longueur. Pose le 0 de la règle sur A, le long de [AB], marque M à la bonne graduation et nomme-le.¦Le milieu M est sur [AB], à 3 cm de A et à 3 cm de B.
+3¦Géométrie¦Droites parallèles¦@Trace une droite (D), place un point E en dehors, puis trace la droite (Δ) qui passe par E et qui est parallèle à (D).¦para¦¦Avec l'équerre, trace la perpendiculaire à (D) qui passe par E, puis la perpendiculaire à cette droite qui passe par E. Nomme (D), E et (Δ).¦(Δ) passe par E et ne coupe jamais (D).
 3¦Problème¦Longueurs sur une droite¦Sur un segment [AB] de 6 cm, on place le point M tel que AM = 3,5 cm. Calcule BM, en cm.¦2,5¦9,5~geometrie//3,5~lecture¦M est entre A et B, donc AM + MB = AB.¦BM = AB − AM = 6 − 3,5 = 2,5 cm.
 3¦Problème¦Longueurs sur une droite¦Sur une route droite, le marché, l'école et le dispensaire sont placés dans cet ordre. Du marché à l'école : 650 m ; du marché au dispensaire : 1 900 m. Quelle distance sépare l'école du dispensaire, en m ?¦1250¦2550~geometrie//650~lecture¦L'école est entre le marché et le dispensaire.¦1 900 − 650 = 1 250 m.
 # 6E¦2¦Numération
@@ -632,17 +638,17 @@ intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapp
 1¦Cours¦Angle droit¦Combien de degrés mesure un angle droit ?¦90¦180~vocabulaire//100~vocabulaire//45~vocabulaire¦C'est l'angle de l'équerre.¦Un angle droit mesure 90°.
 1¦Cours¦Angle plat¦Combien de degrés mesure un angle plat ?¦180¦90~vocabulaire//360~vocabulaire¦Un angle plat vaut deux angles droits.¦2 × 90° = 180°.
 1¦Cours¦Vocabulaire¦?Dans l'angle xOy, le point O s'appelle…¦le sommet¦le côté~vocabulaire//la bissectrice~vocabulaire//la mesure~vocabulaire¦Les deux demi-droites partent de ce point.¦O est le sommet ; [Ox) et [Oy) sont les côtés.
-1¦Cours¦Notation¦?Dans l'angle noté ABC (chapeau sur B), quel est le sommet ?¦B¦A~notation//C~notation¦Le sommet est toujours la lettre du milieu.¦Dans ABC, le sommet est B.
+1¦Cours¦Notation¦?Dans l'angle noté ABC (chapeau sur B), quel est le sommet ?¦B¦A~notation_figure//C~notation_figure¦Le sommet est toujours la lettre du milieu.¦Dans ABC, le sommet est B.
 1¦Cours¦Vrai ou faux¦?Vrai ou faux : un angle de 90° est un angle aigu.¦Faux¦Vrai~vocabulaire¦Un angle aigu est plus petit que l'angle droit.¦Faux : un angle de 90° est un angle droit.
 2¦Cours¦Bissectrice¦?La bissectrice d'un angle est la demi-droite qui…¦partage l'angle en deux angles égaux¦est perpendiculaire à un côté~vocabulaire//passe par le milieu d'un côté~vocabulaire//prolonge un côté~vocabulaire¦« Bi » veut dire deux.¦La bissectrice part du sommet et coupe l'angle en deux angles de même mesure.
 2¦Calcul¦Bissectrice¦Un angle mesure 70°. Sa bissectrice le partage en deux angles de combien de degrés ?¦35¦140~operation//70~cours¦Deux angles égaux.¦70 ÷ 2 = 35°.
 2¦Calcul¦Angles adjacents¦Deux angles adjacents forment un angle droit. L'un mesure 37°. Combien de degrés mesure l'autre ?¦53¦143~cours//63~soustraction//127~operation¦Leur somme vaut 90°.¦90 − 37 = 53°.
 2¦Calcul¦Angles adjacents¦Deux angles adjacents forment un angle plat. L'un mesure 115°. Combien de degrés mesure l'autre ?¦65¦245~cours//75~soustraction¦Leur somme vaut 180°.¦180 − 115 = 65°.
 2¦Calcul¦Rapporteur¦Sur le rapporteur, le côté [Ox) est sur le 0 de la graduation extérieure et [Oy) passe par 40 sur cette même graduation. Combien mesure l'angle xOy, en degrés ?¦40¦140~angle_mesure¦On lit sur la graduation qui part de 0 sur le côté [Ox).¦On lit 40 sur la graduation qui commence à 0 : l'angle mesure 40°.
-2¦Géométrie¦Construction d'un angle¦@Construis un angle de 60°.¦angle=60¦¦Trace un segment, puis un deuxième segment depuis la même extrémité : l'angle s'affiche.¦Les deux côtés partent du même sommet et forment 60°.
-2¦Géométrie¦Angle droit¦@Construis un angle droit avec l'équerre.¦perp¦¦Trace une droite, puis outil Perpendiculaire : clique sur la droite, puis sur un point.¦Deux droites perpendiculaires forment un angle de 90°.
-3¦Géométrie¦Construction d'un angle¦@Construis un angle obtus de 120°.¦angle=120¦¦Deux segments depuis le même point ; regarde l'angle affiché.¦120° est entre 90° et 180° : c'est un angle obtus.
-3¦Géométrie¦Bissectrice¦@Construis un angle de 80°, puis sa bissectrice (deux angles de 40°).¦angle=80&angle=40¦¦Trace les deux côtés, puis un troisième segment depuis le sommet.¦La bissectrice partage 80° en deux angles de 40°.
+2¦Géométrie¦Construction d'un angle¦@Construis un angle de 60°.¦angle=60¦¦Trace un premier côté avec la règle. Pose le centre du rapporteur sur le sommet et le 0 sur ce côté, marque un point à la bonne graduation, puis trace le deuxième côté.¦Les deux côtés partent du même sommet et forment 60°.
+2¦Géométrie¦Angle droit¦@Construis un angle droit avec l'équerre.¦perp¦¦Trace un côté avec la règle. Pose l'angle droit de l'équerre sur une extrémité, un côté de l'équerre le long de ton trait, puis trace le long de l'autre côté.¦Deux droites perpendiculaires forment un angle de 90°.
+3¦Géométrie¦Construction d'un angle¦@Construis un angle obtus de 120°.¦angle=120¦¦Avec le rapporteur : centre sur le sommet, 0 sur le premier côté. Lis la graduation qui part de ce 0.¦120° est entre 90° et 180° : c'est un angle obtus.
+3¦Géométrie¦Bissectrice¦@Construis un angle de 80°, puis sa bissectrice (deux angles de 40°).¦angle=80&angle=40¦¦Avec le rapporteur, marque aussi un point à la moitié de l'angle, puis trace la demi-droite du sommet jusqu'à ce point.¦La bissectrice partage 80° en deux angles de 40°.
 3¦Calcul¦Angles et horloge¦À 3 h précises, quel angle forment les deux aiguilles d'une montre, en degrés ?¦90¦3~lecture//180~angle_mesure//30~oubli_etape¦Un tour complet fait 360° pour 12 heures.¦360 ÷ 12 = 30° par heure ; 3 × 30 = 90°.
 3¦Problème¦Angles au centre¦Une galette est partagée en parts égales ; chaque part forme un angle de 45° au centre. Combien y a-t-il de parts ?¦8¦4~angle_mesure//2~angle_mesure¦Un tour complet mesure 360°.¦360 ÷ 45 = 8 parts.
 3¦Problème¦Angles adjacents¦Un portail s'ouvre de 35°, puis encore de 50°. De combien de degrés est-il ouvert en tout ?¦85¦15~operation¦Les deux angles sont adjacents.¦35 + 50 = 85°.
@@ -683,7 +689,7 @@ intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapp
 2¦Calcul¦Calcul vectoriel¦?3(u + v) est égal à…¦3u + 3v¦3u + v~distributivite//u + 3v~distributivite//6uv~operation¦3 multiplie chaque vecteur.¦3(u + v) = 3u + 3v.
 2¦Calcul¦Calcul vectoriel¦?4u − 6u est égal à…¦−2u¦2u~signe//−10u~signe//10u~signe¦Calcule 4 − 6.¦(4 − 6)u = −2u.
 2¦Calcul¦Colinéarité¦?Si v = −2u, alors u et v sont…¦colinéaires de sens contraires¦colinéaires de même sens~signe//non colinéaires~vecteur//orthogonaux~vecteur¦−2 est négatif.¦v = −2u : même direction, sens contraire.
-2¦Géométrie¦Construction¦@Trace un segment [AB] de 4 cm, puis un segment [CD] parallèle à [AB] et de longueur 8 cm (ainsi CD→ = 2·AB→).¦seg=4&seg=8&para¦¦Trace [AB], puis une parallèle, puis [CD] sur cette parallèle.¦[CD] a la même direction que [AB] et une longueur double.
+2¦Géométrie¦Construction¦@Trace un segment [AB] de 4 cm, puis un segment [CD] parallèle à [AB] et de longueur 8 cm (ainsi CD→ = 2·AB→).¦seg=4&seg=8&para¦¦Trace [AB]. Avec l'équerre, construis une parallèle à (AB) (deux perpendiculaires successives), puis mesure [CD] sur cette parallèle avec la règle.¦[CD] a la même direction que [AB] et une longueur double.
 3¦Calcul¦Alignement¦?AC→ = 3·AB→. Que peut-on dire des points A, B et C ?¦ils sont alignés¦ABC est un triangle rectangle~vecteur//B est le milieu de [AC]~vecteur//ils forment un triangle quelconque~vecteur¦AB→ et AC→ sont colinéaires et ont un point commun.¦Vecteurs colinéaires avec le point A en commun : A, B et C sont alignés.
 3¦Calcul¦Alignement¦AC→ = 3·AB→ et AB = 2 cm. Combien mesure AC, en cm ?¦6¦5~operation//2/3~inversion¦La longueur est multipliée par 3.¦AC = 3 × 2 = 6 cm.
 3¦Calcul¦Milieu¦?I est le milieu de [AB]. IA→ + IB→ est égal à…¦le vecteur nul¦AB→~vecteur//2·IA→~signe//BA→~vecteur¦IA→ et IB→ sont opposés.¦IA→ = −IB→, donc IA→ + IB→ = 0→.
@@ -708,7 +714,7 @@ intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapp
 3¦Calcul¦Parallélogramme¦A(0 ; 0), B(4 ; 1) et C(5 ; 4). ABCD est un parallélogramme. Quelle est l'abscisse de D ?¦1¦9~vecteur//-1~signe¦ABCD parallélogramme ⇔ AB→ = DC→.¦D = C − AB→ = (5 − 4 ; 4 − 1) = (1 ; 3).
 3¦Calcul¦Parallélogramme¦A(0 ; 0), B(4 ; 1) et C(5 ; 4). ABCD est un parallélogramme. Quelle est l'ordonnée de D ?¦3¦5~vecteur//-3~signe¦AB→ = DC→.¦D(1 ; 3).
 3¦Calcul¦Alignement¦A(1 ; 1), B(3 ; 5) et C(4 ; y). Pour quelle valeur de y les trois points sont-ils alignés ?¦7¦9~vecteur//6~operation¦AB→(2 ; 4) et AC→(3 ; y − 1) doivent être colinéaires.¦2(y − 1) − 4 × 3 = 0, donc y − 1 = 6 et y = 7.
-3¦Géométrie¦Norme et quadrillage¦@Sur le quadrillage (1 carreau = 1 cm), trace le segment qui représente le vecteur (3 ; 4) : 3 carreaux vers la droite et 4 vers le haut.¦seg=5¦¦Place le deuxième point 3 cm à droite et 4 cm plus haut.¦Le segment mesure 5 cm : c'est la norme de (3 ; 4), car 3² + 4² = 25.
+3¦Géométrie¦Norme et quadrillage¦@Sur le quadrillage (1 carreau = 1 cm), trace le segment qui représente le vecteur (3 ; 4) : 3 carreaux vers la droite et 4 vers le haut.¦seg=5¦¦Marque un point sur un croisement du quadrillage. Compte les carreaux pour marquer le deuxième point, puis relie les deux points avec la règle.¦Le segment mesure 5 cm : c'est la norme de (3 ; 4), car 3² + 4² = 25.
 3¦Problème¦Norme d'un vecteur¦Un élève part de l'école, fait 300 m vers l'est puis 400 m vers le nord. À quelle distance de l'école se trouve-t-il, en m ?¦500¦700~operation//250000~racine¦Le déplacement est le vecteur (300 ; 400) : calcule sa norme.¦√(300² + 400²) = √250 000 = 500 m.
 # 3E¦4¦Racines carrées
 1¦Cours¦Définition¦Calcule √81.¦9¦40,5~racine//6561~racine¦Quel nombre positif a pour carré 81 ?¦9 × 9 = 81, donc √81 = 9.
@@ -729,7 +735,7 @@ intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapp
 3¦Calcul¦Identités remarquables¦?(√3 + 1)² est égal à…¦4 + 2√3¦4~double_produit//4 + √3~double_produit//2 + 2√3~racine¦(a + b)² = a² + 2ab + b².¦3 + 2√3 + 1 = 4 + 2√3.
 3¦Calcul¦Identités remarquables¦Calcule (√5 − 2)(√5 + 2).¦1¦9~signe//3~racine¦(a − b)(a + b) = a² − b².¦(√5)² − 2² = 5 − 4 = 1.
 3¦Géométrie¦Diagonale du carré¦?La diagonale d'un carré de côté 5 cm mesure…¦5√2 cm¦10 cm~operation//√10 cm~racine//25 cm~racine¦Pythagore dans le triangle formé par deux côtés et la diagonale.¦d² = 5² + 5² = 50, donc d = √50 = 5√2 cm.
-3¦Géométrie¦Diagonale du carré¦@Construis deux côtés perpendiculaires de 3 cm d'un carré, puis sa diagonale : elle mesure 3√2 ≈ 4,24 cm.¦seg=3&perp&seg=4,24¦¦Deux segments de 3 cm qui partent du même point à angle droit, puis le segment qui joint leurs extrémités.¦d = √(3² + 3²) = √18 = 3√2 ≈ 4,24 cm.
+3¦Géométrie¦Diagonale du carré¦@Construis deux côtés perpendiculaires de 3 cm d'un carré, puis sa diagonale : elle mesure 3√2 ≈ 4,24 cm.¦seg=3&perp&seg=4,24¦¦Avec l'équerre, marque 3 cm sur chaque côté de l'angle droit et trace ces deux côtés. Relie ensuite les deux extrémités avec la règle.¦d = √(3² + 3²) = √18 = 3√2 ≈ 4,24 cm.
 3¦Problème¦Racine et aire¦Un champ carré a une aire de 2 500 m². Quelle est la longueur de son côté, en m ?¦50¦625~racine//1250~racine¦Côté = √aire.¦√2 500 = 50 m.
 # TLEA¦1¦Statistiques
 1¦Cours¦Vocabulaire¦?Dans une enquête sur la taille des élèves d'une classe, la taille est…¦le caractère étudié¦la population~statistique//l'effectif~statistique//la fréquence~statistique¦Ce que l'on mesure sur chaque élève.¦La population : les élèves ; le caractère : la taille.
@@ -821,11 +827,11 @@ intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapp
 1¦Calcul¦Suite définie par récurrence¦u₀ = 2 et uₙ₊₁ = 3uₙ − 1. Calcule u₂.¦14¦5~suite_rang//17~operation¦Calcule d'abord u₁.¦u₁ = 3 × 2 − 1 = 5 ; u₂ = 3 × 5 − 1 = 14.
 1¦Calcul¦Terme général¦(uₙ) est arithmétique, u₁ = 5 et r = 3. Calcule u₂₀.¦62¦65~suite_rang//59~suite_rang¦uₙ = u₁ + (n − 1) × r.¦5 + 19 × 3 = 62.
 1¦Calcul¦Terme général¦(vₙ) est géométrique, v₁ = 2 et q = 3. Calcule v₅.¦162¦486~suite_rang//54~suite_rang¦vₙ = v₁ × qⁿ⁻¹.¦2 × 3⁴ = 162.
-1¦Cours¦Sens de variation¦?Si uₙ₊₁ − uₙ > 0 pour tout n, la suite est…¦croissante¦décroissante~signe//convergente~limite//positive~cours¦Chaque terme est plus grand que le précédent.¦uₙ₊₁ > uₙ : la suite est croissante.
+1¦Cours¦Sens de variation¦?Si uₙ₊₁ − uₙ > 0 pour tout n, la suite est…¦croissante¦décroissante~signe//convergente~cours//positive~cours¦Chaque terme est plus grand que le précédent.¦uₙ₊₁ > uₙ : la suite est croissante.
 1¦Cours¦Limite d'une suite géométrique¦?Si 0 < q < 1, la limite de qⁿ est…¦0¦1~limite//+∞~limite//q~limite¦Calcule 0,5², 0,5³, 0,5¹⁰…¦Pour 0 < q < 1, qⁿ tend vers 0.
 2¦Calcul¦Limite¦?La limite de 2ⁿ est…¦+∞¦0~limite//2~limite¦2¹⁰ = 1 024, 2²⁰ ≈ 1 000 000…¦q = 2 > 1 : 2ⁿ tend vers +∞.
 2¦Calcul¦Limite¦?La limite de (3n + 1)/(n + 2) est…¦3¦1/2~limite//1~limite//+∞~limite¦Garde les termes de plus haut degré.¦3n/n = 3.
-2¦Cours¦Convergence¦?Une suite croissante et majorée est…¦convergente¦divergente~limite//constante~cours//décroissante~signe¦Elle monte sans dépasser un plafond.¦Théorème : toute suite croissante et majorée converge.
+2¦Cours¦Convergence¦?Une suite croissante et majorée est…¦convergente¦divergente~limite//constante~cours//décroissante~cours¦Elle monte sans dépasser un plafond.¦Théorème : toute suite croissante et majorée converge.
 2¦Calcul¦Limite d'une suite récurrente¦u₀ = 1 et uₙ₊₁ = 0,5 uₙ + 3. La suite converge. Quelle est sa limite ?¦6¦3~oubli_etape//2~signe¦La limite ℓ vérifie ℓ = 0,5 ℓ + 3.¦0,5 ℓ = 3, donc ℓ = 6.
 2¦Calcul¦Somme géométrique¦Calcule 1 + 3 + 9 + … + 3⁵.¦364¦1093~suite_rang//243~oubli_etape¦6 termes de raison 3 : (3⁶ − 1) ÷ (3 − 1).¦(729 − 1) ÷ 2 = 364.
 2¦Calcul¦Somme arithmétique¦Calcule la somme des 20 premiers nombres impairs : 1 + 3 + 5 + … + 39.¦400¦380~suite_rang//420~suite_rang¦20 termes, premier 1, dernier 39.¦20 × (1 + 39) ÷ 2 = 400.
@@ -866,7 +872,7 @@ intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapp
 1¦Cours¦Dérivée et variations¦?Si f'(x) > 0 sur un intervalle I, alors f est…¦strictement croissante sur I¦positive sur I~cours//décroissante sur I~signe¦Le signe de f' donne le sens de variation.¦f' > 0 sur I : f est strictement croissante sur I.
 1¦Calcul¦Asymptote verticale¦La courbe de f(x) = (2x + 1)/(x − 4) a une asymptote verticale d'équation x = a. Que vaut a ?¦4¦-4~signe//-1/2~limite¦Quelle valeur annule le dénominateur ?¦x − 4 = 0 pour x = 4.
 2¦Calcul¦Continuité¦f(x) = (x² − 4)/(x − 2) si x ≠ 2, et f(2) = k. Pour quelle valeur de k la fonction f est-elle continue en 2 ?¦4¦0~limite//2~limite¦Simplifie le quotient.¦f(x) = x + 2 pour x ≠ 2 ; la limite en 2 est 4.
-2¦Calcul¦Limite trigonométrique¦Calcule la limite de sin(3x)/x quand x tend vers 0.¦3¦1~derivee_composee//0~limite//1/3~inversion¦sin(X)/X tend vers 1 quand X tend vers 0.¦sin(3x)/x = 3 × sin(3x)/(3x), qui tend vers 3.
+2¦Calcul¦Limite trigonométrique¦Calcule la limite de sin(3x)/x quand x tend vers 0.¦3¦1~limite//0~limite//1/3~inversion¦sin(X)/X tend vers 1 quand X tend vers 0.¦sin(3x)/x = 3 × sin(3x)/(3x), qui tend vers 3.
 2¦Calcul¦Asymptote oblique¦f(x) = x + 1 + 2/x. La droite y = x + b est asymptote oblique en +∞. Que vaut b ?¦1¦2~limite//0~oubli_etape¦Que devient 2/x en +∞ ?¦2/x tend vers 0 : f(x) − (x + 1) tend vers 0, donc b = 1.
 2¦Calcul¦Position par rapport à une asymptote¦?f(x) = x + 1 + 2/x. Pour x > 0, la courbe est … la droite d'équation y = x + 1.¦au-dessus de¦en dessous de~signe//confondue avec~cours¦Étudie le signe de f(x) − (x + 1).¦f(x) − (x + 1) = 2/x > 0 pour x > 0 : la courbe est au-dessus.
 2¦Calcul¦Dérivée d'une composée¦?La dérivée de f(x) = √(2x + 1) est…¦1/√(2x + 1)¦1/(2√(2x + 1))~derivee_composee//2√(2x + 1)~derivee//√2~derivee¦(√u)' = u'/(2√u).¦u' = 2 : f'(x) = 2/(2√(2x + 1)) = 1/√(2x + 1).
@@ -874,7 +880,7 @@ intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapp
 2¦Calcul¦Extremum¦f(x) = x³ − 3x a un minimum local en x = 1. Quelle est sa valeur ?¦-2¦1~lecture//0~oubli_etape¦Calcule f(1).¦f(1) = 1 − 3 = −2.
 2¦Calcul¦Théorème des valeurs intermédiaires¦?f est continue et strictement croissante sur [0 ; 2], f(0) = −1 et f(2) = 3. L'équation f(x) = 0 a…¦une seule solution dans [0 ; 2]¦aucune solution~cours//deux solutions~cours//une infinité de solutions~cours¦0 est entre f(0) et f(2), et f est strictement monotone.¦Théorème de la bijection : une seule solution dans [0 ; 2].
 3¦Calcul¦Tangente¦f(x) = x² + 1. La tangente au point d'abscisse 1 a pour équation y = ax + b. Que vaut b ?¦0¦2~signe//1~oubli_etape¦y = f'(1)(x − 1) + f(1).¦f(1) = 2 et f'(1) = 2 : y = 2(x − 1) + 2 = 2x, donc b = 0.
-3¦Calcul¦Parité¦?La fonction f(x) = x³ − x est…¦impaire¦paire~signe//ni paire ni impaire~cours¦Calcule f(−x).¦f(−x) = −x³ + x = −f(x) : f est impaire.
+3¦Calcul¦Parité¦?La fonction f(x) = x³ − x est…¦impaire¦paire~cours//ni paire ni impaire~cours¦Calcule f(−x).¦f(−x) = −x³ + x = −f(x) : f est impaire.
 3¦Calcul¦Dérivée trigonométrique¦?La dérivée de f(x) = cos(2x) est…¦−2 sin(2x)¦2 sin(2x)~signe//−sin(2x)~derivee_composee//sin(2x)~signe¦(cos u)' = −u' sin u.¦u = 2x, u' = 2 : f'(x) = −2 sin(2x).
 3¦Problème¦Optimisation¦Dans une feuille carrée de 12 cm de côté, on découpe un carré de côté x à chaque coin pour faire une boîte : V(x) = x(12 − 2x)², avec 0 < x < 6. Pour quelle valeur de x le volume est-il maximal, en cm ?¦2¦6~lecture//3~derivee¦V'(x) = (12 − 2x)(12 − 6x).¦V'(x) = 0 pour x = 2 (x = 6 est exclu) : x = 2 cm.
 3¦Problème¦Optimisation¦Avec V(x) = x(12 − 2x)², quel est le volume maximal, en cm³ ?¦128¦64~oubli_etape//144~lecture¦Calcule V(2).¦V(2) = 2 × 8² = 128 cm³.
@@ -906,7 +912,7 @@ const CL={'6E':'6e','3E':'3e',TLEA:'Tle A',TLED:'Tle D'};
 const COL=['id_trace','code_eleve','code_exercice','reponse_donnee','resultat','type_erreur','numero_essai','indices_vus','correction_ouverte','temps_reponse_s','je_ne_sais_pas','date_heure','contexte','classe','chapitre','competence','niveau','rubrique','enonce','bonne_reponse','figure','reformulation_vue'];
 /* ---- types d'erreurs ---- */
 const TY={};$('types').textContent.trim().split('\n').forEach(l=>{const p=l.trim().split('¦');if(p.length>=4)TY[p[0]]={nom:p[1],regle:p[2],astuce:p[3]}});
-const lib=t=>t==='non_prevue'?'Erreur non prévue':TY[t]?TY[t].nom:(t.charAt(0).toUpperCase()+t.slice(1)).replace(/_/g,' ');
+const lib=t=>t==='non_prevue'?'Erreur nouvelle, à examiner':TY[t]?TY[t].nom:(t.charAt(0).toUpperCase()+t.slice(1)).replace(/_/g,' ');
 /* ---- banque ---- */
 const CH=[],Q=[],QI={};let c=null;
 $('banque').textContent.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;const p=l.split('¦');
@@ -952,18 +958,16 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>voir(b.dataset.
 /* ---- accueil ---- */
 const mes=()=>T.filter(t=>t.code_eleve===moi.code);
 const dern=()=>{const m={};mes().forEach(t=>m[t.code_exercice]=t);return m};
-const aRefaire=()=>{const m=dern();return Object.keys(m).filter(k=>m[k].resultat==='faux'&&QI[k]&&QI[k].ch.cl===moi.cl).sort((a,b)=>m[a].date_heure<m[b].date_heure?-1:1).slice(0,10).map(k=>QI[k])};
 function accueil(){
  $('cl').innerHTML=Object.keys(CL).map(k=>`<button data-k="${k}" aria-pressed="${k===moi.cl}">${CL[k]}</button>`).join('');
  const m=dern(),l=CH.filter(x=>x.cl===moi.cl);
- $('chs').innerHTML=l.map(x=>{const f=x.q.filter(q=>m[q.code]).length,j=x.q.filter(q=>m[q.code]&&m[q.code].resultat==='juste').length;return`<button class="ch" data-n="${x.n}"><span data-n="${x.n}"><b>${E(x.t)}</b></span><span class="d">${f?`<span class="ok">${j} juste${j>1?'s':''}</span> sur ${x.q.length}`:x.q.length+' questions'}</span></button>`}).join('');
+ $('chs').innerHTML=l.map(x=>{const f=x.q.filter(q=>m[q.code]).length;return`<button class="ch" data-n="${x.n}"><span data-n="${x.n}"><b>${E(x.t)}</b></span><span class="d">${f?`${f} faite${f>1?'s':''} sur ${x.q.length}`:x.q.length+' questions'}</span></button>`}).join('');
  const v=$('jusq').value;$('jusq').innerHTML=l.map(x=>`<option>${x.n}</option>`).join('');$('jusq').value=l.some(x=>x.n==v)?v:l.length;
- const n=aRefaire().length;$('rev').disabled=!n;$('revT').textContent=n?`${n} question${n>1?'s':''} à refaire dans cette classe.`:"Aucune erreur à refaire pour l'instant."}
+}
 $('code').oninput=()=>{const v=$('code').value.trim().toUpperCase();moi.code=codeOk(v)?v:'';if(moi.code||!v)garder('moi',moi);$('codeM').className='d';$('codeM').textContent=moi.code?'Code enregistré.':'Une lettre puis des chiffres, par exemple E0347.';accueil()};
 $('cl').onclick=e=>{const b=e.target.closest('button');if(b){moi.cl=b.dataset.k;garder('moi',moi);accueil()}};
 const pret=()=>{if(moi.code)return true;$('codeM').className='ko';$('codeM').textContent="Écris d'abord ton code élève.";$('code').focus();scrollTo(0,0);return false};
 $('chs').onclick=e=>{const b=e.target.closest('.ch');if(b&&pret()){const x=CH.find(x=>x.cl===moi.cl&&x.n==b.dataset.n);lancer('chapitre',x.q,`Chapitre ${x.n} : ${x.t}`)}};
-$('rev').onclick=()=>{if(pret())lancer('revision',aRefaire(),'Révision de mes erreurs')};
 $('test').onclick=()=>{if(!pret())return;const n={};mes().forEach(t=>{if(t.contexte==='test')n[t.code_exercice]=(n[t.code_exercice]||0)+1});
  lancer('test',CH.filter(x=>x.cl===moi.cl&&x.n<=+$('jusq').value).map(x=>{const c=x.q.filter(q=>q.kind!=='construction');return c.reduce((a,b)=>(n[b.code]||0)<(n[a.code]||0)?b:a)}),'Test '+CL[moi.cl])};
 /* ---- séance ---- */
@@ -976,11 +980,11 @@ function poser(){const q=S.q=S.qs[S.i];S.fini=false;S.essai=0;S.ind=0;S.ref=0;$(
  $('jC').innerHTML=`<span class="rub">${E(q.rub)}</span>${E(q.comp)}`;$('en').textContent=q.en;
  $('op').hidden=!q.qcm;$('sai').hidden=q.qcm||q.kind==='construction';$('rep').value='';$('fb').hidden=true;
  document.querySelectorAll('#sai .t').forEach(b=>b.hidden=q.kind!=='nombre');$('rep').setAttribute('inputmode',q.kind==='nombre'?'decimal':'text');$('rep').placeholder=q.kind==='texte'?'Écris un mot':'';
- if(q.qcm){const o=[q.r,...q.er.map(e=>e[0])];for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}S.op=o;$('op').innerHTML=o.map((x,i)=>`<button data-i="${i}">${E(x)}</button>`).join('')}
+ if(q.qcm){const o=[q.r,...q.er.map(e=>e[0])];for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}S.op=o;S.choix=null;$('op').innerHTML=o.map((x,i)=>`<button data-i="${i}" aria-pressed="false">${E(x)}</button>`).join('')}
+ $('opV').hidden=true;const cs=consigne(q);$('consigne').hidden=!cs;$('consigne').textContent=cs;
  GEO.preparer(q);
  boutons();chrono();$('en').focus({preventScroll:true})}
-function boutons(){const t=S.ctx==='test',f=S.fini;$('suiv').hidden=!f&&(t||!S.essai);$('suiv').textContent=S.i+1<S.qs.length?(f?'Question suivante':'Passer à la suivante'):'Terminer';$('suiv').className=f?'p':'';
- $('ind').hidden=t||f||S.ind>0;$('nsp').hidden=f;$('cor').hidden=t||(!f&&!S.essai)||S.vuCor;$('geoOk').disabled=f;
+function boutons(){const f=S.fini;$('nsp').hidden=f;$('geoOk').disabled=f;
  document.querySelectorAll('#op button,#sai button,#rep').forEach(b=>{if(f)b.disabled=true;else if(!b.classList.contains('faux'))b.disabled=false})}
 const date=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
 let serie=0;
@@ -988,22 +992,21 @@ function noter(a,nsp,jug,fig){const q=S.q,[r,ty]=nsp?['faux','']:(jug||juger(q,a
  const t={id_trace:moi.code+'-'+Date.now().toString(36)+(serie++).toString(36),code_eleve:moi.code,code_exercice:q.code,reponse_donnee:nsp?'':a,resultat:r,type_erreur:ty,numero_essai:mes().filter(x=>x.code_exercice===q.code&&x.contexte===S.ctx).length+1,indices_vus:S.ind,correction_ouverte:VU[k]?'oui':'non',temps_reponse_s:Math.max(1,Math.round(ecoule()/1000)),je_ne_sais_pas:nsp?'oui':'non',date_heure:date(),contexte:S.ctx,classe:CL[q.ch.cl],chapitre:q.ch.t,competence:q.comp,niveau:q.niv,rubrique:q.rub,enonce:q.en,bonne_reponse:q.r,figure:fig||'',reformulation_vue:S.ref?'oui':'non'};
  T.push(t);garder('traces',T.map(arr));S.essai++;if(S.essai===1)S.res.push({q,ok:r==='juste',a:nsp?'Je ne sais pas':a});return t}
 function dire(h,k){$('fb').hidden=false;$('fb').className=k||'';$('fb').innerHTML=h}
-const corrige=()=>{VU[moi.code+'|'+S.q.code]=1;garder('corr',VU);S.vuCor=true;return`<p><b>Correction.</b> ${E(S.q.cor)}</p>`};
 const aide=ty=>TY[ty]?`<p><b>🔍 ${E(TY[ty].nom)}</b></p><p>📏 ${E(TY[ty].regle)}</p><p>💡 ${E(TY[ty].astuce)}</p>`:'';
-function repondre(a,nsp,bt,jug,fig){if(!S||S.fini)return;const t=noter(a,nsp,jug,fig);
- if(S.ctx==='test'){suivant();return}
- if(t.resultat==='juste'){S.fini=true;clearInterval(tic);dire(`<p class="ok">Juste !</p>`,'o')}
- else{if(bt)bt.className='faux',bt.disabled=true;
-  const reste=S.q.qcm&&S.q.er.length<2?1:3;
-  if(S.essai>=reste){S.fini=true;clearInterval(tic);dire(`<p class="ko">${nsp?"D'accord, voici comment faire.":'Pas encore.'}</p>`+(nsp?'':aide(t.type_erreur))+corrige(),'f')}
-  else{dire(`<p class="ko">${nsp?"Merci de l'avoir dit. Lis l'indice et essaie encore.":'Pas encore.'+(t.type_erreur&&t.type_erreur!=='non_prevue'?'':' Relis bien la question.')}</p>`+(nsp?indice():aide(t.type_erreur)),'f');$('rep').value='';chrono()}}
- boutons()}
-const indice=()=>{S.ind=1;return`<p><b>Indice.</b> ${E(S.q.ind)}</p>`};
+function repondre(a,nsp,bt,jug,fig){if(!S||S.fini)return;noter(a,nsp,jug,fig);S.fini=true;suivant()}
 function suivant(){S.vuCor=false;if(++S.i<S.qs.length)poser();else fin()}
-$('op').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)repondre(S.op[+b.dataset.i],false,b)};
+$('op').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.choix=+b.dataset.i;$('op').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('opV').hidden=false};
+$('opOk').onclick=()=>{if(S&&S.choix!=null)repondre(S.op[S.choix])};
+/* Les élèves écrivent souvent l'unité (« 1250 m ») : on la retire si le reste est bien un nombre. */
+const UNITES=/\s*(?:mm|cm|dm|km|m²|m2|m|kg|g|l|f|fcfa|francs?|°c|°|degrés?|%|s|min|h|ans?|u\.?\s?a\.?|unités? d'aire|élèves?|habitants?)\.?$/i;
+const sansUnite=a=>{const b=a.replace(UNITES,'').trim();return b&&val(b)!==null?b:a};
+function consigne(q){if(q.kind==='nombre'){const m=q.en.match(/,\s*en\s+([^ ?.,]+(?:\s?²)?)\s*\?/),u=m?m[1]:'';
+  return u?`✏️ Écris seulement le nombre, sans l'unité : par exemple « 25 » et non « 25 ${u} ».`:'✏️ Écris seulement un nombre, par exemple 12, −4, 3,5 ou 5/7.'}
+ if(q.kind==='texte')return"✏️ Écris seulement le mot (ou les mots) qui manque(nt).";if(q.kind==='qcm')return"✏️ Choisis une réponse, puis clique sur « Valider ma réponse ».";
+ if(q.kind==='construction')return"✏️ Fais la figure, puis clique sur « Rendre ma figure ».";return''}
 $('sai').onsubmit=e=>{e.preventDefault();const a=$('rep').value.trim(),q=S.q;
  if(q.kind==='texte'){if(!a){dire('<p class="ko">Écris ta réponse.</p>');return}repondre(a);return}
- if(val(a)===null){dire('<p class="ko">Écris un nombre, par exemple 12, −4, 3,5 ou 5/7.</p>');return}repondre(net(a))};
+ const b=sansUnite(a);if(val(b)===null){dire('<p class="ko">Écris seulement un nombre, sans unité : par exemple 12, −4, 3,5 ou 5/7.</p>');return}repondre(net(b))};
 document.querySelectorAll('#sai .t').forEach(b=>b.onclick=()=>{const r=$('rep'),p=r.selectionStart==null?r.value.length:r.selectionStart;r.value=r.value.slice(0,p)+b.dataset.c+r.value.slice(r.selectionEnd==null?p:r.selectionEnd);r.focus();r.setSelectionRange(p+1,p+1)});
 $('nsp').onclick=()=>repondre('',true);
 const autrement=q=>{if(REF[q.code])return REF[q.code];const d={qcm:'Lis chaque proposition, puis choisis celle qui est juste.',texte:'Écris le mot qui manque.',nombre:'Écris un seul nombre comme réponse.',construction:"Fais la figure dans l'espace de construction."};return d[q.kind]};
@@ -1011,97 +1014,260 @@ $('pcqB').onclick=()=>{if(!S)return;const z=$('refo');if(!z.hidden){z.hidden=tru
  S.ref=1;const q=S.q,m=motsDe(q.en);
  z.innerHTML=`<p><b>Autrement dit :</b> ${E(autrement(q))}</p>`+(m.length?`<p><b>Les mots à connaître :</b></p><ul>${m.map(([a,b])=>`<li><b>${E(a)}</b> : ${E(b)}</li>`).join('')}</ul>`:'');
  z.hidden=false;$('pcqB').textContent='Masquer l\'explication'};
-$('ind').onclick=()=>{const h=$('fb').hidden?'':$('fb').innerHTML;dire(h+indice(),$('fb').className);boutons()};
-$('cor').onclick=()=>{dire($('fb').innerHTML+corrige(),$('fb').className);boutons()};
-$('suiv').onclick=suivant;$('stop').onclick=()=>S.res.length?fin():voir('exos');
-function fin(){const s=S,n=s.res.filter(r=>r.ok).length;voir('fin');
- $('v-fin').innerHTML=`<h2>${n} réponse${n>1?'s':''} juste${n>1?'s':''} du premier coup sur ${s.res.length}</h2><p>${E(s.titre)}. ${memo?'Tes réponses sont enregistrées sur cet appareil.':'Télécharge ton fichier avant de fermer la page.'}</p><div class="r"><button class="p" id="fD">Fichier pour le professeur</button><button id="fR">Retour aux chapitres</button></div><h3>Mes premières réponses</h3><div class="scroll"><table><tr><th>Question</th><th>Ma réponse</th><th>Résultat</th></tr>${s.res.map(r=>`<tr><td>${E(r.q.en)}</td><td>${E(r.a)}</td><td class="${r.ok?'ok':'ko'}">${r.ok?'Juste':'Faux'}</td></tr>`).join('')}</table></div>`;
+$('stop').onclick=()=>S.res.length?fin():voir('exos');
+function fin(){const s=S,n=s.res.length;voir('fin');
+ $('v-fin').innerHTML=`<h2>Devoir rendu : ${n} réponse${n>1?'s':''}</h2><p>${E(s.titre)}. ${memo?'Tes réponses sont enregistrées sur cet appareil.':'Télécharge ton fichier avant de fermer la page.'} Ton professeur corrigera ton devoir.</p><div class="r"><button class="p" id="fD">Fichier pour le professeur</button><button id="fR">Retour aux chapitres</button></div><h3>Mes réponses</h3><div class="scroll"><table><tr><th>Question</th><th>Ma réponse</th></tr>${s.res.map(r=>`<tr><td>${E(r.q.en)}</td><td>${E(r.a)}</td></tr>`).join('')}</table></div>`;
  $('fD').onclick=envoyer;$('fR').onclick=()=>voir('exos')}
 
 /* =================== ESPACE DE CONSTRUCTION =================== */
 const GEO=(()=>{
- const sv=$('geoSvg'),SC=30;      // 30 pixels pour 1 cm
- let P=[],O=[],H=[],outil='seg',clics=[],souris=null,mesure='',nom=0,q=null;
- const AIDE={point:'Clique pour placer un point.',seg:'Clique deux points : la longueur du segment s\'affiche.',droite:'Clique deux points de la droite.',demi:"Clique l'origine, puis un point de la demi-droite.",cercle:'Compas : clique le centre, puis un point du cercle.',perp:'Équerre : clique une droite ou un segment, puis le point par où passe la perpendiculaire.',para:'Clique une droite ou un segment, puis le point par où passe la parallèle.',milieu:'Clique un segment : son milieu est placé.',regle:'Règle : clique deux points pour mesurer leur distance.',rap:"Rapporteur : clique un point du 1er côté, le sommet, puis un point du 2e côté.",gomme:'Clique un point, une ligne ou un cercle pour l\'effacer.'};
- const lettre=()=>{const n=nom++;return String.fromCharCode(65+n%26)+(n>=26?Math.floor(n/26):'')};
- const fmt=v=>(Math.round(v*10)/10).toFixed(1).replace('.',',');
+ /* Espace de construction : de vrais instruments (règle, équerre, rapporteur, compas) que l'élève pose,
+    déplace et fait tourner. Aucune mesure n'est affichée : l'élève lit les graduations, comme sur papier.
+    Les traits droits se tracent seulement le long d'un bord d'instrument. L'élève nomme lui-même ses points et ses droites. */
+ const sv=$('geoSvg'),inp=$('geoNom'),boiteNom=$('geoNomB');
+ let SC=30,LW=20,LH=12;
+ let P=[],O=[],H=[],outil='point',clics=[],souris=null,msg='',q=null,dispo=null,ecart=0,arc=null,drag=null,edition=null,confirmer=0;
+ const INS={regle:{vis:false,x:2,y:9,a:0},equerre:{vis:false,x:11,y:1.5,a:0},rap:{vis:false,x:8,y:8,a:0}};
+ const FORME={
+  regle:{edges:[{a:[0,0],b:[15,0],grad:1},{a:[-0.5,2.5],b:[15.5,2.5]}],move:[7.5,1.6],rot:[14.7,1.6]},
+  equerre:{edges:[{a:[0,0],b:[8,0],grad:1},{a:[0,0],b:[0,5],grad:1},{a:[8,0],b:[0,5]}],move:[1.9,1.6],rot:[6.6,0.55]},
+  rap:{edges:[{a:[-6.4,0],b:[6.4,0]}],move:[0,-2.3],rot:[-4.6,-1.1],R:6}};
+ const NOMS_OUTILS={point:'✕ Point',seg:'Segment',droite:'Droite',demi:'Demi-droite',compas:'Compas',nommer:'✍ Nommer',gomme:'🧽 Gomme'};
+ const AIDE={
+  point:"Point : clique pour marquer un point (✕), puis écris son nom. Près d'une règle, il se place sur une graduation.",
+  seg:"Segment : pose d'abord la règle (ou l'équerre). Clique sur son bord au début du segment, puis à la fin. Le trait suit le bord.",
+  droite:"Droite : pose la règle, puis clique deux endroits de son bord. La droite est prolongée des deux côtés.",
+  demi:"Demi-droite : pose la règle, clique l'origine sur son bord, puis un deuxième endroit du bord.",
+  compas:"Compas : clique où tu plantes la pointe, puis où tu poses la mine (l'écartement). Tourne autour de la pointe, puis clique pour arrêter le tracé.",
+  compas2:"Compas : il garde son écartement. Clique où tu plantes la pointe, tourne, puis clique pour arrêter. Pour un autre écartement : « Changer l'écartement ».",
+  nommer:"Nommer : clique sur un point ou sur une droite, puis écris son nom (A, M, (d)…).",
+  gomme:"Gomme : clique sur un point ou un tracé pour l'effacer."};
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const pt=id=>P.find(p=>p.id===id);
- const garderH=()=>{H.push(JSON.stringify({P,O,nom}));if(H.length>60)H.shift()};
- const dims=()=>{const r=sv.getBoundingClientRect();return{w:Math.max(200,r.width),h:Math.max(200,r.height)}};
- function cm(ev){const r=sv.getBoundingClientRect();let x=(ev.clientX-r.left)/SC,y=(ev.clientY-r.top)/SC;x=Math.round(x*10)/10;y=Math.round(y*10)/10;
-  const proche=P.find(p=>Math.hypot(p.x-x,p.y-y)<0.35);return proche?{x:proche.x,y:proche.y,id:proche.id}:{x,y}}
- function point(c){if(c.id)return c.id;const p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),x:c.x,y:c.y,n:lettre()};P.push(p);return p.id}
- function dir(o){if(o.k==='ligne')return{x:o.dx,y:o.dy};const a=pt(o.a),b=pt(o.b);return{x:b.x-a.x,y:b.y-a.y}}
- function origine(o){return o.k==='ligne'?pt(o.p):pt(o.a)}
- const lineaire=o=>['seg','droite','demi','ligne'].includes(o.k);
- function dLigne(o,c){const a=origine(o),d=dir(o),L=Math.hypot(d.x,d.y);if(!L)return 99;let t=((c.x-a.x)*d.x+(c.y-a.y)*d.y)/(L*L);
-  if(o.k==='seg')t=Math.max(0,Math.min(1,t));if(o.k==='demi')t=Math.max(0,t);return Math.hypot(a.x+t*d.x-c.x,a.y+t*d.y-c.y)}
- function objetProche(c,filtre){let m=null,dm=0.4;O.forEach(o=>{if(filtre&&!filtre(o))return;const d=o.k==='cercle'?Math.abs(dist(pt(o.c),c)-o.r):dLigne(o,c);if(d<dm){dm=d;m=o}});return m}
- function angle(a,o,b){const u={x:a.x-o.x,y:a.y-o.y},v={x:b.x-o.x,y:b.y-o.y};const c=(u.x*v.x+u.y*v.y)/(Math.hypot(u.x,u.y)*Math.hypot(v.x,v.y));return Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI}
- function cliquer(ev){if(!q)return;const c=cm(ev);
-  if(outil==='point'){garderH();point(c)}
-  else if(['seg','droite','demi'].includes(outil)){clics.push(c);if(clics.length===2){if(dist(clics[0],clics[1])<0.05){clics.pop();return}garderH();const a=point(clics[0]),b=point(clics[1]);O.push({id:'o'+Date.now().toString(36),k:outil,a,b});clics=[]}}
-  else if(outil==='cercle'){clics.push(c);if(clics.length===2){const r=dist(clics[0],clics[1]);if(r<0.05){clics.pop();return}garderH();const cc=point(clics[0]);O.push({id:'o'+Date.now().toString(36),k:'cercle',c:cc,r:Math.round(r*10)/10});clics=[]}}
-  else if(outil==='perp'||outil==='para'){if(!clics.length){const o=objetProche(c,lineaire);if(o){clics.push(o);mesure=''}else mesure='Clique d\'abord sur une droite ou un segment.'}
-   else{garderH();const o=clics[0],d=dir(o),p=point(c),dd=outil==='perp'?{x:-d.y,y:d.x}:{x:d.x,y:d.y};O.push({id:'o'+Date.now().toString(36),k:'ligne',p,dx:dd.x,dy:dd.y,f:outil});clics=[]}}
-  else if(outil==='milieu'){const o=objetProche(c,x=>x.k==='seg');if(o){const a=pt(o.a),b=pt(o.b),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};if(!P.some(p=>dist(p,m)<0.01)){garderH();point(m)}}else mesure='Clique sur un segment.'}
-  else if(outil==='regle'){clics.push(c);if(clics.length===2){mesure=`Distance : ${fmt(dist(clics[0],clics[1]))} cm`;clics=[]}}
-  else if(outil==='rap'){clics.push(c);if(clics.length===3){mesure=`Angle : ${Math.round(angle(clics[0],clics[1],clics[2]))}°`;clics=[]}}
-  else if(outil==='gomme'){const p=P.find(p=>dist(p,c)<0.35);if(p){garderH();P=P.filter(x=>x!==p);O=O.filter(o=>![o.a,o.b,o.c,o.p].includes(p.id))}else{const o=objetProche(c);if(o){garderH();O=O.filter(x=>x!==o)}}}
-  dessiner()}
- function bords(a,d){const {w,h}=dims(),W=w/SC,Hh=h/SC,L=Math.hypot(d.x,d.y),k=(W+Hh)*2/L;return[{x:a.x-k*d.x,y:a.y-k*d.y},{x:a.x+k*d.x,y:a.y+k*d.y}]}
+ const nid=()=>Math.random().toString(36).slice(2,9);
+ const DEG=Math.PI/180;
+ const garderH=()=>{H.push(JSON.stringify({P,O}));if(H.length>80)H.shift()};
+ const visible=p=>p.vis||p.n;
+ const insDispo=n=>!dispo||dispo.has(n);
+ // ---------- repères ----------
+ let LR=15;
+ function dims(){const r=sv.getBoundingClientRect(),w=Math.max(240,r.width);SC=Math.min(30,Math.max(17,w/21));LW=w/SC;LH=13;sv.style.height=(LH*SC)+'px';
+  LR=Math.max(8,Math.min(15,Math.floor(LW-1.5)));const F=FORME.regle;F.edges[0].b=[LR,0];F.edges[1].b=[LR+0.5,2.5];F.move=[LR/2,1.6];F.rot=[LR-0.3,1.6];return{w,h:LH*SC}}
+ function brut(ev){const r=sv.getBoundingClientRect();return{x:(ev.clientX-r.left)/SC,y:(ev.clientY-r.top)/SC}}
+ const mond=(n,[px,py])=>{const i=INS[n],c=Math.cos(i.a),s=Math.sin(i.a);return{x:i.x+c*px-s*py,y:i.y+s*px+c*py}};
+ function bordsIns(sauf){const L=[];for(const n in INS){if(!INS[n].vis||n===sauf||!insDispo(n))continue;
+  FORME[n].edges.forEach((e,k)=>{const a=mond(n,e.a),b=mond(n,e.b),l=dist(a,b);L.push({n,k,a,b,L:l,ux:(b.x-a.x)/l,uy:(b.y-a.y)/l,grad:e.grad})})}return L}
+ function proj(e,c){const t=(c.x-e.a.x)*e.ux+(c.y-e.a.y)*e.uy;return{t,d:Math.abs(-(c.x-e.a.x)*e.uy+(c.y-e.a.y)*e.ux)}}
+ const surBord=(e,t)=>({x:e.a.x+e.ux*t,y:e.a.y+e.uy*t});
+ // ---------- lignes et arcs de la figure ----------
+ const lineaire=o=>['seg','droite','demi'].includes(o.k);
+ function geom(o){const a=pt(o.a),b=pt(o.b),l=dist(a,b)||1;return{a,b,L:l,ux:(b.x-a.x)/l,uy:(b.y-a.y)/l,k:o.k}}
+ function dansLigne(g,t){return g.k==='seg'?t>=-1e-6&&t<=g.L+1e-6:g.k==='demi'?t>=-1e-6:true}
+ function dLigne(o,c){const g=geom(o);let t=(c.x-g.a.x)*g.ux+(c.y-g.a.y)*g.uy;if(g.k==='seg')t=Math.max(0,Math.min(g.L,t));if(g.k==='demi')t=Math.max(0,t);return{d:dist(c,surBord(g,t)),p:surBord(g,t)}}
+ function dansArc(o,ang){if(Math.abs(o.sw)>=2*Math.PI-1e-3)return true;const s=o.sw>=0?1:-1;let r=((ang-o.a0)*s)%(2*Math.PI);if(r<0)r+=2*Math.PI;return r<=Math.abs(o.sw)+1e-6}
+ function dArc(o,c){const C=pt(o.c),ang=Math.atan2(c.y-C.y,c.x-C.x);if(!dansArc(o,ang))return{d:99};const p={x:C.x+o.r*Math.cos(ang),y:C.y+o.r*Math.sin(ang)};return{d:dist(c,p),p}}
+ function intersections(){const R=[],L=O.filter(lineaire),A=O.filter(o=>o.k==='arc');
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const g=geom(L[i]),h=geom(L[j]),den=g.ux*h.uy-g.uy*h.ux;if(Math.abs(den)<1e-9)continue;
+   const t=((h.a.x-g.a.x)*h.uy-(h.a.y-g.a.y)*h.ux)/den,u=((h.a.x-g.a.x)*g.uy-(h.a.y-g.a.y)*g.ux)/den;if(dansLigne(g,t)&&dansLigne(h,u))R.push(surBord(g,t))}
+  L.forEach(l=>{const g=geom(l);A.forEach(o=>{const C=pt(o.c),fx=g.a.x-C.x,fy=g.a.y-C.y,b=fx*g.ux+fy*g.uy,c=fx*fx+fy*fy-o.r*o.r,D=b*b-c;if(D<0)return;
+   [-b-Math.sqrt(D),-b+Math.sqrt(D)].forEach(t=>{const p=surBord(g,t);if(dansLigne(g,t)&&dansArc(o,Math.atan2(p.y-C.y,p.x-C.x)))R.push(p)})})});
+  for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const o1=A[i],o2=A[j],c1=pt(o1.c),c2=pt(o2.c),d=dist(c1,c2);if(d<1e-6||d>o1.r+o2.r||d<Math.abs(o1.r-o2.r))continue;
+   const a=(o1.r*o1.r-o2.r*o2.r+d*d)/(2*d),h=Math.sqrt(Math.max(0,o1.r*o1.r-a*a)),mx=c1.x+a*(c2.x-c1.x)/d,my=c1.y+a*(c2.y-c1.y)/d;
+   [[mx+h*(c2.y-c1.y)/d,my-h*(c2.x-c1.x)/d],[mx-h*(c2.y-c1.y)/d,my+h*(c2.x-c1.x)/d]].forEach(([x,y])=>{const p={x,y};if(dansArc(o1,Math.atan2(y-c1.y,x-c1.x))&&dansArc(o2,Math.atan2(y-c2.y,x-c2.x)))R.push(p)})}
+  return R}
+ // ---------- aimantation des clics ----------
+ // Ordre : point existant, croisement, graduation d'un instrument, tracé, nœud du quadrillage.
+ function accroche(c,bord){
+  let best=null,bd=0.3;
+  P.forEach(p=>{const d=dist(p,c);if(d<bd&&(!bord||proj(bord,p).d<0.06)){bd=d;best={x:p.x,y:p.y,id:p.id}}});
+  if(best)return best;
+  if(bord){let t=Math.max(0,Math.min(bord.L,proj(bord,c).t));
+   for(const o of O.filter(lineaire)){const g=geom(o),den=bord.ux*g.uy-bord.uy*g.ux;if(Math.abs(den)<1e-6)continue;
+    const s=((g.a.x-bord.a.x)*g.uy-(g.a.y-bord.a.y)*g.ux)/den,u=((g.a.x-bord.a.x)*bord.uy-(g.a.y-bord.a.y)*bord.ux)/den;if(Math.abs(s-t)<0.25&&dansLigne(g,u)&&s>=0&&s<=bord.L)return surBord(bord,s)}
+   if(bord.grad)t=Math.round(t*10)/10;return surBord(bord,t)}
+  bd=0.3;intersections().forEach(p=>{const d=dist(p,c);if(d<bd){bd=d;best=p}});if(best)return best;
+  for(const e of bordsIns()){const r=proj(e,c);if(r.d<0.3&&r.t>-0.2&&r.t<e.L+0.2){let t=Math.max(0,Math.min(e.L,r.t));if(e.grad)t=Math.round(t*10)/10;return surBord(e,t)}}
+  if(INS.rap.vis&&insDispo('rap')){const i=INS.rap,d=Math.hypot(c.x-i.x,c.y-i.y);if(d<0.3)return{x:i.x,y:i.y};
+   if(Math.abs(d-FORME.rap.R)<0.45){let ang=Math.atan2(c.y-i.y,c.x-i.x)-i.a;let deg=-ang/DEG;deg=((deg%360)+360)%360;if(deg<=180.5){deg=Math.round(deg);const a=i.a-deg*DEG;return{x:i.x+FORME.rap.R*Math.cos(a),y:i.y+FORME.rap.R*Math.sin(a)}}}}
+  bd=0.2;O.forEach(o=>{const r=o.k==='arc'?dArc(o,c):dLigne(o,c);if(r.d<bd){bd=r.d;best=r.p}});if(best)return{x:best.x,y:best.y};
+  const gx=Math.round(c.x*2)/2,gy=Math.round(c.y*2)/2;if(Math.hypot(gx-c.x,gy-c.y)<0.12)return{x:gx,y:gy};
+  return{x:c.x,y:c.y}}
+ function point(c,vis){if(c.id){const p=pt(c.id);if(vis)p.vis=true;return c.id}const p={id:'p'+nid(),x:c.x,y:c.y,n:'',vis:!!vis};P.push(p);return p.id}
+ function bordProche(c){let best=null,bd=0.4;bordsIns().forEach(e=>{const r=proj(e,c);if(r.d<bd&&r.t>-0.3&&r.t<e.L+0.3){bd=r.d;best=e}});return best}
+ function pointProche(c,tous){let best=null,bd=0.32;P.forEach(p=>{if(!tous&&!visible(p))return;const d=dist(p,c);if(d<bd){bd=d;best=p}});return best}
+ function objetProche(c,filtre){let m=null,dm=0.3;O.forEach(o=>{if(filtre&&!filtre(o))return;const r=o.k==='arc'?dArc(o,c):dLigne(o,c);if(r.d<dm){dm=r.d;m=o}});return m}
+ function nettoyerPoints(){const ut=new Set();O.forEach(o=>[o.a,o.b,o.c].forEach(x=>x&&ut.add(x)));P=P.filter(p=>visible(p)||ut.has(p.id))}
+ // ---------- tracé en cours ----------
+ let annuleA=0;
+ function annulerEnCours(){if(clics.length||arc){clics=[];arc=null;souris=null;msg='Tracé non terminé : il a été annulé.';annuleA=Date.now();return true}return false}
+ function cliquer(ev){if(!q)return;fermerNom(true);const c=brut(ev);msg='';
+  if(outil==='point'){const a=accroche(c);garderH();const id=point(a,true);dessiner();demanderNom(pt(id),'point');return}
+  if(['seg','droite','demi'].includes(outil)){
+   if(!clics.length){const b=bordProche(c);if(!b){msg="Pose d'abord la règle"+(insDispo('equerre')?" ou l'équerre":"")+" : on trace un trait droit le long de son bord.";dessiner();return}
+    clics=[{...accroche(c,b),bord:b}];souris=null}
+   else{const b=clics[0].bord,c2=accroche(c,b);if(dist(c2,clics[0])<0.1)return;garderH();const a=point(clics[0]),bb=point(c2);O.push({id:'o'+nid(),k:outil,a,b:bb,n:''});clics=[];souris=null}
+   dessiner();return}
+  if(outil==='compas'){
+   if(arc){if(Math.abs(arc.sw)>0.05){garderH();O.push({id:'o'+nid(),k:'arc',c:point(arc.c),r:arc.r,a0:arc.a0,sw:Math.max(-2*Math.PI,Math.min(2*Math.PI,arc.sw))})}arc=null;clics=[];dessiner();return}
+   if(!clics.length){const a=accroche(c);clics=[a];if(ecart){arc={c:a,r:ecart,a0:null,sw:0,der:null}}dessiner();return}
+   const m=accroche(c),r=dist(m,clics[0]);if(r<0.2)return;ecart=r;const a0=Math.atan2(m.y-clics[0].y,m.x-clics[0].x);arc={c:clics[0],r,a0,sw:0,der:a0};dessiner();return}
+  if(outil==='nommer'){const p=pointProche(c,true);if(p){demanderNom(p,'point');return}const o=objetProche(c,lineaire);if(o){demanderNom(o,'ligne',c);return}msg='Clique sur un point ou sur une droite.';dessiner();return}
+  if(outil==='gomme'){const p=pointProche(c,false);if(p){garderH();P=P.filter(x=>x!==p);O=O.filter(o=>![o.a,o.b,o.c].includes(p.id));nettoyerPoints()}
+   else{const o=objetProche(c);if(o){garderH();O=O.filter(x=>x!==o);nettoyerPoints()}else msg='Rien à effacer ici.'}dessiner()}}
+ function survol(c){
+  if(['seg','droite','demi'].includes(outil)&&clics.length)souris=accroche(c,clics[0].bord);
+  else if(outil==='compas'&&arc){const C=arc.c,ang=Math.atan2(c.y-C.y,c.x-C.x);if(arc.a0===null){arc.a0=ang;arc.der=ang}else{let d=ang-arc.der;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;arc.sw=Math.max(-2*Math.PI,Math.min(2*Math.PI,arc.sw+d));arc.der=ang}souris=c}
+  else if(outil==='compas'&&clics.length)souris=accroche(c);
+  else souris=null}
+ // ---------- instruments : déplacer, tourner, aimanter ----------
+ function lignesAimant(n){const L=O.filter(lineaire).map(o=>{const g=geom(o);return{a:g.a,ux:g.ux,uy:g.uy}});bordsIns(n).forEach(e=>L.push({a:e.a,ux:e.ux,uy:e.uy}));return L}
+ function bordsDe(n){return FORME[n].edges.map(e=>{const a=mond(n,e.a),b=mond(n,e.b),l=dist(a,b);return{a,b,L:l,ux:(b.x-a.x)/l,uy:(b.y-a.y)/l,pivot:e.a[0]===0&&e.a[1]===0||n==='rap',e}})}
+ function aimanterDeplacement(n){const i=INS[n];
+  const p0=P.find(p=>dist(p,i)<0.35);if(p0){i.x=p0.x;i.y=p0.y;return}
+  let best=null;const L=lignesAimant(n);
+  bordsDe(n).forEach(e=>L.forEach(l=>{const cr=e.ux*l.uy-e.uy*l.ux;if(Math.abs(cr)>Math.sin(3*DEG))return;const d=-(e.a.x-l.a.x)*l.uy+(e.a.y-l.a.y)*l.ux;if(Math.abs(d)<0.35&&(!best||Math.abs(d)<Math.abs(best.d)))best={d,l,cr,e}}));
+  if(!best)return;
+  i.a+=Math.asin(Math.max(-1,Math.min(1,best.cr)))*(Math.sign(best.e.ux*best.l.ux+best.e.uy*best.l.uy)||1);
+  const e=bordsDe(n)[FORME[n].edges.indexOf(best.e.e)],l=best.l,d=-(e.a.x-l.a.x)*l.uy+(e.a.y-l.a.y)*l.ux;i.x+=d*l.uy;i.y-=d*l.ux;
+  // glisser le long de la droite : le zéro sur un point de la droite, ou un autre bord sur un point
+  let g=null;P.forEach(p=>{const dp=Math.abs(-(p.x-l.a.x)*l.uy+(p.y-l.a.y)*l.ux);if(dp>0.06)return;const s=(p.x-i.x)*l.ux+(p.y-i.y)*l.uy;if(Math.abs(s)<0.35&&(!g||Math.abs(s)<Math.abs(g)))g=s});
+  if(g===null)bordsDe(n).forEach(e2=>{if(e2.e===best.e.e)return;const nx=-e2.uy,ny=e2.ux,k=l.ux*nx+l.uy*ny;if(Math.abs(k)<0.3)return;
+   P.forEach(p=>{const dp=(p.x-e2.a.x)*nx+(p.y-e2.a.y)*ny,s=dp/k;const t=(p.x-e2.a.x)*e2.ux+(p.y-e2.a.y)*e2.uy;if(Math.abs(s)<0.35&&t>-0.3&&t<e2.L+0.3&&(!g||Math.abs(s)<Math.abs(g)))g=s})});
+  if(g!==null){i.x+=g*l.ux;i.y+=g*l.uy}}
+ function aimanterRotation(n){const i=INS[n];let best=null;const cand=d=>{if(Math.abs(d)<3*DEG&&(!best||Math.abs(d)<Math.abs(best)))best=d};
+  const norm90=d=>{d=((d+Math.PI/2)%Math.PI+Math.PI)%Math.PI-Math.PI/2;return d};
+  const L=lignesAimant(n);
+  FORME[n].edges.forEach(e=>{const th=Math.atan2(e.b[1]-e.a[1],e.b[0]-e.a[0]);L.forEach(l=>cand(norm90(i.a+th-Math.atan2(l.uy,l.ux))));
+   if(!(e.a[0]===0&&e.a[1]===0)&&n!=='rap')return;
+   P.forEach(p=>{const d=dist(p,i);if(d<0.5||d>dist({x:e.a[0],y:e.a[1]},{x:e.b[0],y:e.b[1]})+0.5)return;const phi=Math.atan2(p.y-i.y,p.x-i.x);
+    let df=i.a+th-phi;df=Math.atan2(Math.sin(df),Math.cos(df));if(n==='rap')df=norm90(df);cand(df)})});
+  if(best!==null)i.a-=best}
+ // ---------- nommer ----------
+ function demanderNom(cible,type,c){edition={cible,type,c};const r=sv.getBoundingClientRect(),z=$('geo').getBoundingClientRect();
+  let x,y;if(type==='point'){x=cible.x;y=cible.y}else{const p=c||dLigne(cible,{x:LW/2,y:LH/2}).p;x=p.x;y=p.y}
+  boiteNom.style.left=Math.min(r.width-190,Math.max(0,x*SC+10))+(r.left-z.left)+'px';boiteNom.style.top=(y*SC+(r.top-z.top)-44)+'px';
+  inp.value=cible.n||'';boiteNom.hidden=false;$('geoNomT').textContent=type==='point'?'Nom du point :':'Nom de la droite :';setTimeout(()=>inp.focus(),0)}
+ function fermerNom(garder){if(!edition)return;const edition0=edition,{cible,type}=edition;edition=null;boiteNom.hidden=true;
+  if(garder){let v=inp.value.trim().slice(0,5);if(type==='ligne')v=v.replace(/^\(|\)$/g,'');if(v!==(cible.n||'')){garderH();cible.n=v;if(type==='point')cible.vis=true;if(type==='ligne'&&edition0&&edition0.c){const g=geom(cible);cible.t=(edition0.c.x-g.a.x)*g.ux+(edition0.c.y-g.a.y)*g.uy}}}dessiner()}
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fermerNom(true)}if(e.key==='Escape'){e.preventDefault();fermerNom(false)}});
+ $('geoNomOk').onclick=()=>fermerNom(true);
+ boiteNom.addEventListener('pointerdown',e=>{if(e.target.dataset.ins){e.preventDefault();inp.setRangeText(e.target.dataset.ins,inp.selectionStart,inp.selectionEnd,'end');inp.focus()}});
+ // ---------- dessin ----------
  const X=v=>(v*SC).toFixed(1);
- function ligneSvg(o,cls){const a=origine(o),d=dir(o);let p1,p2;
-  if(o.k==='seg'){p1=a;p2=pt(o.b)}else if(o.k==='demi'){p1=a;p2=bords(a,d)[1]}else[p1,p2]=bords(a,d);
+ function bornes(a,ux,uy){const k=(LW+LH)*2;return[{x:a.x-k*ux,y:a.y-k*uy},{x:a.x+k*ux,y:a.y+k*uy}]}
+ function ligneSvg(o,cls){const g=geom(o);let p1=g.a,p2=g.b;if(o.k==='droite')[p1,p2]=bornes(g.a,g.ux,g.uy);if(o.k==='demi')p2=bornes(g.a,g.ux,g.uy)[1];
   return`<line class="${cls}" x1="${X(p1.x)}" y1="${X(p1.y)}" x2="${X(p2.x)}" y2="${X(p2.y)}"/>`}
+ function arcSvg(C,r,a0,sw,cls){if(Math.abs(sw)>=2*Math.PI-1e-3)return`<circle class="${cls}" cx="${X(C.x)}" cy="${X(C.y)}" r="${X(r)}"/>`;
+  const a1=a0+sw,p0={x:C.x+r*Math.cos(a0),y:C.y+r*Math.sin(a0)},p1={x:C.x+r*Math.cos(a1),y:C.y+r*Math.sin(a1)};
+  return`<path class="${cls}" d="M${X(p0.x)} ${X(p0.y)}A${X(r)} ${X(r)} 0 ${Math.abs(sw)>Math.PI?1:0} ${sw>0?1:0} ${X(p1.x)} ${X(p1.y)}"/>`}
+ function nomLigne(o){const g=geom(o);let t=o.t!=null?o.t:g.k==='seg'?g.L*0.5:Math.min(LW,LH)*0.3;let p=surBord(g,t);
+  if(o.t==null&&g.k==='droite'){for(const s of[4,-4,2,-2,0]){const z=surBord(g,s);if(z.x>0.5&&z.x<LW-1&&z.y>0.7&&z.y<LH-0.3){p=z;break}}}
+  return`<text class="nom" x="${X(p.x-0.35*g.uy)+4}" y="${X(p.y+0.35*g.ux)+4}">(${E(o.n)})</text>`}
+ const g=(n,inner)=>{const i=INS[n];return`<g class="ins" transform="translate(${X(i.x)} ${X(i.y)}) rotate(${(i.a/DEG).toFixed(2)})">${inner}</g>`};
+ const poignees=n=>{const [mx,my]=FORME[n].move,[rx,ry]=FORME[n].rot,r=X(0.5);
+  return`<g class="poi" data-h="${n}:move"><title>Faire glisser pour déplacer</title><circle cx="${X(mx)}" cy="${X(my)}" r="${r}"/><text x="${X(mx)}" y="${X(my)}">✥</text></g><g class="poi" data-h="${n}:rot"><title>Faire glisser pour tourner</title><circle cx="${X(rx)}" cy="${X(ry)}" r="${r}"/><text x="${X(rx)}" y="${X(ry)}">⟳</text></g>`};
+ function dessinRegle(){let s=`<rect class="corps regle" x="${X(-0.5)}" y="0" width="${X(LR+1)}" height="${X(2.5)}" rx="3"/>`;
+  for(let k=0;k<=LR*10;k++){const x=k/10,l=k%10?k%5?0.2:0.33:0.5;s+=`<line class="grad" x1="${X(x)}" y1="0" x2="${X(x)}" y2="${X(l)}"/>`;if(k%10===0)s+=`<text class="num" x="${X(x)}" y="${X(0.95)}">${k/10}</text>`}
+  return g('regle',s+`<text class="num" x="${X(LR+0.1)}" y="${X(2.15)}">cm</text>`+poignees('regle'))}
+ function dessinEquerre(){let s=`<path class="corps equerre" d="M0 0L${X(8)} 0L0 ${X(5)}Z M${X(1.2)} ${X(0.9)}L${X(1.2)} ${X(3.2)}L${X(4.9)} ${X(0.9)}Z" fill-rule="evenodd"/>`;
+  for(let k=0;k<=80;k++){const x=k/10,l=k%10?k%5?0.18:0.28:0.4;s+=`<line class="grad" x1="${X(x)}" y1="0" x2="${X(x)}" y2="${X(l)}"/>`;if(k%10===0&&k)s+=`<text class="num" x="${X(x)}" y="${X(0.75)}">${k/10}</text>`}
+  for(let k=0;k<=50;k++){const y=k/10,l=k%10?k%5?0.18:0.28:0.4;s+=`<line class="grad" x1="0" y1="${X(y)}" x2="${X(l)}" y2="${X(y)}"/>`;if(k%10===0&&k)s+=`<text class="num" x="${X(0.65)}" y="${X(y)}">${k/10}</text>`}
+  s+=`<path class="grad" d="M${X(0.45)} 0V${X(0.45)}H0" fill="none"/>`;return g('equerre',s+poignees('equerre'))}
+ function dessinRap(){const R=FORME.rap.R;let s=`<path class="corps rap" d="M${X(-6.4)} 0L${X(6.4)} 0A${X(6.4)} ${X(6.4)} 0 0 0 ${X(-6.4)} 0Z"/><path class="grad" d="M${X(-3)} 0A${X(3)} ${X(3)} 0 0 1 ${X(3)} 0" fill="none"/>`;
+  for(let d=0;d<=180;d++){const a=-d*DEG,l=d%10?d%5?0.2:0.35:0.55,c=Math.cos(a),si=Math.sin(a);s+=`<line class="grad" x1="${X(R*c)}" y1="${X(R*si)}" x2="${X((R-l)*c)}" y2="${X((R-l)*si)}"/>`;
+   if(d%10===0){s+=`<text class="num" x="${X((R-0.85)*c)}" y="${X((R-0.85)*si)}">${d}</text><text class="num petit" x="${X((R-1.4)*c)}" y="${X((R-1.4)*si)}">${180-d}</text>`}}
+  s+=`<line class="grad" x1="${X(-0.3)}" y1="0" x2="${X(0.3)}" y2="0"/><line class="grad" x1="0" y1="${X(-0.3)}" x2="0" y2="0"/>`;return g('rap',s+poignees('rap'))}
+ function dessinCompas(C,M){const d=dist(C,M),mx=(C.x+M.x)/2,my=(C.y+M.y)/2,Lg=Math.max(4,d/2+1.5),h=Math.sqrt(Math.max(Lg*Lg-d*d/4,0.3));
+  let nx=-(M.y-C.y)/(d||1),ny=(M.x-C.x)/(d||1);if(ny>0){nx=-nx;ny=-ny}const T={x:mx+nx*h,y:my+ny*h};
+  return`<g class="compas"><line x1="${X(T.x)}" y1="${X(T.y)}" x2="${X(C.x)}" y2="${X(C.y)}"/><line x1="${X(T.x)}" y1="${X(T.y)}" x2="${X(M.x)}" y2="${X(M.y)}"/><circle cx="${X(T.x)}" cy="${X(T.y)}" r="${X(0.3)}"/><line class="tete" x1="${X(T.x)}" y1="${X(T.y)}" x2="${X(T.x+nx*0.9)}" y2="${X(T.y+ny*0.9)}"/><circle class="mine" cx="${X(M.x)}" cy="${X(M.y)}" r="3"/></g>`}
  function dessiner(){const {w,h}=dims();sv.setAttribute('viewBox',`0 0 ${w} ${h}`);let s='';
-  for(let x=0;x<=w/SC;x+=0.5)s+=`<line class="${x%1?'g1':'g2'}" x1="${X(x)}" y1="0" x2="${X(x)}" y2="${h}"/>`;
-  for(let y=0;y<=h/SC;y+=0.5)s+=`<line class="${y%1?'g1':'g2'}" x1="0" y1="${X(y)}" x2="${w}" y2="${X(y)}"/>`;
-  O.forEach(o=>{const sel=clics[0]===o?' sel':'';if(o.k==='cercle'){const c=pt(o.c);s+=`<circle class="o${sel}" cx="${X(c.x)}" cy="${X(c.y)}" r="${X(o.r)}"/><text class="mes" x="${X(c.x)+6}" y="${X(c.y-o.r)-4}">r = ${fmt(o.r)} cm</text>`}
-   else{s+=ligneSvg(o,'o'+sel);if(o.k==='seg'){const a=pt(o.a),b=pt(o.b),L=dist(a,b)||1;let nx=-(b.y-a.y)/L,ny=(b.x-a.x)/L;if(ny>0){nx=-nx;ny=-ny}s+=`<text class="mes" text-anchor="middle" x="${X((a.x+b.x)/2+0.45*nx)}" y="${X((a.y+b.y)/2+0.45*ny)+4}">${fmt(L)} cm</text>`}}});
-  // aperçu pendant le tracé
-  if(souris&&clics.length&&clics[0].x!==undefined){const a=clics[0];
-   if(['seg','droite','demi','regle'].includes(outil)){s+=`<line class="tmp" x1="${X(a.x)}" y1="${X(a.y)}" x2="${X(souris.x)}" y2="${X(souris.y)}"/><text class="mes" x="${X(souris.x)+8}" y="${X(souris.y)-8}">${fmt(dist(a,souris))} cm</text>`;
-    if(a.id&&outil==='seg'){const autre=O.find(o=>o.k==='seg'&&(o.a===a.id||o.b===a.id));if(autre&&dist(a,souris)>0.2){const b=pt(autre.a===a.id?autre.b:autre.a),u={x:b.x-a.x,y:b.y-a.y},v={x:souris.x-a.x,y:souris.y-a.y},nu=Math.hypot(u.x,u.y),nv=Math.hypot(v.x,v.y);let w={x:u.x/nu+v.x/nv,y:u.y/nu+v.y/nv};const nw=Math.hypot(w.x,w.y)||1;w={x:w.x/nw,y:w.y/nw};s+=`<text class="mes" text-anchor="middle" x="${X(a.x+1.1*w.x)}" y="${X(a.y+1.1*w.y)+4}">${Math.round(angle(b,a,souris))}°</text>`}}}
-   if(outil==='cercle')s+=`<circle class="tmp" cx="${X(a.x)}" cy="${X(a.y)}" r="${X(dist(a,souris))}"/><text class="mes" x="${X(souris.x)+8}" y="${X(souris.y)-8}">r = ${fmt(dist(a,souris))} cm</text>`}
-  P.forEach(p=>{s+=`<circle class="pt" cx="${X(p.x)}" cy="${X(p.y)}" r="4"/><text x="${X(p.x)+6}" y="${X(p.y)+16}">${E(p.n)}</text>`});
-  clics.forEach(c=>{if(c.x!==undefined)s+=`<circle class="pt" cx="${X(c.x)}" cy="${X(c.y)}" r="5" opacity=".5"/>`});
-  sv.innerHTML=s;$('geoSt').textContent=mesure||AIDE[outil]}
- sv.addEventListener('pointerdown',e=>{e.preventDefault();cliquer(e)});
- sv.addEventListener('pointermove',e=>{if(clics.length){souris=cm(e);dessiner()}});
- sv.addEventListener('pointerleave',()=>{souris=null;dessiner()});
- $('geoOut').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.t){outil=b.dataset.t;clics=[];mesure='';document.querySelectorAll('#geoOut [data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
-  if(b.dataset.a==='annuler'&&H.length){const s=JSON.parse(H.pop());P=s.P;O=s.O;nom=s.nom;clics=[]}
-  if(b.dataset.a==='vider'){garderH();P=[];O=[];nom=0;clics=[];mesure=''}
+  for(let x=0;x<=LW;x+=0.5)s+=`<line class="${x%1?'g1':'g2'}" x1="${X(x)}" y1="0" x2="${X(x)}" y2="${h}"/>`;
+  for(let y=0;y<=LH;y+=0.5)s+=`<line class="${y%1?'g1':'g2'}" x1="0" y1="${X(y)}" x2="${w}" y2="${X(y)}"/>`;
+  O.forEach(o=>{if(o.k==='arc')s+=arcSvg(pt(o.c),o.r,o.a0,o.sw,'o');else{s+=ligneSvg(o,'o');if(o.n)s+=nomLigne(o)}});
+  if(clics.length&&clics[0].bord&&souris)s+=`<line class="tmp" x1="${X(clics[0].x)}" y1="${X(clics[0].y)}" x2="${X(souris.x)}" y2="${X(souris.y)}"/>`;
+  if(arc&&arc.a0!==null)s+=arcSvg(arc.c,arc.r,arc.a0,arc.sw,'tmp');
+  P.forEach(p=>{if(!visible(p))return;const k=0.16;s+=`<path class="croix" d="M${X(p.x-k)} ${X(p.y-k)}L${X(p.x+k)} ${X(p.y+k)}M${X(p.x-k)} ${X(p.y+k)}L${X(p.x+k)} ${X(p.y-k)}"/>`;if(p.n)s+=`<text class="nom" x="${X(p.x)+7}" y="${X(p.y)-7}">${E(p.n)}</text>`});
+  clics.forEach(c=>{if(c.x!==undefined)s+=`<circle class="pt" cx="${X(c.x)}" cy="${X(c.y)}" r="3" opacity=".6"/>`});
+  if(INS.rap.vis&&insDispo('rap'))s+=dessinRap();if(INS.equerre.vis&&insDispo('equerre'))s+=dessinEquerre();if(INS.regle.vis&&insDispo('regle'))s+=dessinRegle();
+  if(outil==='compas'&&clics.length){const C=clics[0],M=arc?(arc.a0===null?null:{x:C.x+arc.r*Math.cos(arc.a0+arc.sw),y:C.y+arc.r*Math.sin(arc.a0+arc.sw)}):souris;if(M)s+=dessinCompas(C,M)}
+  sv.innerHTML=s;
+  $('geoSt').textContent=msg||(outil==='compas'&&ecart?AIDE.compas2:AIDE[outil]);
+  const ec=$('geoOut').querySelector('[data-a="ecart"]');if(ec)ec.hidden=!(outil==='compas'&&ecart);
+  ['regle','equerre','rap'].forEach(n=>{const b=$('geoOut').querySelector(`[data-i="${n}"]`);if(b)b.setAttribute('aria-pressed',INS[n].vis)})}
+ // ---------- évènements ----------
+ sv.addEventListener('pointerdown',e=>{e.preventDefault();const h=e.target.closest('[data-h]');
+  if(h){if(annulerEnCours());fermerNom(true);const [n,m]=h.dataset.h.split(':');drag={n,m,depart:brut(e),orig:{...INS[n]}};try{sv.setPointerCapture(e.pointerId)}catch(_){}return}
+  cliquer(e)});
+ sv.addEventListener('pointermove',e=>{const c=brut(e);
+  if(drag){const i=INS[drag.n],o=drag.orig;
+   if(drag.m==='move'){i.x=o.x+c.x-drag.depart.x;i.y=o.y+c.y-drag.depart.y;i.a=o.a;aimanterDeplacement(drag.n)}
+   else{const ph0=Math.atan2(drag.depart.y-o.y,drag.depart.x-o.x),ph=Math.atan2(c.y-o.y,c.x-o.x);i.a=o.a+ph-ph0;aimanterRotation(drag.n)}
+   dessiner();return}
+  if(clics.length||arc){survol(c);dessiner()}});
+ sv.addEventListener('pointerup',()=>{drag=null});
+ sv.addEventListener('pointercancel',()=>{drag=null});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!edition&&annulerEnCours())dessiner()});
+ document.addEventListener('pointerdown',e=>{if(!$('geo').hidden&&!sv.contains(e.target)&&!boiteNom.contains(e.target)&&annulerEnCours())dessiner()},true);
+ $('geoOut').onclick=e=>{const b=e.target.closest('button');if(!b)return;fermerNom(true);annulerEnCours();if(Date.now()-annuleA>800)msg='';
+  if(b.dataset.t){outil=b.dataset.t;document.querySelectorAll('#geoOut [data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  if(b.dataset.i){const n=b.dataset.i,i=INS[n];i.vis=!i.vis;if(i.vis){const pos={regle:[0.8,LH-3.2,0],equerre:[Math.max(0.5,LW-9),1,0],rap:[Math.max(6.6,Math.min(LW-7,8)),7.2,0]}[n];i.x=pos[0];i.y=pos[1];i.a=pos[2]}}
+  if(b.dataset.a==='ecart'){ecart=0}
+  if(b.dataset.a==='annuler'){if(H.length){const s=JSON.parse(H.pop());P=s.P;O=s.O;msg='Dernier tracé annulé.'}else msg='Rien à annuler.'}
+  if(b.dataset.a==='vider'){if(Date.now()-confirmer<4000){garderH();P=[];O=[];confirmer=0;b.textContent='🗑 Tout effacer';msg='Tout est effacé. « ↶ Annuler » pour revenir en arrière.'}
+   else{confirmer=Date.now();b.textContent='Confirmer : tout effacer ?';msg='Clique encore une fois pour tout effacer.';setTimeout(()=>{b.textContent='🗑 Tout effacer'},4000)}}
   dessiner()};
  addEventListener('resize',()=>{if(!$('geo').hidden)dessiner()});
- // ---- vérification d'une construction ----
+ // ---------- outils utiles à l'exercice ----------
+ function outilsPour(spec){if(!spec)return null;const t=new Set(['point','seg','nommer','gomme','regle']);
+  spec.split('&').forEach(c=>{const k=c.split('=')[0];
+   if(k==='para')['droite','equerre'].forEach(x=>t.add(x));
+   if(k==='perp')['droite','demi','equerre'].forEach(x=>t.add(x));
+   if(k==='angle')['demi','rap'].forEach(x=>t.add(x));
+   if(k==='cercle')t.add('compas')});return t}
+ function barre(){const ok=x=>!dispo||dispo.has(x);let s='<span class="grp">';
+  ['point','seg','droite','demi','compas','nommer','gomme'].filter(ok).forEach(t=>{s+=`<button type="button" data-t="${t}" title="${E(AIDE[t].split(' : ')[1]||'')}">${NOMS_OUTILS[t]}</button>`});
+  s+='</span><span class="grp">';[['regle','📏 Règle',"Sortir ou ranger la règle graduée"],['equerre','📐 Équerre',"Sortir ou ranger l'équerre"],['rap','◠ Rapporteur',"Sortir ou ranger le rapporteur"]].filter(x=>ok(x[0])).forEach(([n,l,ti])=>{s+=`<button type="button" data-i="${n}" title="${ti}">${l}</button>`});
+  s+=`</span><span class="grp"><button type="button" data-a="ecart" hidden title="Régler un autre écartement du compas">Changer l'écartement</button><button type="button" data-a="annuler" title="Retirer seulement le dernier tracé">↶ Annuler le dernier tracé</button><button type="button" data-a="vider" title="Effacer toute la figure (il faut confirmer)">🗑 Tout effacer</button></span>`;
+  $('geoOut').innerHTML=s;
+  const L=$('geoAideL');L.innerHTML=['point','seg','droite','demi','compas','nommer','gomme'].filter(ok).map(t=>`<li>${E(AIDE[t])}</li>`).join('')+
+   [['regle',"Règle : « 📏 Règle » la pose sur la feuille. Fais glisser ✥ pour la déplacer et ⟳ pour la tourner autour du 0. Elle s'accroche aux points et aux droites."],['equerre',"Équerre : même chose. Pose un côté de l'angle droit sur une droite, puis trace le long de l'autre côté."],['rap',"Rapporteur : pose son centre sur le sommet, tourne-le pour mettre le 0 sur un côté, puis marque un point à la bonne graduation."]].filter(x=>ok(x[0])).map(x=>`<li>${E(x[1])}</li>`).join('')+
+   `<li>${E("« ↶ Annuler le dernier tracé » retire seulement le dernier tracé. « 🗑 Tout effacer » efface toute la figure, après confirmation. Un tracé commencé et pas terminé s'annule tout seul si tu changes d'outil ou appuies sur Échap.")}</li>`}
+ // ---------- vérification d'une construction ----------
+ function nomsDemandes(en){const pts=new Set(),lig=new Set();
+  (en.match(/[\[(][A-Z][A-Z][\])]/g)||[]).forEach(m=>{pts.add(m[1]);pts.add(m[2])});
+  (en.match(/\b(?:point|milieu|sommet|centre)\s+[A-Z]\b/g)||[]).forEach(m=>pts.add(m.slice(-1)));
+  (en.match(/\((?:[A-Za-z]|Δ)['′]?\)/g)||[]).forEach(m=>lig.add(m.slice(1,-1)));return{pts,lig}}
  function verifier(spec){const lin=O.filter(lineaire),segs=O.filter(o=>o.k==='seg'),manque=[];
-  const angDir=(u,v)=>{const a=Math.abs(Math.atan2(u.x*v.y-u.y*v.x,u.x*v.x+u.y*v.y))*180/Math.PI;return Math.min(a,180-a)};
-  const rayons=[];O.filter(o=>o.k==='seg'||o.k==='demi').forEach(o=>{rayons.push({o:o.a,vers:pt(o.b)});if(o.k==='seg')rayons.push({o:o.b,vers:pt(o.a)})});
-  const angles=[];for(let i=0;i<rayons.length;i++)for(let j=i+1;j<rayons.length;j++){const r1=rayons[i],r2=rayons[j],s1=pt(r1.o),s2=pt(r2.o);if(r1.o===r2.o||dist(s1,s2)<0.01)angles.push(angle(r1.vers,s1,r2.vers))}
-  const utilises={seg:new Set()};
+  const dir=o=>{const g=geom(o);return{x:g.ux,y:g.uy}};
+  const angDir=(u,v)=>{const a=Math.abs(Math.atan2(u.x*v.y-u.y*v.x,u.x*v.x+u.y*v.y))/DEG;return Math.min(a,180-a)};
+  const angle=(a,o,b)=>{const u={x:a.x-o.x,y:a.y-o.y},v={x:b.x-o.x,y:b.y-o.y};return Math.acos(Math.max(-1,Math.min(1,(u.x*v.x+u.y*v.y)/(Math.hypot(u.x,u.y)*Math.hypot(v.x,v.y)))))/DEG};
+  const rayons=[];O.filter(o=>o.k==='seg'||o.k==='demi').forEach(o=>{rayons.push({o:pt(o.a),vers:pt(o.b)});if(o.k==='seg')rayons.push({o:pt(o.b),vers:pt(o.a)})});
+  const angles=[];for(let i=0;i<rayons.length;i++)for(let j=i+1;j<rayons.length;j++){const r1=rayons[i],r2=rayons[j];if(dist(r1.o,r2.o)<0.01)angles.push(angle(r1.vers,r1.o,r2.vers))}
+  const pris=new Set();
   spec.split('&').forEach(c=>{const [k,v]=c.split('='),n=v?+v.replace(',','.'):0;
-   if(k==='seg'){const s=segs.find(o=>!utilises.seg.has(o)&&Math.abs(dist(pt(o.a),pt(o.b))-n)<=0.1);if(s)utilises.seg.add(s);else manque.push(`un segment de ${v} cm`)}
-   else if(k==='cercle'){if(!O.some(o=>o.k==='cercle'&&Math.abs(o.r-n)<=0.1))manque.push(`un cercle de rayon ${v} cm`)}
+   if(k==='seg'){const s=segs.find(o=>!pris.has(o)&&Math.abs(dist(pt(o.a),pt(o.b))-n)<=0.1);if(s)pris.add(s);else manque.push(`un segment de ${v} cm`)}
+   else if(k==='cercle'){if(!O.some(o=>o.k==='arc'&&Math.abs(o.sw)>=2*Math.PI-0.1&&Math.abs(o.r-n)<=0.1))manque.push(`un cercle de rayon ${v} cm`)}
    else if(k==='angle'){if(!angles.some(a=>Math.abs(a-n)<=1.5))manque.push(`un angle de ${v}°`)}
    else if(k==='perp'){let ok=false;for(let i=0;i<lin.length&&!ok;i++)for(let j=i+1;j<lin.length;j++)if(Math.abs(angDir(dir(lin[i]),dir(lin[j]))-90)<=1){ok=true;break}if(!ok)manque.push('deux droites perpendiculaires')}
    else if(k==='para'){let ok=false;for(let i=0;i<lin.length&&!ok;i++)for(let j=i+1;j<lin.length;j++)if(angDir(dir(lin[i]),dir(lin[j]))<=1){ok=true;break}if(!ok)manque.push('deux droites parallèles')}
-   else if(k==='milieu'){if(!segs.some(o=>{const a=pt(o.a),b=pt(o.b),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};return P.some(p=>p.id!==o.a&&p.id!==o.b&&dist(p,m)<=0.1)}))manque.push('le milieu d\'un segment')}});
+   else if(k==='milieu'){if(!segs.some(o=>{const a=pt(o.a),b=pt(o.b),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};return P.some(p=>visible(p)&&p.id!==o.a&&p.id!==o.b&&dist(p,m)<=0.1)}))manque.push("le milieu d'un segment, marqué d'un point")}});
+  const N=nomsDemandes(q.en);
+  N.pts.forEach(x=>{if(!P.some(p=>p.n===x))manque.push(`le point ${x} (outil « ✍ Nommer »)`)});
+  N.lig.forEach(x=>{if(!O.some(o=>lineaire(o)&&(o.n===x||(x==='Δ'&&/^delta$/i.test(o.n)))))manque.push(`la droite (${x}) (outil « ✍ Nommer »)`)});
   return manque}
- function resume(){const s=O.map(o=>o.k==='cercle'?`cercle r=${fmt(o.r)}`:o.k==='seg'?`segment ${fmt(dist(pt(o.a),pt(o.b)))}`:o.k==='ligne'?(o.f==='perp'?'perpendiculaire':'parallèle'):o.k);return s.join(' ; ')||'figure vide'}
- function serialiser(){const n=id=>{const p=pt(id);return p?p.n:'?'},r=v=>Math.round(v*10)/10;
-  return P.map(p=>`${p.n}(${r(p.x)};${r(p.y)})`).join(' ')+' | '+O.map(o=>o.k==='cercle'?`C ${n(o.c)} ${r(o.r)}`:o.k==='ligne'?`${o.f==='perp'?'⊥':'∥'} ${n(o.p)}`:`${o.k} ${n(o.a)}${n(o.b)}`).join(' ; ')}
+ function resume(){const s=O.map(o=>o.k==='arc'?(Math.abs(o.sw)>=2*Math.PI-0.1?'cercle':'arc'):(o.k==='seg'?'segment':o.k)+(o.n?` (${o.n})`:''));return s.join(' ; ')||'figure vide'}
+ function serialiser(){const n=id=>{const p=pt(id);return p?(p.n||'·'):'?'},r=v=>Math.round(v*100)/100;
+  return P.filter(visible).map(p=>`${p.n||'·'}(${r(p.x)};${r(p.y)})`).join(' ')+' | '+O.map(o=>o.k==='arc'?`arc ${n(o.c)} r=${r(o.r)} ${Math.round(o.sw/DEG)}°`:`${o.k}${o.n?'('+o.n+')':''} ${n(o.a)}${n(o.b)} ${r(dist(pt(o.a),pt(o.b)))}`).join(' ; ')}
  $('geoB').onclick=()=>{$('geo').hidden=!$('geo').hidden;$('geoB').textContent=$('geo').hidden?"📐 Ouvrir l'espace de construction":"Fermer l'espace de construction";if(!$('geo').hidden)dessiner()};
- $('geoOk').onclick=()=>{if(!S||S.fini||!q)return;const manque=verifier(q.r),ok=!manque.length,fig=serialiser();
-  repondre(resume(),false,null,ok?['juste','']:['faux','geometrie'],fig);
-  if(!ok&&!S.fini&&S.ctx!=='test')$('fb').insertAdjacentHTML('afterbegin',`<p class="ko">Il manque : ${E(manque.join(', '))}.</p>`)};
- return{preparer(nq){q=nq;const geom=nq.rub==='Géométrie',cons=nq.kind==='construction';
-  P=[];O=[];H=[];nom=0;clics=[];mesure='';outil='seg';document.querySelectorAll('#geoOut [data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='seg'));
-  $('geoB').hidden=!geom||cons;$('geo').hidden=!cons;$('geoV').hidden=!cons;$('geoB').textContent="📐 Ouvrir l'espace de construction";if(cons)requestAnimationFrame(dessiner)}}
+ $('geoOk').onclick=()=>{if(!S||S.fini||!q)return;fermerNom(true);annulerEnCours();const manque=verifier(q.r),ok=!manque.length,fig=serialiser();
+  repondre(resume(),false,null,ok?['juste','']:['faux','geometrie'],fig+(ok?'':' || manque : '+manque.join(', ')))};
+ return{preparer(nq){q=nq;const geom_=nq.rub==='Géométrie',cons=nq.kind==='construction';
+  P=[];O=[];H=[];clics=[];arc=null;ecart=0;msg='';edition=null;boiteNom.hidden=true;for(const n in INS)INS[n].vis=false;
+  dispo=cons?outilsPour(nq.r):null;barre();outil='point';const b0=$('geoOut').querySelector('[data-t="point"]');if(b0)b0.setAttribute('aria-pressed','true');
+  $('geoB').hidden=!geom_||cons;$('geo').hidden=!cons;$('geoV').hidden=!cons;$('geoB').textContent="📐 Ouvrir l'espace de construction";if(cons)requestAnimationFrame(dessiner)},
+  _t:{get P(){return P},get O(){return O},INS,verifier:s=>verifier(s)}}
 })();
+if(location.hash==='#essai')window.__GEO=GEO;
 
 /* ---- calculs de bilan ---- */
 const med=a=>{if(!a.length)return 0;a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
@@ -1112,11 +1278,10 @@ const kpi=a=>`<div class="k">${a.map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join
 const barres=(l,max)=>{const m=l.length?l[0][1]:1;return l.slice(0,max).map(x=>`<div class="b"><span>${E(lib(x[0]))}</span><i style="width:${100*x[1]/m}%"></i><b>${x[1]}</b></div>`).join('')||'<p>Aucune erreur enregistrée.</p>'};
 const parComp=l=>[...grp(l,t=>[t.classe,t.chapitre,t.competence].join('|'))].map(([k,v])=>[...k.split('|'),prem(v).length,taux(prem(v)),med(v.map(t=>+t.temps_reponse_s||0)),types(v)]).sort((a,b)=>(a[4]===null?2:a[4])-(b[4]===null?2:b[4]));
 /* ---- bilan élève ---- */
-function bilan(){const l=mes(),v=$('v-bilan');if(!l.length){v.innerHTML=`<h2>${moi.code?'Pas encore de réponse':'Écris ton code élève'}</h2><p>${moi.code?'Fais un chapitre : ton bilan apparaîtra ici.':'Ton bilan apparaîtra ici après ton premier exercice.'}</p><button class="p" id="bG">Aller aux exercices</button>`;$('bG').onclick=()=>voir('exos');return}
- const f=l.filter(t=>t.resultat==='faux').slice(-30).reverse();
- v.innerHTML=`<h2>Bilan de ${E(moi.code)}</h2>${kpi([[l.length,'réponses données'],[pc(taux(prem(l))),'justes au premier essai'],[Math.round(med(l.map(t=>+t.temps_reponse_s)))+' s','temps de réponse médian']])}<div class="r"><button class="p" id="bD">Fichier pour le professeur</button></div><h3>Mes erreurs les plus fréquentes</h3>${barres(types(l),8)}
- <h3>Ce que je dois revoir en premier</h3><div class="scroll"><table><tr><th>Compétence</th><th class="n">Réussite</th><th class="n">Temps médian</th></tr>${parComp(l).filter(r=>r[4]!==1).slice(0,10).map(r=>`<tr><td><b>${E(r[2])}</b><br><span class="d">${E(r[0])}, ${E(r[1])}</span></td><td class="n">${pc(r[4])}</td><td class="n">${Math.round(r[5])} s</td></tr>`).join('')}</table></div>
- <h3>Mes dernières erreurs</h3>${f.length?`<div class="scroll"><table><tr><th>Question</th><th>Ma réponse</th><th>Erreur repérée</th></tr>${f.map(t=>`<tr><td>${E(QI[t.code_exercice]?QI[t.code_exercice].en:t.enonce||t.code_exercice)}</td><td class="ko">${E(t.reponse_donnee||'Je ne sais pas')}</td><td>${t.type_erreur?E(lib(t.type_erreur)):'–'}</td></tr>`).join('')}</table></div>`:'<p>Aucune erreur.</p>'}`;
+function bilan(){const l=mes(),v=$('v-bilan');if(!l.length){v.innerHTML=`<h2>${moi.code?'Pas encore de devoir':'Écris ton code élève'}</h2><p>${moi.code?'Fais un chapitre : ton travail apparaîtra ici.':'Ton travail apparaîtra ici après ton premier devoir.'}</p><button class="p" id="bG">Aller aux exercices</button>`;$('bG').onclick=()=>voir('exos');return}
+ const m=dern(),lignes=CH.map(x=>{const f=x.q.filter(q=>m[q.code]);return[x,f.length,f.length?f.map(q=>m[q.code].date_heure).sort().pop().slice(0,10):'']}).filter(r=>r[1]);
+ v.innerHTML=`<h2>Mon travail (${E(moi.code)})</h2>${kpi([[l.length,'réponses données'],[lignes.length,'chapitres commencés']])}<div class="r"><button class="p" id="bD">Fichier pour le professeur</button></div><p>Ton professeur corrige tes devoirs : les résultats et les explications seront dans MathSuivi.</p>
+ <div class="scroll"><table><tr><th>Classe</th><th>Chapitre</th><th class="n">Questions faites</th><th>Dernier devoir</th></tr>${lignes.map(([x,f,d])=>`<tr><td>${E(CL[x.cl])}</td><td>${E(x.t)}</td><td class="n">${f} sur ${x.q.length}</td><td>${d}</td></tr>`).join('')}</table></div>`;
  $('bD').onclick=envoyer}
 /* ---- fichiers ---- */
 const csv=l=>'\ufeff'+[COL.join(';'),...l.map(t=>COL.map(k=>{const s=String(t[k]==null?'':t[k]);return/[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';'))].join('\r\n');
@@ -1162,7 +1327,7 @@ function prof(){const tout=demo||[...T,...IMP],f=$('fcl').value,l=tout.filter(t=
  <h3>Élèves, du plus en difficulté au plus à l'aise</h3><div class="scroll"><table><tr><th>Élève</th><th>Classe</th><th class="n">Réponses</th><th class="n">Réussite</th><th class="n">Temps médian</th><th>Erreur principale</th></tr>${el.map(e=>`<tr><td><b>${E(e.k)}</b></td><td>${E(e.cl)}</td><td class="n">${e.n}</td><td class="n">${pc(e.t)}</td><td class="n">${Math.round(e.m)} s</td><td>${e.y.length?E(lib(e.y[0][0]))+' ('+e.y[0][1]+')':'–'}</td></tr>`).join('')}</table></div>
  <h3>Compétences à reprendre en classe</h3><div class="scroll"><table><tr><th>Compétence</th><th class="n">Réussite</th><th>Erreur principale</th></tr>${parComp(l).slice(0,12).map(r=>`<tr><td><b>${E(r[2])}</b><br><span class="d">${E(r[0])}, ${E(r[1])}</span></td><td class="n">${pc(r[4])}</td><td>${r[6].length?E(lib(r[6][0][0])):'–'}</td></tr>`).join('')}</table></div>
  <h3>Questions mal comprises</h3><p class="d">Élèves qui ont demandé une reformulation. Une question souvent demandée est à réécrire.</p>${(mc=>mc.length?`<div class="scroll"><table><tr><th>Question</th><th class="n">Élèves qui ont demandé</th><th class="n">Sur</th></tr>${mc.slice(0,15).map(r=>`<tr><td>${E(QI[r[0]]?QI[r[0]].en:r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')}</table></div>`:'<p>Aucune pour le moment.</p>')(malCompris(l))}
- <h3>Réponses fausses non prévues</h3>${np.length?`<div class="scroll"><table><tr><th>Question</th><th>Réponse donnée</th><th class="n">Élèves</th></tr>${np.slice(0,15).map(r=>`<tr><td>${E(QI[r[0]]?QI[r[0]].en:r[0])}</td><td class="ko">${E(r[1])}</td><td class="n">${r[2]}</td></tr>`).join('')}</table></div>`:'<p>Aucune pour le moment.</p>'}
+ <h3>Erreurs nouvelles, à examiner</h3><p class="d">Réponses fausses qui ne ressemblent à aucune erreur connue. Dites de quelle erreur il s'agit, ou si la réponse est en fait juste (dans corriger_base.py).</p>${np.length?`<div class="scroll"><table><tr><th>Question</th><th>Réponse donnée</th><th class="n">Élèves</th></tr>${np.slice(0,15).map(r=>`<tr><td>${E(QI[r[0]]?QI[r[0]].en:r[0])}</td><td class="ko">${E(r[1])}</td><td class="n">${r[2]}</td></tr>`).join('')}</table></div>`:'<p>Aucune pour le moment.</p>'}
  ${demo?'<p><button id="pF">Fermer l\'exemple</button></p>':`<h3>Effacer les données de cet appareil</h3><p>Téléchargez d'abord toutes les réponses. L'effacement est définitif.</p><div class="r"><label for="eff">Écrivez EFFACER</label><input id="eff" autocomplete="off" style="width:140px"><button id="effB" disabled>Tout effacer</button></div>`}`;
  const pre=(demo?'exemple_':'')+(f?f.replace(' ','')+'_':'');
  $('pV').onclick=()=>{const x=csv(l);sauver(`toutes_les_reponses_${pre}${jour()}.csv`,new Blob([x],{type:'text/csv;charset=utf-8'}),x)};
@@ -1175,7 +1340,7 @@ function classeur(l){const tq=x=>QI[x]||{en:'',r:''};return excel([
  ['Par compétence',[['Classe','Chapitre','Compétence','1ers essais','Réussite au 1er essai','Temps médian (s)','Erreur principale'],...parComp(l).map(r=>[r[0],r[1],r[2],r[3],P(r[4]),r[5],r[6][0]?lib(r[6][0][0]):''])]],
  ['Erreurs détaillées',[['Élève','Classe','Exercice','Rubrique','Question','Réponse donnée','Bonne réponse','Type d’erreur','Essai','Temps (s)','Contexte','Date'],...l.filter(t=>t.resultat==='faux').map(t=>[t.code_eleve,t.classe,t.code_exercice,t.rubrique||(QI[t.code_exercice]||{}).rub||'',tq(t.code_exercice).en||t.enonce,t.reponse_donnee||'Je ne sais pas',tq(t.code_exercice).r||t.bonne_reponse,t.type_erreur?lib(t.type_erreur):'',+t.numero_essai,+t.temps_reponse_s,t.contexte,t.date_heure])]],
  ['Mal comprises',[['Exercice','Question','Élèves qui ont demandé la reformulation','Élèves qui ont vu la question','Reformulation proposée'],...malCompris(l).map(r=>[r[0],tq(r[0]).en,r[1],r[2],REF[r[0]]||''])]],
- ['Non prévues',[['Exercice','Question','Bonne réponse','Réponse donnée','Élèves','Fois','Type choisi par le professeur'],...nonPrev(l).map(r=>[r[0],tq(r[0]).en,tq(r[0]).r,r[1],r[2],r[3],''])]],
+ ['À examiner',[['Exercice','Question','Bonne réponse','Réponse donnée','Élèves','Fois','Type choisi par le professeur'],...nonPrev(l).map(r=>[r[0],tq(r[0]).en,tq(r[0]).r,r[1],r[2],r[3],''])]],
  ['Toutes les réponses',[COL,...l.map(arr)]]])}
 $('bDemo').onclick=()=>{demo=[];let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;Object.keys(CL).forEach((k,a)=>{for(let e=0;e<6;e++){const code='X'+(a+1)+'0'+(e+1),niv=.35+.5*R(),fav=R();CH.filter(x=>x.cl===k).forEach(x=>x.q.forEach((q,i)=>{if(R()<.2||q.kind==='construction'||!q.er.length)return;for(let n=1;n<4;n++){const ok=R()<niv+.12*(n-1),nsp=!ok&&R()<.1;const w=q.er[Math.floor((R()<.7?fav:R())*q.er.length)],au=!ok&&!nsp&&q.kind==='nombre'&&R()<.15,rep=ok?q.rs[0]:nsp?'':au?String(Math.round(val(q.rs[0]))+(i%2?1:-1)*(1+Math.floor(R()*2))):w[0],j=ok||nsp?['','']:juger(q,rep);const bon=ok||(!nsp&&j[0]==='juste');demo.push({id_trace:'X'+demo.length,code_eleve:code,code_exercice:q.code,reponse_donnee:rep,resultat:bon?'juste':'faux',type_erreur:bon||nsp?'':j[1],numero_essai:n,indices_vus:n>1?1:0,correction_ouverte:'non',temps_reponse_s:Math.round(8+30*R()*q.niv),je_ne_sais_pas:nsp?'oui':'non',date_heure:'2027-02-1'+(1+x.n%8)+' 16:'+(10+i)+':0'+n,contexte:'chapitre',classe:CL[k],chapitre:x.t,competence:q.comp,niveau:q.niv,rubrique:q.rub,enonce:q.en,bonne_reponse:q.r,figure:''});if(bon)break}}))}});prof()};
 lire('moi',null);if(!memo)avis("Cet appareil ne garde pas les réponses après la fermeture. Téléchargez le fichier à la fin de la séance.");
