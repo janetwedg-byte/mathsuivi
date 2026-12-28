@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Cahier de maths</title>
+<meta name="claude:search" content="Site d'exercices de mathématiques en français pour la 6e, la 3e, la Terminale A et la Terminale D, sur les quatre premiers chapitres de chaque classe. L'élève répond, construit ses figures avec règle, compas, équerre et rapporteur ; la page garde chaque réponse, l'erreur repérée et le temps de réponse. Le professeur regroupe les fichiers et obtient un bilan Excel. Aspect de cahier à grands carreaux.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141a33;--doux:#545c7c;--bande:#1d2f86;--bleu:#1d2f86;--rouge:#c4162f;--trait:#c9d2ea;--car:#e9eef9;--car2:#d5def2;--pale:#eef2fc;--sur:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1430;--ink:#eef0fb;--doux:#aab2d6;--bande:#1b2a75;--bleu:#a9b8ff;--rouge:#ff8593;--trait:#3a4478;--car:#161c3d;--car2:#1d254d;--pale:#1a2148;--sur:#0f1430}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS","Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:hidden}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}h2{font-size:clamp(26px,5vw,36px)}h3{font-size:20px;margin:32px 0 10px}p{margin:8px 0;max-width:68ch}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border:2px solid var(--bleu);border-radius:6px;background:var(--bg);color:var(--bleu);font-weight:700;cursor:pointer}
+button.p{background:var(--bleu);color:var(--sur)}button:disabled{opacity:.45;cursor:default}
+input,select,textarea{min-height:44px;padding:8px 12px;border:2px solid var(--trait);border-radius:6px;background:var(--bg);max-width:100%}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+.l{max-width:1080px;margin:auto;padding:0 16px}.r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.d{color:var(--doux);font-size:15px}
+.ko{color:var(--rouge);font-weight:700}.ok{color:var(--bleu);font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--trait);vertical-align:top}th{color:var(--doux);font-weight:700}td.n,th.n{padding-right:18px;text-align:right;font-variant-numeric:tabular-nums}
+.b{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 48px;gap:12px;align-items:center;padding:5px 0}.b i{display:block;height:18px;background:var(--rouge);min-width:3px}.b b{text-align:right}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:4px 20px;margin:20px 0}.k div{border-top:4px solid var(--bleu);padding-top:8px}.k b{display:block;font-size:32px;line-height:1.1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<style>
+header{background:var(--bande);color:#fff}header .l{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:0}
+header h1{font-size:26px;padding-bottom:10px}nav{display:flex}nav button{border:0;border-radius:0;background:none;color:#fff;font-weight:400;padding:10px 12px;border-bottom:4px solid transparent}nav button[aria-current=page]{font-weight:700;border-color:#ff8593}
+@media(max-width:480px){nav{width:100%;justify-content:space-between}nav button{padding:10px 4px}}
+#avis{background:var(--rouge);color:var(--sur);padding:10px 0;font-weight:700}
+main{padding:28px 0 72px}
+</style>
+<header><div class="l"><h1>Cahier de maths</h1><nav aria-label="Pages"><button data-v="exos" id="n1">Exercices</button><button data-v="bilan" id="n2">Mon bilan</button><button data-v="prof" id="n3">Professeur</button></nav></div></header>
+<div id="avis" role="alert" hidden><div class="l" id="avisT"></div></div>
+<main><div class="l">
+<style>
+#cl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 0}#cl button{border-radius:0;font-size:clamp(17px,4.6vw,24px);min-height:64px;padding:6px 2px;margin-left:-2px;background:var(--bg)}#cl button:first-child{margin:0}#cl button[aria-pressed=true]{background:var(--bleu);color:var(--sur)}
+.cahier{border:2px solid var(--bleu);margin-top:-2px;background:linear-gradient(90deg,transparent 43px,var(--rouge) 43px,var(--rouge) 45px,transparent 45px),repeating-linear-gradient(0deg,transparent 0 31px,var(--car2) 31px 32px),repeating-linear-gradient(0deg,transparent 0 7px,var(--car) 7px 8px),repeating-linear-gradient(90deg,transparent 0 31px,var(--car2) 31px 32px),var(--bg);padding:20px 14px 24px 60px}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:2px solid var(--trait);border-radius:0;background:none;color:var(--ink);font-weight:400;padding:10px 0;position:relative}.ch:hover b{text-decoration:underline}.ch b{font-size:18px}.ch>span:first-child::before{content:attr(data-n);position:absolute;left:-54px;width:34px;text-align:right;color:var(--rouge);font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 32px;margin-top:28px}
+</style>
+<section id="v-exos">
+<div class="r"><label for="code"><b>Mon code élève</b></label><input id="code" autocomplete="off" autocapitalize="characters" placeholder="E0347" maxlength="6" style="width:120px"><span class="d" id="codeM" role="status">Le code donné par le professeur, jamais ton nom.</span></div>
+<div id="cl" role="group" aria-label="Classe"></div>
+<div class="cahier" id="chs"></div>
+<div class="modes"><div><h3 style="margin-top:0">Révision</h3><p id="revT"></p><button id="rev">Refaire mes erreurs</button></div>
+<div><h3 style="margin-top:0">Test, sans aide</h3><p>Une question par chapitre, un seul essai, ni indice ni correction.</p><div class="r"><label for="jusq">Jusqu'au chapitre</label><select id="jusq"></select><button id="test">Commencer</button></div></div></div>
+</section>
+<style>
+#jeu .cahier{border-top-width:2px;margin-top:14px;padding-top:24px;padding-bottom:28px;min-height:420px}
+#en{font-size:clamp(20px,4.4vw,28px);line-height:1.35;font-weight:700;background:var(--bg);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#op{display:grid;gap:10px;margin:22px 0;max-width:620px}#op button{text-align:left;font-size:18px;min-height:52px;color:var(--ink)}#op button.faux{border-color:var(--rouge);text-decoration:line-through}
+#sai{margin:22px 0}#rep{font-size:22px;width:230px;height:56px}#sai .t{min-width:48px;font-size:20px}
+#fb{background:var(--bg);border:2px solid var(--trait);padding:12px 16px;margin-top:16px;max-width:660px}#fb.o{border-color:var(--bleu)}#fb.f{border-color:var(--rouge)}#fb p{margin:4px 0}
+.act{margin-top:16px}#pg{height:6px;background:var(--trait);margin-top:10px}#pg i{display:block;height:6px;background:var(--rouge)}
+.rub{display:inline-block;background:var(--bleu);color:var(--sur);font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px;margin-right:6px;letter-spacing:.02em}
+</style>
+<style>
+#geo{margin:18px 0 6px;background:var(--bg);border:2px solid var(--bleu);border-radius:6px;padding:8px}
+#geoOut{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#geoOut button{min-height:36px;padding:3px 8px;font-size:13px;font-weight:700;border-width:1px}#geoOut button[aria-pressed=true]{background:var(--bleu);color:var(--sur)}
+#geoSvg{display:block;width:100%;height:340px;touch-action:none;background:var(--bg);border:1px solid var(--trait);cursor:crosshair}
+#geoSvg .g1{stroke:var(--car);stroke-width:1}#geoSvg .g2{stroke:var(--car2);stroke-width:1}
+#geoSvg .o{stroke:var(--ink);stroke-width:2;fill:none}#geoSvg .tmp{stroke:var(--rouge);stroke-width:2;fill:none;stroke-dasharray:6 4}
+#geoSvg .pt{fill:var(--rouge)}#geoSvg text{fill:var(--ink);font:13px "Trebuchet MS",sans-serif}#geoSvg .mes{fill:var(--bleu);font-weight:700}
+#geoSvg .sel{stroke:var(--rouge);stroke-width:3}
+#geoSt{margin:6px 0 0;font-size:15px;color:var(--doux)}
+#pcqB{margin-top:10px;font-size:15px}
+#refo{margin:10px 0 4px;padding:12px 14px;background:#f3eefc;border-left:4px solid #8e6bc8;border-radius:6px;font-size:17px;line-height:1.45}
+#refo p{margin:4px 0}#refo ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+</style>
+<section id="v-jeu" hidden><div id="jeu">
+<div class="r" style="justify-content:space-between"><b id="jT"></b><span class="d"><span id="jN"></span> · <span id="chrono"></span></span></div><div id="pg"><i></i></div>
+<div class="cahier"><p class="d"><span id="jC" style="background:var(--bg)"></span></p><div id="en" tabindex="-1"></div>
+<p><button id="pcqB" type="button">🤔 Je ne comprends pas la question</button></p>
+<div id="refo" role="status" hidden></div>
+<div id="op"></div>
+<form id="sai" class="r"><label for="rep"><b>Réponse</b></label><input id="rep" autocomplete="off" inputmode="text" maxlength="40"><button type="button" class="t" data-c="-" aria-label="Signe moins">−</button><button type="button" class="t" data-c="," aria-label="Virgule">,</button><button type="button" class="t" data-c="/" aria-label="Barre de fraction">/</button><button class="p">Valider</button></form>
+<p><button id="geoB" type="button">📐 Ouvrir l'espace de construction</button></p>
+<div id="geo" hidden>
+ <div id="geoOut" role="toolbar" aria-label="Outils de géométrie">
+  <button data-t="point">• Point</button><button data-t="seg">Segment</button><button data-t="droite">Droite</button><button data-t="demi">Demi-droite</button>
+  <button data-t="cercle">Compas</button><button data-t="perp">Équerre ⊥</button><button data-t="para">Parallèle ∥</button><button data-t="milieu">Milieu</button>
+  <button data-t="regle">📏 Règle</button><button data-t="rap">Rapporteur</button><button data-t="gomme">Gomme</button>
+  <button data-a="annuler">↶ Annuler</button><button data-a="vider">Tout effacer</button>
+ </div>
+ <svg id="geoSvg" role="img" aria-label="Espace de construction, quadrillage de 1 cm"></svg>
+ <p id="geoSt" role="status"></p>
+ <div class="r" id="geoV" hidden><button class="p" id="geoOk" type="button">Vérifier ma figure</button></div>
+</div>
+<div id="fb" role="status" hidden></div>
+<div class="r act"><button id="suiv" class="p">Question suivante</button><button id="ind">Indice</button><button id="nsp">Je ne sais pas</button><button id="cor">Voir la correction</button><button id="stop">Arrêter</button></div></div></div></section>
+<section id="v-fin" hidden></section>
+<section id="v-bilan" hidden></section>
+<section id="v-prof" hidden>
+<h2>Bilan de la classe</h2><p>Les élèves vous donnent leur fichier de réponses. Ajoutez-les tous ici : ils sont regroupés sans doublon avec les réponses déjà enregistrées sur cet appareil.</p>
+<div class="r"><button class="p" id="bImp">Ajouter des fichiers</button><input type="file" id="imp" multiple accept=".csv,.txt,text/csv" hidden><button id="bCol">Coller des réponses</button><button id="bDemo">Voir un exemple</button><label for="fcl">Classe</label><select id="fcl"></select></div>
+<div id="col" hidden><label for="colT"><b>Réponses copiées par l'élève</b></label><br><textarea id="colT" rows="5" style="width:100%"></textarea><button id="colB">Ajouter</button></div>
+<p id="pM" role="status" class="ok"></p><div id="pC"></div></section>
+<section id="copie" hidden><h3>Copier les réponses</h3><p>Le téléchargement n'est pas possible ici. Copiez ce texte et envoyez-le au professeur, qui le collera dans son espace.</p><textarea id="copT" rows="6" style="width:100%" readonly></textarea><br><button id="copB">Copier</button></section>
+</div></main>
+
+<!-- TYPES D'ERREURS, les mêmes codes que dans MathSuivi (programme.js).
+Ligne : code¦nom¦règle¦astuce -->
+<script type="text/plain" id="types">
+table¦Erreur de table de multiplication¦Il faut connaître les tables par cœur : un seul résultat faux fausse tout le calcul.¦Pour la table de 9 : le chiffre des dizaines est 1 de moins que le nombre (9 × 7 → 6…) et les deux chiffres font 9 ensemble (6 + 3 = 9), donc 63. Pour 8 × 7, pense à « 5, 6, 7, 8 » : 56 = 7 × 8.
+operation¦Confusion d'opération¦Lis bien le signe : + veut dire ajouter, − enlever, × multiplier, ÷ partager.¦Avant de calculer, entoure le signe de l'opération et dis-le à voix basse : « fois », « plus »…
+retenue¦Oubli de la retenue¦Quand un produit dépasse 9, on écrit les unités et on garde les dizaines en retenue pour la colonne suivante.¦Écris la retenue en petit au-dessus de la colonne suivante, et barre-la quand tu l'as ajoutée.
+virgule¦Erreur de position de la virgule¦Dans un produit de décimaux, le résultat a autant de chiffres après la virgule que les deux nombres réunis.¦Calcule sans les virgules (3 × 2 = 6), compte les chiffres après la virgule (1 + 1 = 2), puis place la virgule : 0,06. Vérifie l'ordre de grandeur : 0,3 × 0,2 est plus petit que 0,3.
+zero¦Erreur de multiplication par 10, 100, 1000¦Multiplier par 10 fait gagner un rang à chaque chiffre : les unités deviennent des dizaines.¦Pour un nombre entier, × 10 revient à écrire un 0 à droite : 24 × 10 = 240.
+priorite¦Erreur de priorité des opérations¦Sans parenthèses, on fait d'abord les multiplications et les divisions, puis les additions et les soustractions.¦Souligne la multiplication et calcule-la en premier, comme si elle était entre parenthèses : 7 + (3 × 5).
+signe¦Erreur de signe¦Addition : avec des signes contraires, on soustrait les distances à zéro et on garde le signe de la plus grande. Multiplication : deux signes identiques donnent +, deux signes contraires donnent −.¦Pense à l'argent : tu dois 7 F (−7) et tu reçois 3 F (+3), il te reste une dette de 4 F, donc −4. Pour la multiplication : « l'ennemi de mon ennemi est mon ami », donc (−) × (−) = (+).
+soustraction¦Erreur de retenue dans la soustraction¦Quand le chiffre du haut est plus petit que celui du bas, on ajoute 10 en haut et on ajoute 1 au chiffre du bas de la colonne suivante.¦On ne fait jamais « le plus grand moins le plus petit » dans une colonne. Vérifie toujours par une addition : 375 + 128 doit redonner 503.
+fraction¦Erreur dans les fractions¦Pour additionner deux fractions, on les met au même dénominateur, puis on ajoute seulement les numérateurs. On n'additionne jamais les dénominateurs.¦Pense à un gâteau : une moitié plus une moitié fait un gâteau entier (1/2 + 1/2 = 1), pas 2/4.
+equation¦Erreur dans la résolution d'une équation¦On fait toujours la même opération des deux côtés du signe = : on enlève 3 des deux côtés, puis on divise les deux côtés par 2.¦Imagine une balance en équilibre : ce que tu fais d'un côté, fais-le aussi de l'autre. Vérifie ensuite en remplaçant x par ta réponse.
+puissance¦Confusion entre carré et double¦a² veut dire a × a, et non a × 2. Et (a + b)² n'est pas égal à a² + b².¦3² = 3 × 3 = 9 : un carré de 3 cases de côté contient 9 cases, pas 6.
+pourcentage¦Erreur de pourcentage¦Un pourcentage est une fraction de 100 : 20 % de 50, c'est 50 × 20 ÷ 100 = 10. Augmenter de 20 %, c'est ajouter ces 10.¦10 %, c'est diviser par 10 ; 20 %, c'est le double de 10 %. Pour 50 F : 10 % = 5 F, donc 20 % = 10 F.
+priorite_gauche¦Ordre de calcul entre opérations de même niveau¦Quand il n'y a que des multiplications et des divisions (ou que des additions et des soustractions), on calcule de gauche à droite.¦Lis le calcul comme une phrase : 36 ÷ 4 × 3, c'est d'abord 36 ÷ 4 = 9, puis 9 × 3 = 27.
+zero_quotient¦Oubli d'un zéro dans le quotient¦Dans une division posée, chaque fois qu'on abaisse un chiffre et que le diviseur n'y « entre » pas, on écrit 0 au quotient.¦Vérifie l'ordre de grandeur : 1 245 ÷ 12, c'est environ 1 200 ÷ 12 = 100, donc le quotient a 3 chiffres.
+division_decimale¦Erreur de division avec des décimaux¦Pour diviser par un décimal, on multiplie le dividende et le diviseur par 10, 100… pour rendre le diviseur entier : le quotient ne change pas.¦27 ÷ 13,5 = 270 ÷ 135 = 2. Vérifie toujours par une multiplication : 13,5 × 2 = 27.
+distributivite¦Oubli de la distributivité¦k × (a + b) = k × a + k × b : le nombre devant la parenthèse multiplie chaque terme.¦8 timbres et 8 enveloppes, c'est 8 lots de « 1 timbre + 1 enveloppe » : 8 × (300 + 25).
+lecture¦Mauvaise lecture de l'énoncé¦Avant de calculer, repère toutes les données de l'énoncé et ce qu'on te demande exactement.¦Souligne les nombres et entoure la question. « Deux billets de 5 000 F », c'est 10 000 F ; « cartons complets », c'est un nombre entier.
+cours¦Notion du cours non maîtrisée¦Cette question demande une définition ou une propriété du cours : elle se sait par cœur, elle ne se devine pas.¦Fais une petite fiche par leçon (définitions, propriétés, un exemple) et récite-la à quelqu'un. Si tu ne sais pas, dis-le plutôt que de deviner.
+notation¦Confusion entre ∈ et ⊂¦∈ (appartient) relie un point à un ensemble : A ∈ (d). ⊂ (est inclus) relie deux ensembles de points : [AB] ⊂ (d).¦Un point est un « élément » : on utilise ∈. Un segment, une droite ou une demi-droite sont des « ensembles de points » : on utilise ⊂.
+geometrie¦Réponse incohérente avec la figure¦Une réponse doit toujours être possible sur la figure : une partie d'un segment est plus courte que le segment ; une droite et une demi-droite sont illimitées, on ne peut pas les mesurer.¦Fais une figure à main levée avec les longueurs, puis vérifie que ta réponse « tient » sur le dessin.
+fraction_division¦Erreur de division de fractions¦Diviser par une fraction revient à multiplier par son inverse : a/b ÷ c/d = a/b × d/c.¦On garde la première fraction, on change ÷ en ×, et on retourne la seconde.
+fraction_quantite¦Fraction prise sur la mauvaise quantité¦« Le quart de ce qui reste » se calcule sur le reste, pas sur le tout : on multiplie la fraction par le reste.¦Dessine le plat : colorie ce qui est mangé, puis partage seulement la partie qui reste.
+puissance_exposant¦Erreur sur les exposants¦10ᵐ × 10ⁿ = 10ᵐ⁺ⁿ (on additionne), 10ᵐ ÷ 10ⁿ = 10ᵐ⁻ⁿ (on soustrait), (10ᵐ)ⁿ = 10ᵐˣⁿ (on multiplie). Un exposant négatif donne l'inverse : a⁻ⁿ = 1/aⁿ. On n'additionne pas des puissances en ajoutant les exposants.¦Écris en entier : 10² × 10³ = (10 × 10) × (10 × 10 × 10) : on compte 5 facteurs, donc 10⁵.
+racine¦Erreur sur les racines carrées¦√(a × b) = √a × √b, mais √(a + b) n'est pas égal à √a + √b. Pour simplifier, on cherche le plus grand carré parfait dans le nombre.¦√50 = √(25 × 2) = 5√2. Connais par cœur les carrés : 4, 9, 16, 25, 36, 49, 64, 81, 100.
+valeur_absolue¦Erreur sur la valeur absolue¦La valeur absolue d'un nombre est sa distance à zéro : elle est toujours positive ou nulle. |−7| = 7 et |7| = 7.¦Pense à une distance : qu'on parte à gauche ou à droite de Ouagadougou, la distance en km n'est jamais négative.
+signe_tableau¦Erreur dans le tableau de signes¦ax + b a le signe de a à droite de la racine −b/a, et le signe contraire à gauche.¦Remplace x par une valeur simple de chaque côté de la racine (par exemple 0 et 10) et regarde le signe du résultat.
+droite¦Erreur sur le coefficient directeur¦Le coefficient directeur de la droite (AB) est a = (yB − yA) ÷ (xB − xA) : la différence des ordonnées divisée par la différence des abscisses.¦« Ce qui monte » divisé par « ce qui avance » : de A à B, on monte de 6 et on avance de 2, donc a = 3.
+angle_inscrit¦Confusion entre angle inscrit et angle au centre¦Un angle inscrit mesure la moitié de l'angle au centre qui intercepte le même arc.¦L'angle au centre a son sommet au centre O : il est le plus grand. L'angle inscrit a son sommet sur le cercle : il est deux fois plus petit.
+complexe¦Erreur sur le module d'un nombre complexe¦Le module de z = a + ib est |z| = √(a² + b²). Ce n'est ni a + b, ni a² + b².¦C'est Pythagore : le point (a ; b) est à la distance √(a² + b²) de l'origine. Pour 3 + 4i : √(9 + 16) = 5.
+denombrement¦Confusion entre combinaisons et arrangements¦Si l'ordre ne compte pas (choisir un groupe), on utilise les combinaisons. Si l'ordre compte (un classement, des postes différents), on utilise les arrangements.¦Demande-toi : « Si j'échange deux personnes, est-ce un résultat différent ? » Si non, l'ordre ne compte pas : 5 × 4 ÷ 2 = 10.
+simplification¦Résultat non simplifié¦Un résultat se donne sous sa forme la plus simple : fraction irréductible, racine simplifiée.¦Divise le numérateur et le dénominateur par leur plus grand diviseur commun : 18/30 = 3/5.
+rang¦Erreur de rang (valeur de position)¦Chaque chiffre a une valeur qui dépend de sa place : unités, dizaines, centaines… ; après la virgule, dixièmes, centièmes, millièmes.¦Écris le nombre dans un tableau de numération, une colonne par rang, et lis le chiffre dans la bonne colonne.
+chiffre_nombre¦Confusion entre chiffre et nombre¦Le chiffre des centaines est un seul chiffre ; le nombre de centaines compte tous les paquets de 100.¦Dans 5 836, le chiffre des centaines est 8, mais il y a 58 centaines : cache les deux derniers chiffres pour lire le nombre de centaines.
+partie_decimale¦Erreur de comparaison des décimaux¦On compare d'abord les parties entières, puis les dixièmes, puis les centièmes… Un nombre n'est pas plus grand parce qu'il a plus de chiffres.¦Complète avec des zéros pour avoir autant de chiffres après la virgule : 4,5 = 4,500 et 4,45 = 4,450.
+arrondi¦Erreur d'arrondi¦Pour arrondir, on regarde le chiffre juste après le rang voulu : 5 ou plus, on arrondit au-dessus ; moins de 5, on garde.¦Souligne le rang demandé, puis regarde le chiffre suivant : c'est lui qui décide.
+ordre¦Erreur d'ordre ou de sens d'une inégalité¦Ordre croissant : du plus petit au plus grand. Multiplier ou diviser une inégalité par un nombre négatif change son sens.¦Place les nombres sur une droite graduée : le plus petit est le plus à gauche.
+vocabulaire¦Vocabulaire mal maîtrisé¦Chaque mot du cours a un sens précis : aigu, obtus, droit, plat ; somme, différence, produit, quotient…¦Fais une fiche de vocabulaire avec un dessin ou un exemple pour chaque mot.
+oubli_etape¦Étape oubliée¦Le calcul ou le raisonnement s'est arrêté trop tôt, ou une donnée n'a pas été utilisée.¦Relis la question : as-tu utilisé toutes les données ? As-tu répondu exactement à ce qui est demandé ?
+intersection¦Confusion entre intersection et réunion¦L'intersection (∩) garde seulement les points communs ; la réunion (∪) rassemble tous les points des deux ensembles.¦∩ ressemble à un pont : ce qui est sous les deux. ∪ ressemble à un bol : on met tout dedans.
+angle_mesure¦Erreur de lecture du rapporteur¦On lit la mesure sur la graduation qui commence à 0 sur le premier côté de l'angle.¦Vérifie à l'œil : un angle aigu mesure moins de 90°, un angle obtus plus de 90°.
+inversion¦Inversion de deux éléments¦L'ordre compte : origine et extrémité, antécédent et image, numérateur et dénominateur…¦Avant de répondre, demande-toi : qui vient en premier ? Qui divise qui ?
+intervalle¦Erreur sur les crochets d'un intervalle¦Le crochet est tourné vers l'intérieur quand la borne est comprise (≤, ≥), vers l'extérieur quand elle est exclue (<, >). Du côté de l'infini, il est toujours ouvert.¦Traduis chaque inégalité : « ≤ » donne [ ou ], « < » donne ] ou [ tourné vers l'extérieur.
+oubli_solution¦Solution oubliée¦Une équation peut avoir plusieurs solutions : x² = 16 et |x| = 5 en ont deux.¦Pense toujours au nombre opposé : si 4 convient, −4 convient-il aussi ?
+vecteur¦Erreur sur les vecteurs¦Les coordonnées de AB→ sont « extrémité moins origine » : (xB − xA ; yB − yA). Deux vecteurs colinéaires ont la même direction.¦Dessine la flèche de A vers B et vérifie le signe : si B est à droite de A, l'abscisse est positive.
+double_produit¦Double produit oublié¦(a + b)² = a² + 2ab + b² : il ne faut pas oublier le terme 2ab.¦Vérifie avec des nombres : (3 + 1)² = 16, alors que 3² + 1² = 10. Il manque 2 × 3 × 1 = 6.
+statistique¦Confusion entre indicateurs statistiques¦Moyenne, médiane, mode, effectif et fréquence sont des notions différentes : la médiane partage la série rangée en deux, le mode est la valeur la plus fréquente.¦Écris la définition de chaque indicateur avant de calculer, et range toujours la série pour la médiane.
+suite_formule¦Confusion entre suite arithmétique et géométrique¦Arithmétique : on ajoute la raison (uₙ = u₀ + nr). Géométrique : on multiplie par la raison (vₙ = v₀ × qⁿ).¦Calcule les écarts entre termes, puis les quotients : celui qui est constant te dit le type de suite.
+suite_rang¦Erreur de rang dans une suite¦Si le premier terme est u₀, uₙ = u₀ + nr ; si c'est u₁, uₙ = u₁ + (n − 1)r. Le nombre de termes de u₀ à uₙ est n + 1.¦Écris les premiers termes u₀, u₁, u₂… pour vérifier ta formule sur un petit rang.
+limite¦Erreur de calcul de limite¦En l'infini, un polynôme ou un quotient se comporte comme ses termes de plus haut degré ; 1/x tend vers 0 quand x tend vers l'infini.¦Remplace x par un très grand nombre (1 000, 1 000 000) pour voir vers quoi tend l'expression.
+derivee¦Erreur de dérivation¦(xⁿ)' = n xⁿ⁻¹ ; la dérivée d'une constante est 0 ; (u + v)' = u' + v' ; (u/v)' = (u'v − uv')/v².¦Vérifie chaque terme avec le tableau des dérivées usuelles avant d'assembler.
+derivee_composee¦Dérivée d'une composée incomplète¦(uⁿ)' = n u' uⁿ⁻¹, (√u)' = u'/(2√u), (cos u)' = −u' sin u : il faut toujours multiplier par u'.¦Repère la fonction « intérieure » u, calcule u' à part, puis multiplie.
+primitive¦Erreur de primitive¦Une primitive F de f vérifie F' = f : une primitive de xⁿ est xⁿ⁺¹/(n + 1). Pour une intégrale, on calcule F(b) − F(a).¦Vérifie toujours ta primitive en la dérivant : tu dois retrouver f.
+</script>
+
+<!-- BANQUE DE QUESTIONS, modifiable.
+Chapitre : # classe¦numéro¦titre      (classes : 6E, 3E, TLEA, TLED ; titres identiques à ceux de MathSuivi)
+Question : niveau¦rubrique¦compétence¦énoncé¦bonne réponse¦erreur~type//erreur~type¦indice¦correction
+Rubriques : Cours, Calcul, Géométrie, Problème (comme dans les devoirs).
+Énoncé qui commence par ? : choix multiple. Par ! : réponse en mots. Par @ : construction à faire dans l'espace de géométrie.
+Sinon l'élève écrit un nombre. Plusieurs bonnes réponses : séparez-les par |.
+Construction (champ « bonne réponse ») : seg=6 (un segment de 6 cm), cercle=3 (un cercle de rayon 3 cm), angle=60,
+perp (deux droites perpendiculaires), para (deux droites parallèles), milieu (le milieu d'un segment) ; à combiner avec &.
+Ajoutez les nouvelles questions à la FIN d'un chapitre pour ne pas changer les codes existants. -->
+<!-- QUESTIONS REFORMULÉES (bouton « Je ne comprends pas la question »).
+Ligne : code de la question¦texte plus simple. La réponse ne doit pas y apparaître. -->
+<script type="text/plain" id="reformulations">
+6E-01-01¦On a deux points différents, A et B. Combien de droites différentes peut-on tracer qui passent par A et par B en même temps ? Écris ce nombre en lettres.
+6E-01-02¦Deux droites « sécantes » sont deux droites qui se croisent. À combien d'endroits se croisent-elles ? Écris le mot qui manque.
+6E-01-03¦Un segment, c'est un morceau de droite qui s'arrête en A et en B. Choisis la bonne façon de l'écrire.
+6E-01-04¦On te montre l'écriture [AB). Que représente-t-elle ? Regarde bien les crochets : de quel côté ça s'arrête, de quel côté ça continue.
+6E-01-05¦Une demi-droite commence en A et ne s'arrête jamais de l'autre côté. Peut-on trouver sa longueur avec une règle ? Réponds vrai ou faux.
+6E-01-06¦Le point M est sur le segment [AB]. Choisis le bon symbole pour dire « M est sur [AB] ».
+6E-01-07¦Le symbole ⊂ se lit avec deux mots : « est … dans ». Trouve le mot du milieu.
+6E-01-08¦Les points sont dans l'ordre A, B, C, D sur une droite. Le point B est-il sur le segment [AC] ou pas ? Choisis le bon symbole.
+6E-01-09¦Les points sont dans l'ordre A, B, C, D sur une droite. Le point D est-il sur le segment [AC] ou pas ? Choisis le bon symbole.
+6E-01-10¦Les points sont dans l'ordre A, B, C, D. Le petit segment [BC] est-il à l'intérieur du grand segment [AD] ? Choisis le bon symbole.
+6E-01-11¦Le signe ∩ veut dire « ce qui est en commun ». Qu'est-ce qui appartient à la fois à [AB] et à [BC] ? Fais un petit dessin pour voir.
+6E-01-12¦Le signe ∪ veut dire « on met tout ensemble ». Que obtient-on si on réunit [AB] et [BC] ? Fais un petit dessin.
+6E-01-13¦Le signe ∩ veut dire « ce qui est en commun ». Les segments [AB] et [CD] ont-ils un morceau en commun ? Fais un petit dessin.
+6E-01-14¦Quatre points sont alignés dans l'ordre A, B, C, D. On connaît les trois petits morceaux : AB, BC et CD. On veut la longueur totale, de A jusqu'à D.
+6E-01-15¦Le segment [FG] mesure 6 cm. H est au milieu, donc il coupe [FG] en deux morceaux égaux. Combien mesure un morceau ?
+6E-01-16¦Dans l'espace de construction, trace un segment de 6 cm et appelle ses deux bouts A et B.
+6E-01-17¦Trace d'abord un segment [AB] de 6 cm. Ensuite, place le point M exactement au milieu (à égale distance de A et de B).
+6E-01-18¦Trace une droite. Place un point E qui n'est pas sur elle. Trace ensuite une deuxième droite qui passe par E et qui ne croise jamais la première (même direction).
+6E-01-19¦Le segment [AB] mesure 6 cm. M est sur ce segment, à 3,5 cm de A. Combien reste-t-il de M jusqu'à B ?
+6E-01-20¦Sur une route, on rencontre d'abord le marché, puis l'école, puis le dispensaire. On connaît la distance marché–école et la distance marché–dispensaire. On cherche la distance école–dispensaire.
+6E-02-01¦Dans le nombre 47,382, regarde les chiffres après la virgule. Lequel est à la place des centièmes (le 2e après la virgule) ?
+6E-02-02¦Dans le nombre 5 836, quel chiffre est à la place des centaines ? Compte les places depuis la droite : unités, dizaines, centaines.
+6E-02-03¦On lit le nombre « deux mille quarante-sept ». Choisis comment on l'écrit avec des chiffres.
+6E-02-04¦On a 3 unités et 7 centièmes, et aucun dixième. Écris ce nombre avec une virgule.
+6E-02-05¦La fraction 37/100 veut dire « 37 centièmes ». Écris-la comme un nombre à virgule.
+6E-02-06¦Est-ce que 4,50 et 4,5 sont le même nombre ? Réponds vrai ou faux.
+6E-02-07¦Dans 6 538, le chiffre 5 est à une certaine place. Que vaut-il vraiment, selon la place qu'il occupe ?
+6E-02-08¦Attention : on ne demande pas le chiffre des centaines, mais combien de centaines il y a en tout dans 5 836 (combien de fois 100).
+6E-02-09¦On décompose 6 538 en milliers, centaines, dizaines et unités. Il manque le nombre de dizaines. Trouve-le.
+6E-02-10¦On a 7 centaines, 4 unités et 2 dixièmes. Écris le nombre que cela fait.
+6E-02-11¦On veut écrire 2,65 comme une fraction sur 100. Quel nombre faut-il mettre en haut de la fraction ?
+6E-02-12¦Regarde les nombres proposés. Lequel est le plus grand ?
+6E-02-13¦Compare 7,08 et 7,8. Lequel est le plus grand ? Choisis le bon signe : <, > ou =.
+6E-02-14¦Range ces trois nombres du plus petit au plus grand. Choisis le bon rangement.
+6E-02-15¦On veut garder un seul chiffre après la virgule dans 12,68. Regarde le chiffre suivant pour savoir si on arrondit vers le haut ou vers le bas.
+6E-02-16¦Sur la droite graduée, chaque petit trait vaut 0,1. Le point A est 4 petits traits après le nombre 3. Quel nombre correspond au point A ?
+6E-02-17¦On demande combien de dizaines il y a en tout dans 4 572, c'est-à-dire combien de fois 10.
+6E-02-18¦12 450 habitants : combien de paquets complets de 1 000 habitants peut-on faire ?
+6E-02-19¦Awa a 1,25 kg et Fanta a 1,3 kg. Qui a le plus ? Écris la plus grande des deux quantités.
+6E-02-20¦Le prix est 18 750 F. Quel est le nombre de milliers le plus proche ? Écris ce prix arrondi.
+6E-03-01¦Quand on multiplie deux nombres, on trouve un résultat. Comment s'appelle ce résultat ?
+6E-03-02¦Quand on fait une soustraction, on trouve un résultat. Comment s'appelle ce résultat ?
+6E-03-03¦Quel nombre, multiplié par n'importe quel nombre, ne le change pas ? Écris ce nombre en lettres ou en chiffres.
+6E-03-04¦Dans une division, le reste doit être plus petit ou plus grand que le diviseur b ? Choisis.
+6E-03-05¦Calcule 3 + 4 × 2 en respectant les priorités. Trouves-tu 14 ? Réponds vrai ou faux.
+6E-03-06¦Combien font 9 fois 7 ?
+6E-03-07¦Combien font 8 fois 6 ?
+6E-03-08¦Calcule A. Commence par la parenthèse, puis la multiplication, puis l'addition.
+6E-03-09¦Calcule B. Fais d'abord la division et la multiplication, puis les additions et soustractions de gauche à droite.
+6E-03-10¦Calcule D. Il n'y a qu'une division et une multiplication : fais-les dans l'ordre, de gauche à droite.
+6E-03-11¦Calcule C. Fais d'abord la multiplication 4,5 × 2, puis ajoute 3,75.
+6E-03-12¦Calcule 25 × 17 × 4 sans poser l'opération. Cherche deux nombres qui donnent un résultat facile quand on les multiplie ensemble.
+6E-03-13¦Calcule 48 × 101 de tête. Pense que 101 = 100 + 1.
+6E-03-14¦Calcule H. Commence par l'intérieur des parenthèses, puis les crochets, puis le reste de gauche à droite.
+6E-03-15¦On partage 1 245 en paquets de 12. Combien de paquets complets obtient-on ? C'est le quotient.
+6E-03-16¦On partage 1 245 en paquets de 12. Combien reste-t-il après avoir fait tous les paquets complets ? C'est le reste.
+6E-03-17¦Quel nombre faut-il ajouter à 2,5 pour obtenir 6 ?
+6E-03-18¦Par quel nombre faut-il diviser 27 pour obtenir 13,5 ?
+6E-03-19¦Mariam fait trois achats : du riz, de la tomate et de l'huile. Calcule le prix de chaque achat, puis additionne les trois prix.
+6E-03-20¦Arsène achète des timbres et des enveloppes. Calcule le prix des 8 timbres, puis celui des 8 enveloppes, puis additionne.
+6E-04-01¦Un angle de 120° est plus grand qu'un angle droit (90°). Comment appelle-t-on un tel angle ?
+6E-04-02¦Un angle de 35° est plus petit qu'un angle droit (90°). Comment appelle-t-on un tel angle ?
+6E-04-03¦Un angle droit, c'est le coin d'une feuille ou de l'équerre. Combien de degrés mesure-t-il ?
+6E-04-04¦Un angle plat ressemble à une ligne droite. Combien de degrés mesure-t-il ?
+6E-04-05¦Dans l'angle xOy, le point O est la pointe, là où les deux côtés se rejoignent. Comment s'appelle ce point ?
+6E-04-06¦Dans l'angle ABC avec le chapeau sur B, quelle lettre est à la pointe de l'angle ?
+6E-04-07¦Un angle aigu est plus petit que 90°. Un angle de 90° est-il aigu ? Réponds vrai ou faux.
+6E-04-08¦La bissectrice coupe un angle d'une certaine façon. Choisis la bonne description.
+6E-04-09¦On coupe un angle de 70° en deux angles égaux. Combien mesure chaque petit angle ?
+6E-04-10¦Deux angles côte à côte forment ensemble 90°. L'un fait 37°. Combien fait l'autre ?
+6E-04-11¦Deux angles côte à côte forment ensemble 180°. L'un fait 115°. Combien fait l'autre ?
+6E-04-12¦On lit l'angle sur le rapporteur. Un côté est sur 0, l'autre passe par 40, sur la même rangée de nombres. Combien mesure l'angle ?
+6E-04-13¦Dans l'espace de construction, trace un angle qui mesure 60°.
+6E-04-14¦Trace un angle de 90° en utilisant l'outil équerre.
+6E-04-15¦Trace un angle de 120° (plus ouvert qu'un angle droit).
+6E-04-16¦Trace un angle de 80°. Ensuite trace la demi-droite qui le coupe en deux angles de 40° chacun.
+6E-04-17¦À 3 h, la grande aiguille est sur le 12 et la petite sur le 3. Quel angle font-elles entre elles ?
+6E-04-18¦Toute la galette fait un tour, c'est-à-dire 360°. Chaque part fait 45°. Combien de parts peut-on couper ?
+6E-04-19¦Le portail s'ouvre une première fois de 35°, puis une deuxième fois de 50°. De combien est-il ouvert au total ?
+6E-04-20¦Un angle de 180° ressemble à une ligne droite. Comment appelle-t-on cet angle ?
+3E-01-01¦Le nombre −3 est un nombre entier négatif. Dans quel ensemble de nombres le range-t-on ?
+3E-01-02¦√2 ne peut pas s'écrire comme une fraction de deux entiers. Quel mot décrit ce genre de nombre ?
+3E-01-03¦1/3 est une fraction. Dans quel ensemble de nombres le range-t-on ?
+3E-01-04¦On cherche les nombres qui sont au moins 2 et plus petits que 5. Comment écrit-on cet ensemble avec des crochets ?
+3E-01-05¦On cherche tous les nombres plus grands que −1. Comment écrit-on cet ensemble avec des crochets ?
+3E-01-06¦La valeur absolue d'un nombre, c'est ce nombre sans son signe moins. Combien vaut |−9| ?
+3E-01-07¦La valeur absolue peut-elle être un nombre négatif ? Réponds vrai ou faux à la phrase.
+3E-01-08¦Calcule d'abord 3 − 8, puis enlève le signe moins s'il y en a un.
+3E-01-09¦Enlève les signes moins à l'intérieur des barres, puis additionne les deux résultats.
+3E-01-10¦Sur une droite graduée, combien d'unités y a-t-il entre −4 et 3 ?
+3E-01-11¦Quels nombres ont une valeur absolue égale à 5 ? Combien y en a-t-il ?
+3E-01-12¦On cherche les nombres x qui sont à une distance de 3 du nombre 2. Choisis les bons.
+3E-01-13¦Le signe ∩ veut dire « la partie commune ». Quels nombres sont à la fois dans [1 ; 6] et dans [4 ; 9] ?
+3E-01-14¦Le signe ∪ veut dire « on réunit tout ». Quels nombres sont dans [1 ; 6] ou dans [4 ; 9] ?
+3E-01-15¦x est entre 2 et 3. Si on ajoute 5 à x, entre quels nombres se trouve le résultat ?
+3E-01-16¦x est entre 1 et 3. On multiplie x par −2. Entre quels nombres se trouve le résultat ? Attention au sens.
+3E-01-17¦On cherche les nombres dont la valeur absolue est au plus 4. Comment écrit-on cet ensemble ?
+3E-01-18¦On connaît √2 ≈ 1,41421. Garde seulement deux chiffres après la virgule, en arrondissant bien.
+3E-01-19¦La température monte de −18 °C jusqu'à 4 °C. De combien de degrés est-elle montée en tout ?
+3E-01-20¦Un pagne coûte au plus 3 000 F. Combien coûtent 4 pagnes au plus ?
+3E-02-01¦Pour connaître un vecteur, il faut trois informations. Choisis lesquelles.
+3E-02-02¦On multiplie le vecteur u par un nombre k positif. Que garde-t-on du vecteur u ? Choisis.
+3E-02-03¦Le vecteur −u, c'est u retourné. Qu'est-ce qui change, qu'est-ce qui reste pareil ? Choisis.
+3E-02-04¦u a une longueur de 4. Le vecteur 3u est trois fois plus long. Quelle est sa longueur ?
+3E-02-05¦u a une longueur de 4. Le vecteur −3u est trois fois plus long, mais dans l'autre sens. Quelle est sa longueur ?
+3E-02-06¦Si on multiplie un vecteur par 0, obtient-on le vecteur nul ? Réponds vrai ou faux.
+3E-02-07¦Deux vecteurs « colinéaires » vont dans la même direction. Choisis la bonne définition.
+3E-02-08¦I est au milieu de [AB]. Combien de fois le vecteur AI faut-il pour faire le vecteur AB ?
+3E-02-09¦I est au milieu de [AB]. On compare le vecteur AI au vecteur BA (attention : de B vers A). Par quel nombre faut-il multiplier BA pour obtenir AI ?
+3E-02-10¦On va de A à B, puis de B à C. À quel trajet direct cela correspond-il ?
+3E-02-11¦2 fois u plus 3 fois u : combien de fois u en tout ?
+3E-02-12¦On multiplie par 3 la somme u + v. On distribue le 3 sur chaque vecteur. Choisis le bon résultat.
+3E-02-13¦4 fois u moins 6 fois u : combien de fois u en tout ?
+3E-02-14¦v est égal à −2 fois u. Que peut-on dire de ces deux vecteurs ? Choisis.
+3E-02-15¦Trace [AB] de 4 cm. Puis trace [CD] qui a la même direction que [AB] (parallèle) et qui est deux fois plus long.
+3E-02-16¦Le vecteur AC vaut 3 fois le vecteur AB. Que peut-on dire de la position des points A, B et C ?
+3E-02-17¦AC est 3 fois plus long que AB, et AB = 2 cm. Combien mesure AC ?
+3E-02-18¦I est au milieu de [AB]. Les vecteurs IA et IB ont la même longueur et des sens contraires. Que donne leur somme ?
+3E-02-19¦AG est égal aux deux tiers de AM, et AM = 9 cm. Calcule les deux tiers de 9.
+3E-02-20¦u veut dire « 3 km vers l'est ». −2u veut dire deux fois plus, vers l'ouest. Quelle distance cela fait-il ?
+3E-03-01¦On connaît les coordonnées de A et de B. Comment calcule-t-on les coordonnées du vecteur qui va de A à B ? Choisis la bonne formule.
+3E-03-02¦A(1 ; 2) et B(4 ; 7). Calcule « B moins A » pour chaque coordonnée, puis choisis.
+3E-03-03¦A(−2 ; 5) et B(3 ; 1). Calcule l'abscisse (le premier nombre) : abscisse de B moins abscisse de A.
+3E-03-04¦A(−2 ; 5) et B(3 ; 1). Calcule l'ordonnée (le deuxième nombre) : ordonnée de B moins ordonnée de A.
+3E-03-05¦Quand dit-on que deux vecteurs sont égaux ? Choisis la bonne condition.
+3E-03-06¦Pour additionner u et v, on additionne les premiers nombres ensemble, puis les deuxièmes nombres ensemble. Choisis le résultat.
+3E-03-07¦u(4 ; −1). Multiplie le deuxième nombre de u par −2.
+3E-03-08¦A(2 ; 6) et B(8 ; 2). Le milieu est entre A et B. Fais la moyenne des deux abscisses (premiers nombres).
+3E-03-09¦A(−4 ; 1) et B(2 ; 7). Fais la moyenne des deux ordonnées (deuxièmes nombres).
+3E-03-10¦On part du point A et on se déplace selon le vecteur u. On arrive en B. Quelle est l'abscisse (premier nombre) de B ?
+3E-03-11¦On part du point A et on se déplace selon le vecteur u. On arrive en B. Quelle est l'ordonnée (deuxième nombre) de B ?
+3E-03-12¦u et v vont dans la même direction. Le premier nombre de v est 3 fois celui de u. Il en est de même pour le deuxième nombre. Trouve y.
+3E-03-13¦Cherche, parmi les vecteurs proposés, celui qui est un multiple de u(1 ; −2) (mêmes rapports entre les nombres).
+3E-03-14¦Calcule d'abord 2u, puis enlève v. On ne demande que le premier nombre (l'abscisse).
+3E-03-15¦On te donne la formule. Remplace : x = 3, y = 2, x' = 4, y' = 5, puis calcule x × y' − y × x'.
+3E-03-16¦Dans un parallélogramme ABCD, le vecteur AD est égal au vecteur BC. Utilise cela pour trouver l'abscisse de D.
+3E-03-17¦Dans un parallélogramme ABCD, le vecteur AD est égal au vecteur BC. Utilise cela pour trouver l'ordonnée de D.
+3E-03-18¦On veut que A, B et C soient sur une même droite. Les vecteurs AB et AC doivent alors aller dans la même direction. Trouve y.
+3E-03-19¦Sur le quadrillage, pars d'un point, avance de 3 carreaux vers la droite puis de 4 carreaux vers le haut, et trace le segment.
+3E-03-20¦L'élève marche 300 m vers l'est puis tourne et marche 400 m vers le nord. Cela forme un triangle rectangle. On cherche la distance en ligne droite jusqu'à l'école.
+3E-04-01¦Quel nombre positif, multiplié par lui-même, donne 81 ?
+3E-04-02¦Quel nombre positif, multiplié par lui-même, donne 0,25 ?
+3E-04-03¦Pour quels nombres a peut-on calculer √a ? Choisis la bonne condition.
+3E-04-04¦Calcule √(9 + 16) d'un côté, et √9 + √16 de l'autre. Trouves-tu la même chose ? Réponds vrai ou faux.
+3E-04-05¦On prend la racine carrée de 7, puis on la met au carré. Que retrouve-t-on ?
+3E-04-06¦Calcule d'abord (−7)², puis prends sa racine carrée. Attention : une racine carrée est toujours positive.
+3E-04-07¦On peut réunir les deux racines : √2 × √8 = √(2 × 8). Calcule.
+3E-04-08¦Écris 50 comme un carré parfait fois un autre nombre (par exemple 25 × 2). Puis choisis l'écriture simplifiée de √50.
+3E-04-09¦Écris 12 comme un carré parfait fois un autre nombre (4 × 3). Puis choisis l'écriture simplifiée de √12.
+3E-04-10¦3 fois √2 plus 5 fois √2 : combien de fois √2 en tout ?
+3E-04-11¦Simplifie d'abord √18 et √8 pour faire apparaître √2 dans chacun, puis additionne.
+3E-04-12¦Prends la racine carrée du haut et celle du bas de la fraction 49/4.
+3E-04-13¦Quels nombres, multipliés par eux-mêmes, donnent 16 ? N'oublie pas les nombres négatifs.
+3E-04-14¦Existe-t-il un nombre qui, multiplié par lui-même, donne −9 ? Choisis.
+3E-04-15¦On veut écrire 1/√2 sans racine en bas de la fraction. Choisis l'écriture qui a la même valeur.
+3E-04-16¦Développe (√3 + 1)² avec l'identité (a + b)² = a² + 2ab + b². Choisis le résultat.
+3E-04-17¦C'est de la forme (a − b)(a + b) = a² − b², avec a = √5 et b = 2. Calcule.
+3E-04-18¦Dans un carré de côté 5 cm, la diagonale va d'un coin au coin opposé. Combien mesure-t-elle ? Pense à Pythagore.
+3E-04-19¦Trace deux côtés de 3 cm qui forment un angle droit, comme le coin d'un carré. Puis relie leurs deux bouts libres : c'est la diagonale.
+3E-04-20¦Le champ a la forme d'un carré et son aire est 2 500 m². Quelle longueur de côté, multipliée par elle-même, donne 2 500 ?
+TLEA-01-01¦On mesure la taille de chaque élève. La taille est-elle un nombre ou un mot ? Comment appelle-t-on ce genre de caractère ? Choisis.
+TLEA-01-02¦On compte combien de fois une valeur revient dans la série. Comment s'appelle ce nombre ?
+TLEA-01-03¦L'étendue, c'est l'écart entre la plus grande et la plus petite valeur. Calcule-la pour cette série.
+TLEA-01-04¦Additionne les trois notes, puis divise par le nombre de notes.
+TLEA-01-05¦Le mode, c'est la valeur qui revient le plus souvent. Laquelle est-ce ?
+TLEA-01-06¦10 élèves sur 40 viennent à vélo. Quel pourcentage cela fait-il ?
+TLEA-01-07¦La série est déjà rangée. La médiane est la valeur du milieu. Quelle est-elle ?
+TLEA-01-08¦La série est rangée et a 6 valeurs, donc il y a deux valeurs au milieu. La médiane est la moyenne de ces deux valeurs.
+TLEA-01-09¦La valeur 2 revient 3 fois, la valeur 5 revient 4 fois, la valeur 8 revient 3 fois. Calcule la moyenne de toutes ces valeurs.
+TLEA-01-10¦La note 14 compte 3 fois et la note 10 compte 1 fois. Calcule la moyenne en tenant compte de ces poids.
+TLEA-01-11¦La variance mesure à quel point les valeurs s'éloignent de la moyenne. Calcule d'abord la moyenne, puis la moyenne des carrés des écarts.
+TLEA-01-12¦L'écart-type est la racine carrée de la variance. Calcule √2,25.
+TLEA-01-13¦L'effectif cumulé de la 3e valeur, c'est l'addition des effectifs des valeurs 1, 2 et 3.
+TLEA-01-14¦La fréquence, c'est l'effectif de la valeur divisé par l'effectif total. Calcule 12 ÷ 48.
+TLEA-01-15¦Le centre d'une classe est le nombre au milieu entre ses deux bornes. Quel est le milieu entre 10 et 20 ?
+TLEA-01-16¦Remplace chaque classe par son nombre du milieu (5, 15, 25). Puis calcule la moyenne en tenant compte des effectifs.
+TLEA-01-17¦Les 4 notes ensemble font 4 × 11. On connaît trois notes. Combien manque-t-il pour la quatrième ?
+TLEA-01-18¦Chaque valeur augmente de 2. Que devient la moyenne ?
+TLEA-01-19¦Additionne les cinq récoltes, puis divise par 5.
+TLEA-01-20¦On cherche 40 % de 250 élèves.
+TLEA-02-01¦Dans une suite arithmétique, que fait-on toujours pour passer d'un nombre au suivant ? Choisis.
+TLEA-02-02¦Dans une suite géométrique, que fait-on toujours pour passer d'un nombre au suivant ? Choisis.
+TLEA-02-03¦Le premier terme est 5 et on ajoute 3 à chaque fois. Quel est le terme suivant ?
+TLEA-02-04¦Le premier terme est 5 et on multiplie par 3 à chaque fois. Quel est le terme suivant ?
+TLEA-02-05¦On passe de 7 à 11, puis de 11 à 15… Combien ajoute-t-on à chaque fois ?
+TLEA-02-06¦On passe de 3 à 6, puis de 6 à 12… Par combien multiplie-t-on à chaque fois ?
+TLEA-02-07¦On veut une formule pour trouver directement le terme numéro n d'une suite arithmétique, sans tout calculer. Choisis la bonne.
+TLEA-02-08¦On part de u₀ = 3 et on ajoute 4 à chaque fois. Combien vaut le terme numéro 10 ?
+TLEA-02-09¦Attention, ici la suite commence à u₁ = 5 (pas à u₀). On ajoute 3 à chaque fois. Combien vaut u₂₀ ?
+TLEA-02-10¦On part de v₀ = 5 et on multiplie par 2 à chaque fois. Combien vaut v₄ ?
+TLEA-02-11¦Attention, ici la suite commence à v₁ = 2. On multiplie par 3 à chaque fois. Combien vaut v₅ ?
+TLEA-02-12¦Regarde comment on passe de 2 à 6, puis de 6 à 18. Ajoute-t-on ou multiplie-t-on ? Choisis le type de suite.
+TLEA-02-13¦On enlève 2 à chaque fois. Les termes montent-ils ou descendent-ils ? Choisis.
+TLEA-02-14¦Additionne tous les nombres entiers de 1 jusqu'à 10.
+TLEA-02-15¦Additionne ces six nombres. Ce sont les termes d'une suite géométrique de raison 2.
+TLEA-02-16¦On multiplie 3 par 0,5 encore et encore. Les nombres deviennent de plus en plus petits. Vers quoi se rapprochent-ils ?
+TLEA-02-17¦On part de 2 et on ajoute 5 à chaque fois. Au bout de combien d'ajouts arrive-t-on à 47 ?
+TLEA-02-18¦Semaine 1 : 500 F. Chaque semaine, elle met 100 F de plus que la semaine d'avant. Combien met-elle la semaine 10 ?
+TLEA-02-19¦Chaque année, la population est multipliée par 1,1 (elle gagne 10 %). Fais-le deux fois en partant de 2 000.
+TLEA-02-20¦On reprend Awa. On veut le total de ce qu'elle a mis de côté pendant les 10 semaines, en additionnant toutes les semaines.
+TLEA-03-01¦x devient un nombre énorme. Que devient 1 divisé par ce nombre énorme ? Choisis.
+TLEA-03-02¦x devient un nombre négatif énorme (−1 000, −1 000 000…). Que devient x² ? Choisis.
+TLEA-03-03¦x devient un nombre énorme. Que devient sa racine carrée ? Choisis.
+TLEA-03-04¦x devient énorme. Dans −2x² + 5x, c'est le terme avec la plus grande puissance qui gagne. Choisis la limite.
+TLEA-03-05¦x devient un nombre négatif énorme. Dans 3x³ − x, c'est le terme avec la plus grande puissance qui gagne. Choisis la limite.
+TLEA-03-06¦x se rapproche de 0 en restant positif (0,1 ; 0,01…). Que devient 1/x ? Choisis.
+TLEA-03-07¦x devient énorme. Que devient x ? Que devient 1/x ? Que devient leur somme ? Choisis.
+TLEA-03-08¦x devient énorme. En haut et en bas, ne garde que les termes en x : 6x et 2x. Calcule leur quotient.
+TLEA-03-09¦x devient énorme. En haut et en bas, ne garde que les termes en x² : 3x² et 2x². Calcule leur quotient.
+TLEA-03-10¦x devient énorme. En haut il y a x, en bas il y a x². Le bas grandit beaucoup plus vite. Vers quoi tend la fraction ?
+TLEA-03-11¦x devient énorme. En haut il y a x², en bas il y a x. Le haut grandit beaucoup plus vite. Choisis la limite.
+TLEA-03-12¦Ici x se rapproche de 1. Remplace simplement x par 1 dans 2x + 3.
+TLEA-03-13¦Si tu remplaces x par 2, tu trouves 0/0. Factorise d'abord x² − 4, simplifie, puis remplace x par 2.
+TLEA-03-14¦Quand x devient énorme, 1/x devient presque 0. Vers quel nombre se rapproche alors f(x) ? C'est a.
+TLEA-03-15¦Une asymptote verticale se trouve là où le dénominateur (le bas) vaut 0. Pour quel x a-t-on x − 4 = 0 ?
+TLEA-03-16¦Quand x devient énorme, 5/x devient presque 0. Il reste la racine de quel nombre ?
+TLEA-03-17¦x se rapproche de 3 en restant un peu plus grand (3,1 ; 3,01…). x − 3 est alors un tout petit nombre positif. Que devient 1/(x − 3) ? Choisis.
+TLEA-03-18¦Si tu remplaces x par 0, tu trouves 0/0. Simplifie d'abord par x, puis remplace x par 0.
+TLEA-03-19¦On fabrique énormément de savons. Que devient le coût de chaque savon ? Coupe la fraction en deux : 500/x + 2x/x.
+TLEA-03-20¦Le temps t devient très long. Que devient 60/(t + 1) ? Vers quelle température se rapproche alors le plat ?
+TLEA-04-01¦On te demande la dérivée de x². Choisis la bonne formule.
+TLEA-04-02¦On te demande la dérivée de x³. Choisis la bonne formule.
+TLEA-04-03¦Une constante, c'est un nombre qui ne change pas (par exemple 7). Que vaut sa dérivée ? Choisis.
+TLEA-04-04¦On te demande la dérivée de 1/x. Choisis la bonne formule.
+TLEA-04-05¦On te demande la dérivée de √x. Choisis la bonne formule.
+TLEA-04-06¦Dérive chaque morceau séparément : 3x² et 5x. Puis additionne. Choisis.
+TLEA-04-07¦Dérive chaque morceau séparément : 4x³, −2x et 7. Choisis le résultat.
+TLEA-04-08¦Calcule d'abord la dérivée f'(x), puis remplace x par 2.
+TLEA-04-09¦Calcule d'abord la dérivée f'(x), puis remplace x par 2.
+TLEA-04-10¦Développe d'abord (x + 1)(x − 2), puis dérive. Choisis le résultat.
+TLEA-04-11¦On te demande la dérivée de 1 divisé par (x + 1). Choisis la bonne réponse.
+TLEA-04-12¦La dérivée est négative sur tout l'intervalle. La fonction monte-t-elle ou descend-elle ? Choisis.
+TLEA-04-13¦La pente de la tangente au point d'abscisse 3, c'est la dérivée en 3. Calcule f'(3).
+TLEA-04-14¦La tangente touche la courbe au point (1 ; 1). Remplace x par 1 et y par 1 dans y = 2x + b, et trouve b.
+TLEA-04-15¦Calcule la dérivée f'(x), puis cherche le x qui la rend égale à 0.
+TLEA-04-16¦On dérive une puissance d'une parenthèse. N'oublie pas de multiplier par la dérivée de ce qu'il y a dans la parenthèse. Choisis.
+TLEA-04-17¦Le minimum est atteint au x où la dérivée vaut 0 (question d'avant). Remplace ce x dans f(x).
+TLEA-04-18¦C'est un quotient (une fraction). Utilise la formule de la dérivée d'un quotient. Choisis le résultat.
+TLEA-04-19¦Le bénéfice est le plus grand là où sa dérivée vaut 0. Calcule B'(x), puis trouve x.
+TLEA-04-20¦Tu as trouvé le x qui donne le plus grand bénéfice. Remplace ce x dans B(x).
+TLED-01-01¦Pour passer d'un terme au suivant, on ajoute toujours 4. Quel genre de suite est-ce ? Choisis.
+TLED-01-02¦Pour passer d'un terme au suivant, on multiplie toujours par 0,5. Quel genre de suite est-ce ? Choisis.
+TLED-01-03¦u₀ = 2. Pour avoir le suivant : on multiplie par 3 puis on enlève 1. Calcule u₁, puis u₂.
+TLED-01-04¦Attention, la suite commence à u₁ = 5. On ajoute 3 à chaque fois. Combien vaut u₂₀ ?
+TLED-01-05¦Attention, la suite commence à v₁ = 2. On multiplie par 3 à chaque fois. Combien vaut v₅ ?
+TLED-01-06¦La différence entre un terme et le précédent est toujours positive. Les termes montent-ils ou descendent-ils ? Choisis.
+TLED-01-07¦On multiplie q par lui-même encore et encore, avec q entre 0 et 1 (par exemple 0,5). Vers quoi se rapproche le résultat ? Choisis.
+TLED-01-08¦On multiplie 2 par lui-même encore et encore (2, 4, 8, 16…). Vers quoi va-t-on ? Choisis.
+TLED-01-09¦n devient énorme. En haut et en bas, ne garde que les termes en n : 3n et n. Choisis la limite.
+TLED-01-10¦Une suite monte toujours, mais ne dépasse jamais un certain nombre. Que peut-on dire d'elle ? Choisis.
+TLED-01-11¦Si la suite se stabilise à une valeur ℓ, alors ℓ = 0,5 ℓ + 3. Résous cette équation.
+TLED-01-12¦C'est la somme des termes d'une suite géométrique : 1, 3, 9, … jusqu'à 3⁵. Utilise la formule de la somme ou additionne tout.
+TLED-01-13¦On additionne tous les nombres impairs de 1 à 39. Il y en a 20.
+TLED-01-14¦Exprime vₙ₊₁ en fonction de vₙ : remplace uₙ₊₁ par 2uₙ − 3, puis uₙ par vₙ + 3. Par combien est multiplié vₙ ?
+TLED-01-15¦Une récurrence a deux étapes : d'abord on vérifie le premier cas, puis on montre qu'on passe d'un cas au suivant. Comment s'appelle la première étape ? Choisis.
+TLED-01-16¦Calcule v₀ = u₀ − 3. Puis calcule v₃ avec la formule. Enfin, retrouve u₃ en ajoutant 3.
+TLED-01-17¦0,8 multiplié par lui-même encore et encore devient presque 0. Que devient alors 1 − 0,8ⁿ ? Choisis.
+TLED-01-18¦On double à chaque fois en partant de 1 : 1, 2, 4, 8… Au bout de combien d'étapes dépasse-t-on 1 000 ?
+TLED-01-19¦Chaque année, le capital est multiplié par 1,05 (il gagne 5 %). Fais-le deux fois en partant de 100 000.
+TLED-01-20¦Si la quantité d'eau se stabilise à une valeur ℓ, alors ℓ = 0,8 ℓ + 100. Résous cette équation.
+TLED-02-01¦Un nuage de points, c'est un dessin avec beaucoup de points. Que montre-t-il ? Choisis.
+TLED-02-02¦Le point moyen a pour coordonnées la moyenne des x et la moyenne des y. Calcule-les et choisis.
+TLED-02-03¦Calcule la moyenne des valeurs de x : additionne-les et divise par leur nombre.
+TLED-02-04¦L'effectif marginal d'une ligne, c'est le total de cette ligne. Additionne les effectifs.
+TLED-02-05¦r mesure si les points sont bien alignés. Si r est proche de 1, que peut-on dire ? Choisis.
+TLED-02-06¦r = −0,95 est proche de −1. Les points sont-ils bien alignés ? La droite monte-t-elle ou descend-elle ? Choisis.
+TLED-02-07¦Remplace x par 10 dans l'équation y = 1,5x + 4.
+TLED-02-08¦La variance mesure à quel point les valeurs s'éloignent de leur moyenne. Calcule d'abord la moyenne, puis la moyenne des carrés des écarts.
+TLED-02-09¦Multiplie chaque x par son y, fais la moyenne de ces produits, puis enlève (moyenne des x) × (moyenne des y).
+TLED-02-10¦Le coefficient directeur se calcule en divisant la covariance par la variance de x.
+TLED-02-11¦On te donne la formule. Remplace a, x̄ et ȳ par leurs valeurs, et calcule b.
+TLED-02-12¦La droite de régression passe toujours par un point particulier du nuage. Lequel ? Choisis.
+TLED-02-13¦r se calcule en divisant la covariance par (σx × σy). Calcule.
+TLED-02-14¦On ne regarde que les filles : elles sont 20. Parmi elles, 12 font du sport. Calcule 12 ÷ 20.
+TLED-02-15¦On veut y = 10. Remplace y par 10 dans y = −2x + 30, puis trouve x.
+TLED-02-16¦Le coefficient directeur entre deux points se calcule : (différence des y) ÷ (différence des x).
+TLED-02-17¦La droite a pour équation y = 2x + b et passe par G₁(2 ; 5). Remplace x et y, puis trouve b.
+TLED-02-18¦La covariance est nulle. Que peut-on dire du lien entre x et y ? Choisis.
+TLED-02-19¦Le mois 10, c'est x = 10. Remplace x par 10 dans y = 12x + 50.
+TLED-02-20¦La taille est 170 cm, c'est x = 170. Remplace x dans y = 0,8x − 60.
+TLED-03-01¦x devient un nombre négatif énorme. Que devient x³ (un nombre négatif multiplié trois fois par lui-même) ? Choisis.
+TLED-03-02¦x devient énorme. En haut et en bas, ne garde que les termes en x² : 3x² et 2x². Calcule leur quotient.
+TLED-03-03¦C'est un quotient (une fraction). Utilise la formule de la dérivée d'un quotient. Choisis.
+TLED-03-04¦Si une fonction est dérivable en a, qu'est-ce que cela garantit d'autre en a ? Choisis.
+TLED-03-05¦Calcule d'abord la dérivée f'(x), puis remplace x par 2.
+TLED-03-06¦La dérivée est positive sur tout l'intervalle. La fonction monte-t-elle ou descend-elle ? Choisis.
+TLED-03-07¦Une asymptote verticale se trouve là où le bas de la fraction vaut 0. Pour quel x a-t-on x − 4 = 0 ?
+TLED-03-08¦f est continue en 2 si f(2) est égal à la limite de f quand x se rapproche de 2. Calcule cette limite (factorise le haut).
+TLED-03-09¦Écris sin(3x)/x = 3 × sin(3x)/(3x). On sait que sin(X)/X tend vers 1 quand X tend vers 0.
+TLED-03-10¦Quand x devient énorme, 2/x devient presque 0. Il reste x + 1. Que vaut b ?
+TLED-03-11¦Compare f(x) et x + 1 : leur différence est 2/x. Pour x positif, 2/x est-il positif ou négatif ? Choisis.
+TLED-03-12¦C'est la racine d'une expression. Utilise la formule de la dérivée de √u. Choisis.
+TLED-03-13¦Calcule la dérivée de x³ − 3x, puis cherche le x positif qui la rend égale à 0.
+TLED-03-14¦Remplace x par 1 dans f(x) = x³ − 3x.
+TLED-03-15¦f monte toujours de −1 jusqu'à 3. Combien de fois passe-t-elle par 0 ? Choisis.
+TLED-03-16¦La tangente en 1 a pour pente f'(1) et passe par le point (1 ; f(1)). Calcule ces deux nombres, puis trouve b.
+TLED-03-17¦Regarde ce que donne f(−x) : est-ce f(x) ou −f(x) ? Choisis.
+TLED-03-18¦On dérive cos d'une expression. N'oublie pas de multiplier par la dérivée de 2x. Choisis.
+TLED-03-19¦Le volume de la boîte est V(x). Le volume est le plus grand là où V'(x) = 0. Calcule V'(x) et cherche le bon x entre 0 et 6.
+TLED-03-20¦Tu as trouvé le x qui donne le plus grand volume. Remplace ce x dans V(x).
+TLED-04-01¦Quand dit-on que F est une primitive de f ? Choisis la bonne condition (pense à la dérivée).
+TLED-04-02¦Cherche une fonction dont la dérivée est 6x². Choisis.
+TLED-04-03¦Cherche une fonction dont la dérivée est 1/x². Choisis.
+TLED-04-04¦Cherche une fonction dont la dérivée est cos x. Choisis.
+TLED-04-05¦Cherche une fonction dont la dérivée est eˣ. Choisis.
+TLED-04-06¦Trouve une primitive de 2x, puis calcule F(3) − F(0).
+TLED-04-07¦Trouve une primitive de 5, puis calcule F(4) − F(1).
+TLED-04-08¦Trouve une primitive de 3x² + 2x, puis calcule F(1) − F(0).
+TLED-04-09¦Trouve la primitive de 2x + 1, puis ajoute le bon nombre pour que F(0) = 3. Ensuite calcule F(1).
+TLED-04-10¦La valeur moyenne, c'est l'intégrale divisée par la longueur de l'intervalle (5 − 1).
+TLED-04-11¦On peut séparer : 2 fois l'intégrale de f, moins l'intégrale de g. Remplace par les valeurs.
+TLED-04-12¦De 0 à 5, c'est de 0 à 2 puis de 2 à 5. Additionne les deux intégrales.
+TLED-04-13¦Une primitive de 1/x est ln x. Calcule ln(e²) − ln(1). Choisis.
+TLED-04-14¦Cherche une fonction dont la dérivée est (2x + 1)³. Attention au nombre devant x. Choisis.
+TLED-04-15¦En haut, 2x est la dérivée de ce qu'il y a en bas, x² + 1. Pense à u'/u. Choisis.
+TLED-04-16¦L'aire sous la courbe de x² entre 0 et 3, c'est l'intégrale de x² de 0 à 3. Calcule-la.
+TLED-04-17¦Calcule l'intégrale de x entre −1 et 0. Le résultat peut être négatif.
+TLED-04-18¦Une primitive de eˣ est eˣ. Calcule e^(ln 2) − e⁰.
+TLED-04-19¦La distance est l'intégrale de la vitesse entre 0 et 4. Trouve une primitive de 2t + 3 et calcule.
+TLED-04-20¦La température moyenne, c'est l'intégrale de T de 0 à 5, divisée par 5.
+</script>
+
+<!-- LEXIQUE : mots expliqués quand ils apparaissent dans la question. Ligne : mot¦explication -->
+<script type="text/plain" id="lexique">
+distincts¦différents, pas au même endroit
+sécantes¦qui se croisent
+segment¦morceau de droite qui s'arrête aux deux bouts
+demi-droite¦droite qui a un point de départ et ne s'arrête jamais de l'autre côté
+extrémités¦les deux bouts d'un segment
+alignés¦placés sur une même droite
+milieu¦point placé exactement à égale distance des deux bouts
+parallèle¦qui a la même direction, qui ne croise jamais l'autre droite
+perpendiculaires¦qui se croisent en formant un angle droit (90°)
+centièmes¦le 2e chiffre après la virgule (1/100)
+dixièmes¦le 1er chiffre après la virgule (1/10)
+centaines¦paquets de 100
+dizaines¦paquets de 10
+milliers¦paquets de 1 000
+abscisse¦le nombre qui donne la position sur l'axe horizontal (le 1er nombre des coordonnées)
+ordonnée¦le 2e nombre des coordonnées (position sur l'axe vertical)
+arrondi¦nombre le plus proche, plus simple à écrire
+croissant¦du plus petit au plus grand
+décroissant¦du plus grand au plus petit
+quotient¦résultat d'une division
+produit¦résultat d'une multiplication
+différence¦résultat d'une soustraction
+somme¦résultat d'une addition
+reste¦ce qui reste après avoir fait tous les paquets complets d'une division
+astucieusement¦de façon maline, sans long calcul
+adjacents¦angles côte à côte, qui ont un côté en commun
+aigu¦angle plus petit qu'un angle droit (moins de 90°)
+obtus¦angle plus grand qu'un angle droit (entre 90° et 180°)
+sommet¦la pointe d'un angle, là où les deux côtés se rejoignent
+bissectrice¦demi-droite qui coupe un angle en deux angles égaux
+rapporteur¦instrument pour mesurer les angles en degrés
+valeur absolue¦le nombre sans son signe moins (une distance, toujours positive)
+encadrement¦deux nombres entre lesquels se trouve un autre nombre
+intervalle¦tous les nombres compris entre deux bornes
+irrationnel¦nombre qui ne s'écrit pas comme une fraction de deux entiers
+colinéaires¦vecteurs qui ont la même direction
+norme¦la longueur d'un vecteur
+coordonnées¦les deux nombres (x ; y) qui donnent la position
+parallélogramme¦quadrilatère dont les côtés opposés sont parallèles deux à deux
+déterminant¦nombre calculé avec xy' − yx' pour savoir si deux vecteurs sont colinéaires
+diagonale¦segment qui relie deux coins opposés
+effectif¦nombre de fois qu'une valeur apparaît
+fréquence¦effectif divisé par l'effectif total
+médiane¦la valeur du milieu quand la série est rangée
+mode¦la valeur qui revient le plus souvent
+étendue¦plus grande valeur moins plus petite valeur
+variance¦mesure de l'écart des valeurs autour de la moyenne
+écart-type¦racine carrée de la variance
+cumulé¦qu'on additionne au fur et à mesure
+coefficient¦nombre qui donne le poids, l'importance
+raison¦nombre qu'on ajoute (suite arithmétique) ou par lequel on multiplie (suite géométrique) à chaque fois
+terme¦un des nombres de la suite
+limite¦valeur dont on se rapproche
+asymptote¦droite dont la courbe se rapproche de plus en plus sans la toucher
+tangente¦droite qui touche la courbe en un point en suivant sa direction
+dérivée¦fonction qui donne la pente de la courbe en chaque point
+coefficient directeur¦la pente d'une droite (le nombre a dans y = ax + b)
+ordonnée à l'origine¦le nombre b dans y = ax + b (là où la droite coupe l'axe vertical)
+converge¦se rapproche d'un nombre précis
+majorée¦qui ne dépasse jamais un certain nombre
+récurrence¦raisonnement en deux étapes : on vérifie un premier cas, puis on montre qu'on passe d'un cas au suivant
+covariance¦nombre qui dit si x et y varient ensemble
+corrélation¦lien entre deux séries de nombres
+nuage de points¦dessin de tous les points (x ; y) d'une série statistique
+marginal¦total d'une ligne ou d'une colonne
+continue¦dont on trace la courbe sans lever le crayon
+primitive¦fonction dont la dérivée est la fonction donnée
+intégrale¦aire sous la courbe, calculée avec une primitive
+intérêts composés¦chaque année les intérêts s'ajoutent au capital et rapportent à leur tour
+</script>
+
+<script type="text/plain" id="banque">
+# 6E¦1¦Éléments de géométrie
+1¦Cours¦Droites et points¦!Complète : par deux points distincts A et B, il passe … droite.¦une|1|une seule|une et une seule¦deux~cours//2~cours//plusieurs~cours¦Essaie de tracer deux droites différentes qui passent par A et par B.¦Par deux points distincts, il passe une et une seule droite.
+1¦Cours¦Droites sécantes¦!Complète : deux droites sécantes ont … point commun.¦un|1|un seul¦deux~cours//2~cours//aucun~cours//0~cours¦« Sécantes » veut dire qui se coupent.¦Deux droites sécantes ont un seul point commun : leur point d'intersection.
+1¦Cours¦Notations¦?Quelle notation désigne le segment d'extrémités A et B ?¦[AB]¦(AB)~notation//[AB)~notation//AB~notation¦Un segment est limité des deux côtés.¦[AB] est le segment, (AB) la droite, [AB) la demi-droite et AB la longueur.
+1¦Cours¦Notations¦?Que désigne [AB) ?¦la demi-droite d'origine A passant par B¦la demi-droite d'origine B passant par A~inversion//le segment d'extrémités A et B~notation//la droite (AB)~notation¦Le crochet montre l'origine.¦Le crochet est du côté de A : la demi-droite commence en A, passe par B et ne s'arrête pas.
+1¦Cours¦Vrai ou faux¦?Vrai ou faux : on peut mesurer la longueur de la demi-droite [AB).¦Faux¦Vrai~geometrie¦Une demi-droite s'arrête-t-elle quelque part ?¦Faux : une demi-droite est illimitée. On ne mesure que la longueur d'un segment.
+1¦Cours¦Appartenance¦?M est un point du segment [AB]. On écrit :¦M ∈ [AB]¦M ⊂ [AB]~notation//[AB] ∈ M~notation//M ∉ [AB]~notation¦Un point est un élément : quel symbole relie un élément à un ensemble ?¦Un point appartient à un ensemble de points : M ∈ [AB].
+1¦Cours¦Symboles¦!Complète : le symbole ⊂ se lit « est … dans ».¦inclus¦appartient~notation//contenu~notation¦On l'utilise entre deux ensembles de points.¦⊂ se lit « est inclus dans » ; il s'utilise entre deux ensembles, par exemple [BC] ⊂ [AD].
+2¦Géométrie¦Appartenance et inclusion¦?A, B, C et D sont placés sur une droite dans cet ordre. Complète : B … [AC]¦∈¦∉~geometrie//⊂~notation//⊄~notation¦B est-il entre A et C ? B est-il un point ou un ensemble ?¦B est entre A et C, et c'est un point : B ∈ [AC].
+2¦Géométrie¦Appartenance et inclusion¦?A, B, C et D sont placés sur une droite dans cet ordre. Complète : D … [AC]¦∉¦∈~geometrie//⊂~notation//⊄~notation¦D est-il entre A et C ?¦D est après C, il n'est pas sur le segment : D ∉ [AC].
+2¦Géométrie¦Appartenance et inclusion¦?A, B, C et D sont placés sur une droite dans cet ordre. Complète : [BC] … [AD]¦⊂¦∈~notation//⊄~geometrie//∉~notation¦[BC] est un ensemble de points.¦Tous les points de [BC] sont sur [AD] : [BC] ⊂ [AD].
+2¦Géométrie¦Intersection et réunion¦?A, B, C et D sont placés sur une droite dans cet ordre. [AB] ∩ [BC] est égal à…¦{B}¦[AC]~intersection//∅~intersection//[AB]~intersection¦Quels points sont à la fois sur [AB] et sur [BC] ?¦Seul le point B est commun aux deux segments : [AB] ∩ [BC] = {B}.
+2¦Géométrie¦Intersection et réunion¦?A, B, C et D sont placés sur une droite dans cet ordre. [AB] ∪ [BC] est égal à…¦[AC]¦{B}~intersection//[AD]~intersection//[BC]~intersection¦La réunion rassemble les points des deux segments.¦Mis bout à bout, [AB] et [BC] forment [AC].
+2¦Géométrie¦Intersection et réunion¦?A, B, C et D sont placés sur une droite dans cet ordre. [AB] ∩ [CD] est égal à…¦∅¦{B}~intersection//[BC]~intersection//[AD]~intersection¦Ces deux segments se touchent-ils ?¦Ils n'ont aucun point commun : leur intersection est l'ensemble vide ∅.
+2¦Géométrie¦Longueurs sur une droite¦A, B, C et D sont placés sur une droite dans cet ordre, avec AB = 3 cm, BC = 2 cm et CD = 4 cm. Combien mesure AD, en cm ?¦9¦7~oubli_etape//5~oubli_etape//6~oubli_etape¦AD = AB + BC + CD.¦3 + 2 + 4 = 9 cm.
+2¦Géométrie¦Milieu¦FG = 6 cm et H est le milieu du segment [FG]. Combien mesure FH, en cm ?¦3¦6~cours//12~cours¦Le milieu partage le segment en deux longueurs égales.¦FH = FG ÷ 2 = 6 ÷ 2 = 3 cm.
+2¦Géométrie¦Construction d'un segment¦@Construis un segment [AB] de longueur 6 cm.¦seg=6¦¦Prends l'outil Segment : la longueur s'affiche pendant que tu traces.¦On place A, puis B à 6 cm de A sur la règle.
+3¦Géométrie¦Construction du milieu¦@Construis un segment [AB] de 6 cm, puis place son milieu M.¦seg=6&milieu¦¦Trace d'abord le segment, puis utilise l'outil Milieu.¦Le milieu M est sur [AB], à 3 cm de A et à 3 cm de B.
+3¦Géométrie¦Droites parallèles¦@Trace une droite (D), place un point E en dehors, puis trace la droite (Δ) qui passe par E et qui est parallèle à (D).¦para¦¦Outil Droite, puis outil Parallèle : clique sur (D), puis sur E.¦(Δ) passe par E et ne coupe jamais (D).
+3¦Problème¦Longueurs sur une droite¦Sur un segment [AB] de 6 cm, on place le point M tel que AM = 3,5 cm. Calcule BM, en cm.¦2,5¦9,5~geometrie//3,5~lecture¦M est entre A et B, donc AM + MB = AB.¦BM = AB − AM = 6 − 3,5 = 2,5 cm.
+3¦Problème¦Longueurs sur une droite¦Sur une route droite, le marché, l'école et le dispensaire sont placés dans cet ordre. Du marché à l'école : 650 m ; du marché au dispensaire : 1 900 m. Quelle distance sépare l'école du dispensaire, en m ?¦1250¦2550~geometrie//650~lecture¦L'école est entre le marché et le dispensaire.¦1 900 − 650 = 1 250 m.
+# 6E¦2¦Numération
+1¦Cours¦Chiffres et nombres¦Dans 47,382, quel est le chiffre des centièmes ?¦8¦3~rang//2~rang//4~rang¦Le premier chiffre après la virgule est celui des dixièmes.¦3 dixièmes, 8 centièmes, 2 millièmes : le chiffre des centièmes est 8.
+1¦Cours¦Chiffres et nombres¦Dans 5 836, quel est le chiffre des centaines ?¦8¦58~chiffre_nombre//5~rang//3~rang¦Compte les rangs à partir des unités.¦Unités 6, dizaines 3, centaines 8 : le chiffre des centaines est 8.
+1¦Cours¦Lecture des nombres¦?Comment s'écrit en chiffres « deux mille quarante-sept » ?¦2 047¦247~rang//20 047~rang//2 470~rang¦Il n'y a pas de centaines.¦2 milliers, 0 centaine, 4 dizaines, 7 unités : 2 047.
+1¦Cours¦Écriture décimale¦Écris sous forme décimale : 3 unités et 7 centièmes.¦3,07¦3,7~virgule//3,007~rang//0,37~virgule¦Il n'y a pas de dixième : écris un 0 à sa place.¦3 unités, 0 dixième, 7 centièmes : 3,07.
+1¦Cours¦Fractions décimales¦Écris 37/100 sous forme décimale.¦0,37¦3,7~virgule//0,037~virgule//37,1~virgule¦Diviser par 100 décale les chiffres de deux rangs.¦37 ÷ 100 = 0,37.
+1¦Cours¦Vrai ou faux¦?Vrai ou faux : 4,50 et 4,5 sont deux nombres égaux.¦Vrai¦Faux~partie_decimale¦Un zéro à la fin de la partie décimale change-t-il la valeur ?¦Vrai : 50 centièmes valent 5 dixièmes, donc 4,50 = 4,5.
+1¦Cours¦Valeur de position¦?Dans 6 538, que vaut le chiffre 5 ?¦500¦5~rang//50~rang//5 000~rang¦Quel est le rang du 5 ?¦5 est le chiffre des centaines : il vaut 5 × 100 = 500.
+2¦Calcul¦Nombre de centaines¦Dans 5 836, quel est le nombre de centaines ?¦58¦8~chiffre_nombre//5~rang¦Combien de paquets de 100 y a-t-il dans 5 836 ?¦5 836 = 58 × 100 + 36 : il y a 58 centaines ; 8 est seulement le chiffre des centaines.
+2¦Calcul¦Décomposition¦Complète : 6 538 = 6 × 1 000 + 5 × 100 + … × 10 + 8.¦3¦30~rang//38~chiffre_nombre//53~chiffre_nombre¦Quel est le chiffre des dizaines ?¦Le chiffre des dizaines de 6 538 est 3.
+2¦Calcul¦Décomposition¦Quel nombre est égal à 7 × 100 + 4 × 1 + 2 × 0,1 ?¦704,2¦742~rang//74,2~rang//704,02~rang¦Il n'y a pas de dizaines.¦700 + 4 + 0,2 = 704,2.
+2¦Calcul¦Fractions décimales¦2,65 = …/100. Quel est le numérateur ?¦265¦65~partie_decimale//26,5~virgule//2,65~virgule¦Combien de centièmes y a-t-il dans 2,65 ?¦2,65 = 265 centièmes = 265/100.
+2¦Calcul¦Comparaison¦?Quel est le plus grand nombre ?¦4,5¦4,45~partie_decimale//4,405~partie_decimale//4,054~partie_decimale¦Écris tous les nombres avec trois chiffres après la virgule.¦4,500 > 4,450 > 4,405 > 4,054 : le plus grand est 4,5.
+2¦Calcul¦Comparaison¦?Choisis le bon signe : 7,08 … 7,8¦<¦>~partie_decimale//=~partie_decimale¦Compare d'abord les chiffres des dixièmes.¦0 dixième contre 8 dixièmes : 7,08 < 7,8.
+2¦Calcul¦Rangement¦?Range dans l'ordre croissant : 2,3 ; 2,15 ; 2,09¦2,09 ; 2,15 ; 2,3¦2,3 ; 2,15 ; 2,09~ordre//2,3 ; 2,09 ; 2,15~partie_decimale//2,15 ; 2,09 ; 2,3~partie_decimale¦Écris 2,30 et compare.¦2,09 < 2,15 < 2,30.
+2¦Calcul¦Arrondi¦Donne l'arrondi de 12,68 au dixième.¦12,7¦12,6~arrondi//13~rang¦Regarde le chiffre des centièmes.¦Le chiffre des centièmes est 8 (5 ou plus) : on arrondit au-dessus, 12,7.
+2¦Calcul¦Droite graduée¦Sur une droite graduée en dixièmes, le point A est à la 4e graduation après 3. Quelle est son abscisse ?¦3,4¦3,04~rang//7~operation//4,3~inversion¦Entre deux entiers, il y a 10 graduations : chacune vaut 0,1.¦3 + 4 × 0,1 = 3,4.
+3¦Calcul¦Nombre de dizaines¦Combien y a-t-il de dizaines dans 4 572 ?¦457¦7~chiffre_nombre//45~rang¦Combien de paquets de 10 ?¦4 572 = 457 × 10 + 2 : il y a 457 dizaines.
+3¦Problème¦Grands nombres¦Une commune compte 12 450 habitants. Combien de milliers complets cela fait-il ?¦12¦2~chiffre_nombre//124~rang¦1 millier = 1 000.¦12 450 = 12 × 1 000 + 450 : 12 milliers complets.
+3¦Problème¦Comparaison¦Au marché, Awa achète 1,25 kg de mil et Fanta 1,3 kg. Quelle est la plus grande quantité, en kg ?¦1,3¦1,25~partie_decimale¦Écris 1,30 et compare avec 1,25.¦1,30 > 1,25 : c'est Fanta qui en a le plus, 1,3 kg.
+3¦Problème¦Arrondi¦Un sac de riz coûte 18 750 F. Arrondis ce prix au millier de francs.¦19000¦18000~arrondi//18700~rang//18800~arrondi¦Regarde le chiffre des centaines.¦Le chiffre des centaines est 7 (5 ou plus) : on arrondit à 19 000 F.
+# 6E¦3¦Opérations
+1¦Cours¦Vocabulaire des opérations¦?Le résultat d'une multiplication s'appelle…¦un produit¦une somme~vocabulaire//une différence~vocabulaire//un quotient~vocabulaire¦Somme, différence, produit, quotient : lequel va avec « fois » ?¦Addition → somme ; soustraction → différence ; multiplication → produit ; division → quotient.
+1¦Cours¦Vocabulaire des opérations¦?Le résultat d'une soustraction s'appelle…¦une différence¦une somme~vocabulaire//un produit~vocabulaire//un quotient~vocabulaire¦Pense à « la différence d'âge ».¦Le résultat d'une soustraction est une différence.
+1¦Cours¦Élément neutre¦!Complète : l'élément neutre de la multiplication est …¦1|un¦0~cours//zéro~cours¦Par quel nombre multiplier 7 pour obtenir encore 7 ?¦a × 1 = a pour tout nombre a : l'élément neutre est 1.
+1¦Cours¦Division euclidienne¦?Dans la division euclidienne a = b × q + r, le reste r doit être … à b.¦strictement inférieur¦supérieur~cours//égal~cours//supérieur ou égal~cours¦Si r était plus grand que b, on pourrait encore ajouter 1 au quotient.¦Le reste est toujours strictement inférieur au diviseur : r < b.
+1¦Cours¦Priorités¦?Vrai ou faux : 3 + 4 × 2 = 14.¦Faux¦Vrai~priorite¦Quelle opération fait-on en premier ?¦Faux : la multiplication passe d'abord, 3 + 4 × 2 = 3 + 8 = 11.
+1¦Calcul¦Tables de multiplication¦9 × 7 = ?¦63¦54~table//56~table//16~operation¦9 × 7, c'est 10 × 7 moins 7.¦10 × 7 = 70 et 70 − 7 = 63.
+1¦Calcul¦Tables de multiplication¦8 × 6 = ?¦48¦42~table//54~table//14~operation¦8 × 6, c'est le double de 4 × 6.¦4 × 6 = 24 et 2 × 24 = 48.
+2¦Calcul¦Priorités¦Calcule A = 18 + 6 × (9 − 4).¦48¦120~priorite//68~priorite¦D'abord les parenthèses, puis la multiplication.¦9 − 4 = 5 ; 6 × 5 = 30 ; 18 + 30 = 48.
+2¦Calcul¦Priorités¦Calcule B = 56 ÷ 8 − 3 × 2 + 1.¦2¦9~priorite//0~priorite¦Fais d'abord 56 ÷ 8 et 3 × 2.¦7 − 6 + 1 = 2.
+2¦Calcul¦Priorités¦Calcule D = 36 ÷ 4 × 3.¦27¦3~priorite_gauche¦÷ et × ont la même priorité : calcule de gauche à droite.¦36 ÷ 4 = 9, puis 9 × 3 = 27.
+2¦Calcul¦Calcul avec des décimaux¦Calcule C = 4,5 × 2 + 3,75.¦12,75¦11,85~virgule//25,875~priorite¦4,5 × 2, c'est le double de 4,5.¦4,5 × 2 = 9 ; 9 + 3,75 = 12,75.
+2¦Calcul¦Calcul astucieux¦Calcule astucieusement 25 × 17 × 4.¦1700¦170~zero//1070~operation¦Commence par 25 × 4.¦25 × 4 = 100, et 100 × 17 = 1 700.
+2¦Calcul¦Distributivité¦Calcule astucieusement 48 × 101.¦4848¦4800~distributivite//48048~distributivite¦101 = 100 + 1.¦48 × 101 = 48 × 100 + 48 × 1 = 4 800 + 48 = 4 848.
+2¦Calcul¦Priorités¦Calcule H = [(8 + 5) × 3] − 2 + (3 × 8).¦61¦37~oubli_etape//13~priorite¦Commence par les parenthèses intérieures.¦(8 + 5) × 3 = 39 ; 39 − 2 + 24 = 61.
+2¦Calcul¦Division euclidienne¦Pose la division euclidienne de 1 245 par 12. Quel est le quotient ?¦103¦13~zero_quotient//104~operation¦En 12, combien de fois 12 ? Et dans 4 ?¦1 245 = 12 × 103 + 9 : le quotient est 103.
+2¦Calcul¦Division euclidienne¦Dans la division euclidienne de 1 245 par 12, quel est le reste ?¦9¦103~lecture//21~operation¦Reste = 1 245 − 12 × 103.¦12 × 103 = 1 236 ; 1 245 − 1 236 = 9.
+2¦Calcul¦Égalités à trou¦Complète : … + 2,5 = 6¦3,5¦8,5~operation//4,5~soustraction¦Fais une soustraction.¦6 − 2,5 = 3,5.
+3¦Calcul¦Égalités à trou¦Complète : 27 ÷ … = 13,5¦2¦0,5~division_decimale//13,5~lecture¦Par quel nombre multiplier 13,5 pour obtenir 27 ?¦13,5 × 2 = 27, donc 27 ÷ 2 = 13,5.
+3¦Problème¦Expression et priorités¦Au marché de Gaoua, Mariam achète 4 kg de riz à 550 F le kilogramme, 3 boîtes de tomate à 175 F la boîte et 2,5 L d'huile à 1 200 F le litre. Combien dépense-t-elle, en F ?¦5725¦3925~lecture//3600~operation¦4 × 550 + 3 × 175 + 2,5 × 1 200.¦2 200 + 525 + 3 000 = 5 725 F.
+3¦Problème¦Distributivité¦Arsène achète 8 timbres fiscaux à 300 F l'un et 8 enveloppes à 25 F l'une. Combien paie-t-il, en F ?¦2600¦2425~distributivite//325~oubli_etape¦8 × 300 + 8 × 25, ou 8 × (300 + 25).¦8 × (300 + 25) = 8 × 325 = 2 600 F.
+# 6E¦4¦Angles
+1¦Cours¦Nature d'un angle¦?Un angle de 120° est…¦obtus¦aigu~vocabulaire//droit~vocabulaire//plat~vocabulaire¦Compare 120° à 90° et à 180°.¦120° est entre 90° et 180° : l'angle est obtus.
+1¦Cours¦Nature d'un angle¦?Un angle de 35° est…¦aigu¦obtus~vocabulaire//droit~vocabulaire//plat~vocabulaire¦Est-il plus petit qu'un angle droit ?¦35° est plus petit que 90° : l'angle est aigu.
+1¦Cours¦Angle droit¦Combien de degrés mesure un angle droit ?¦90¦180~vocabulaire//100~vocabulaire//45~vocabulaire¦C'est l'angle de l'équerre.¦Un angle droit mesure 90°.
+1¦Cours¦Angle plat¦Combien de degrés mesure un angle plat ?¦180¦90~vocabulaire//360~vocabulaire¦Un angle plat vaut deux angles droits.¦2 × 90° = 180°.
+1¦Cours¦Vocabulaire¦?Dans l'angle xOy, le point O s'appelle…¦le sommet¦le côté~vocabulaire//la bissectrice~vocabulaire//la mesure~vocabulaire¦Les deux demi-droites partent de ce point.¦O est le sommet ; [Ox) et [Oy) sont les côtés.
+1¦Cours¦Notation¦?Dans l'angle noté ABC (chapeau sur B), quel est le sommet ?¦B¦A~notation//C~notation¦Le sommet est toujours la lettre du milieu.¦Dans ABC, le sommet est B.
+1¦Cours¦Vrai ou faux¦?Vrai ou faux : un angle de 90° est un angle aigu.¦Faux¦Vrai~vocabulaire¦Un angle aigu est plus petit que l'angle droit.¦Faux : un angle de 90° est un angle droit.
+2¦Cours¦Bissectrice¦?La bissectrice d'un angle est la demi-droite qui…¦partage l'angle en deux angles égaux¦est perpendiculaire à un côté~vocabulaire//passe par le milieu d'un côté~vocabulaire//prolonge un côté~vocabulaire¦« Bi » veut dire deux.¦La bissectrice part du sommet et coupe l'angle en deux angles de même mesure.
+2¦Calcul¦Bissectrice¦Un angle mesure 70°. Sa bissectrice le partage en deux angles de combien de degrés ?¦35¦140~operation//70~cours¦Deux angles égaux.¦70 ÷ 2 = 35°.
+2¦Calcul¦Angles adjacents¦Deux angles adjacents forment un angle droit. L'un mesure 37°. Combien de degrés mesure l'autre ?¦53¦143~cours//63~soustraction//127~operation¦Leur somme vaut 90°.¦90 − 37 = 53°.
+2¦Calcul¦Angles adjacents¦Deux angles adjacents forment un angle plat. L'un mesure 115°. Combien de degrés mesure l'autre ?¦65¦245~cours//75~soustraction¦Leur somme vaut 180°.¦180 − 115 = 65°.
+2¦Calcul¦Rapporteur¦Sur le rapporteur, le côté [Ox) est sur le 0 de la graduation extérieure et [Oy) passe par 40 sur cette même graduation. Combien mesure l'angle xOy, en degrés ?¦40¦140~angle_mesure¦On lit sur la graduation qui part de 0 sur le côté [Ox).¦On lit 40 sur la graduation qui commence à 0 : l'angle mesure 40°.
+2¦Géométrie¦Construction d'un angle¦@Construis un angle de 60°.¦angle=60¦¦Trace un segment, puis un deuxième segment depuis la même extrémité : l'angle s'affiche.¦Les deux côtés partent du même sommet et forment 60°.
+2¦Géométrie¦Angle droit¦@Construis un angle droit avec l'équerre.¦perp¦¦Trace une droite, puis outil Perpendiculaire : clique sur la droite, puis sur un point.¦Deux droites perpendiculaires forment un angle de 90°.
+3¦Géométrie¦Construction d'un angle¦@Construis un angle obtus de 120°.¦angle=120¦¦Deux segments depuis le même point ; regarde l'angle affiché.¦120° est entre 90° et 180° : c'est un angle obtus.
+3¦Géométrie¦Bissectrice¦@Construis un angle de 80°, puis sa bissectrice (deux angles de 40°).¦angle=80&angle=40¦¦Trace les deux côtés, puis un troisième segment depuis le sommet.¦La bissectrice partage 80° en deux angles de 40°.
+3¦Calcul¦Angles et horloge¦À 3 h précises, quel angle forment les deux aiguilles d'une montre, en degrés ?¦90¦3~lecture//180~angle_mesure//30~oubli_etape¦Un tour complet fait 360° pour 12 heures.¦360 ÷ 12 = 30° par heure ; 3 × 30 = 90°.
+3¦Problème¦Angles au centre¦Une galette est partagée en parts égales ; chaque part forme un angle de 45° au centre. Combien y a-t-il de parts ?¦8¦4~angle_mesure//2~angle_mesure¦Un tour complet mesure 360°.¦360 ÷ 45 = 8 parts.
+3¦Problème¦Angles adjacents¦Un portail s'ouvre de 35°, puis encore de 50°. De combien de degrés est-il ouvert en tout ?¦85¦15~operation¦Les deux angles sont adjacents.¦35 + 50 = 85°.
+3¦Cours¦Nature d'un angle¦?Un angle de 180° est…¦plat¦obtus~vocabulaire//droit~vocabulaire//nul~vocabulaire¦Ses deux côtés sont dans le prolongement l'un de l'autre.¦Un angle de 180° est un angle plat.
+# 3E¦1¦Nombres réels
+1¦Cours¦Ensembles de nombres¦?Le nombre −3 appartient à…¦ℤ mais pas à ℕ¦ℕ~cours//aucun de ces ensembles~cours¦ℕ ne contient que les entiers positifs.¦−3 est un entier relatif négatif : il est dans ℤ, pas dans ℕ.
+1¦Cours¦Ensembles de nombres¦?Le nombre √2 est…¦irrationnel¦décimal~cours//rationnel~cours//entier~cours¦√2 ne peut pas s'écrire comme une fraction.¦√2 ≈ 1,41421… n'est pas rationnel : il est irrationnel.
+1¦Cours¦Ensembles de nombres¦?Le nombre 1/3 appartient à…¦ℚ mais pas à 𝔻¦𝔻~cours//ℤ~cours//ℕ~cours¦1/3 = 0,333… a-t-il un nombre fini de décimales ?¦1/3 est une fraction (ℚ), mais son écriture décimale ne s'arrête pas : il n'est pas décimal.
+1¦Cours¦Intervalles¦?L'ensemble des réels x tels que 2 ≤ x < 5 est…¦[2 ; 5[¦]2 ; 5]~intervalle//[2 ; 5]~intervalle//]2 ; 5[~intervalle¦2 est compris, 5 ne l'est pas.¦Crochet tourné vers l'intérieur quand la borne est comprise : [2 ; 5[.
+1¦Cours¦Intervalles¦?L'ensemble des réels x tels que x > −1 est…¦]−1 ; +∞[¦[−1 ; +∞[~intervalle//]−∞ ; −1[~ordre//[−1 ; +∞]~intervalle¦−1 n'est pas compris ; du côté de l'infini, le crochet est toujours ouvert.¦x > −1 : ]−1 ; +∞[.
+1¦Cours¦Valeur absolue¦Calcule |−9|.¦9¦-9~valeur_absolue//0~valeur_absolue¦La valeur absolue est une distance à zéro.¦|−9| = 9.
+1¦Cours¦Vrai ou faux¦?Vrai ou faux : la valeur absolue d'un nombre est toujours positive ou nulle.¦Vrai¦Faux~valeur_absolue¦Une distance peut-elle être négative ?¦Vrai : |x| est une distance, donc |x| ≥ 0.
+2¦Calcul¦Valeur absolue¦Calcule |3 − 8|.¦5¦-5~valeur_absolue//11~operation¦Calcule d'abord 3 − 8.¦3 − 8 = −5 et |−5| = 5.
+2¦Calcul¦Valeur absolue¦Calcule |−7| + |3|.¦10¦-4~valeur_absolue//4~valeur_absolue//-10~valeur_absolue¦|−7| = 7.¦7 + 3 = 10.
+2¦Calcul¦Distance de deux réels¦Quelle est la distance entre les réels −4 et 3 ?¦7¦1~signe//-7~valeur_absolue¦Distance = |b − a|.¦|3 − (−4)| = |7| = 7.
+2¦Calcul¦Équation |x| = a¦Combien de solutions a l'équation |x| = 5 ?¦2¦1~oubli_solution//0~valeur_absolue¦Quels nombres sont à la distance 5 de zéro ?¦x = 5 ou x = −5 : deux solutions.
+2¦Calcul¦Équation |x − a| = r¦?Les solutions de |x − 2| = 3 sont…¦−1 et 5¦5 seulement~oubli_solution//1 et 5~signe//−5 et 1~signe¦Cherche les nombres à la distance 3 de 2.¦2 + 3 = 5 et 2 − 3 = −1.
+2¦Calcul¦Intersection d'intervalles¦?[1 ; 6] ∩ [4 ; 9] est égal à…¦[4 ; 6]¦[1 ; 9]~intersection//∅~intersection//[1 ; 4]~intersection¦L'intersection contient les nombres communs aux deux intervalles.¦Les nombres à la fois entre 1 et 6 et entre 4 et 9 : [4 ; 6].
+2¦Calcul¦Réunion d'intervalles¦?[1 ; 6] ∪ [4 ; 9] est égal à…¦[1 ; 9]¦[4 ; 6]~intersection//[1 ; 4]~intersection//[6 ; 9]~intersection¦La réunion rassemble les deux intervalles.¦De 1 jusqu'à 9 : [1 ; 9].
+2¦Calcul¦Encadrement¦?On sait que 2 < x < 3. Un encadrement de x + 5 est…¦7 < x + 5 < 8¦2 < x + 5 < 3~oubli_etape//10 < x + 5 < 15~operation¦On ajoute 5 à chaque membre.¦2 + 5 < x + 5 < 3 + 5, soit 7 < x + 5 < 8.
+3¦Calcul¦Encadrement¦?On sait que 1 ≤ x ≤ 3. Un encadrement de −2x est…¦−6 ≤ −2x ≤ −2¦−2 ≤ −2x ≤ −6~ordre//2 ≤ −2x ≤ 6~signe//−1 ≤ −2x ≤ 1~operation¦Multiplier par un nombre négatif change le sens des inégalités.¦−2 × 3 = −6 et −2 × 1 = −2, l'ordre s'inverse : −6 ≤ −2x ≤ −2.
+3¦Calcul¦Inéquation avec valeur absolue¦?L'ensemble des réels x tels que |x| ≤ 4 est…¦[−4 ; 4]¦[0 ; 4]~valeur_absolue//]−∞ ; 4]~valeur_absolue//[4 ; +∞[~ordre¦Les nombres à moins de 4 de zéro.¦|x| ≤ 4 équivaut à −4 ≤ x ≤ 4.
+3¦Calcul¦Arrondi¦√2 ≈ 1,41421. Donne l'arrondi de √2 au centième.¦1,41¦1,42~arrondi//1,4~arrondi¦Regarde le chiffre des millièmes.¦Le chiffre des millièmes est 4 (moins de 5) : 1,41.
+3¦Problème¦Distance de deux réels¦La température d'un congélateur passe de −18 °C à 4 °C. De combien de degrés a-t-elle augmenté ?¦22¦14~signe//-22~valeur_absolue¦Calcule 4 − (−18).¦4 − (−18) = 4 + 18 = 22 °C.
+3¦Problème¦Encadrement¦Le prix d'un pagne est compris entre 2 500 F et 3 000 F. Quel est le prix maximal de 4 pagnes, en F ?¦12000¦3000~oubli_etape//7000~operation¦Multiplie chaque borne par 4.¦4 × 2 500 ≤ prix ≤ 4 × 3 000 : au plus 12 000 F.
+# 3E¦2¦Produit d'un vecteur par un réel
+1¦Cours¦Vecteurs¦?Un vecteur non nul est défini par…¦une direction, un sens et une longueur¦une origine seulement~cours//une longueur seulement~cours//deux points quelconques~cours¦Pense à une flèche.¦Un vecteur a une direction, un sens et une longueur (sa norme).
+1¦Cours¦Produit par un réel¦?Si k > 0, le vecteur k·u a…¦la même direction et le même sens que u¦le sens contraire de u~signe//une direction perpendiculaire à u~vecteur¦k est positif.¦Pour k > 0, k·u a la même direction et le même sens que u.
+1¦Cours¦Vecteur opposé¦?Le vecteur −u a…¦la même direction, le sens contraire et la même longueur que u¦la même direction et le même sens que u~signe//une longueur nulle~cours¦− change seulement le sens.¦−u a la même direction et la même longueur que u, mais le sens contraire.
+1¦Calcul¦Norme¦Le vecteur u a pour norme 4. Quelle est la norme de 3u ?¦12¦7~operation//4~cours¦La norme est multipliée par 3.¦‖3u‖ = 3 × 4 = 12.
+1¦Calcul¦Norme¦Le vecteur u a pour norme 4. Quelle est la norme de −3u ?¦12¦-12~signe//7~operation¦Une longueur est toujours positive.¦‖−3u‖ = |−3| × 4 = 12.
+1¦Cours¦Vrai ou faux¦?Vrai ou faux : 0·u est le vecteur nul.¦Vrai¦Faux~cours¦Que vaut une longueur multipliée par 0 ?¦Vrai : 0·u = 0 (vecteur nul).
+1¦Cours¦Colinéarité¦?Deux vecteurs non nuls u et v sont colinéaires lorsque…¦il existe un réel k tel que v = k·u¦ils ont la même norme~vecteur//ils sont perpendiculaires~vecteur//ils ont la même origine~vecteur¦Colinéaires veut dire de même direction.¦u et v sont colinéaires s'il existe k tel que v = k·u.
+2¦Calcul¦Milieu¦I est le milieu de [AB]. On a AB→ = k·AI→. Que vaut k ?¦2¦1/2~inversion//-2~signe¦AI est la moitié de AB, dans le même sens.¦AB→ = 2·AI→, donc k = 2.
+2¦Calcul¦Milieu¦I est le milieu de [AB]. On a AI→ = k·BA→. Que vaut k ?¦-1/2¦1/2~signe//-2~inversion//2~inversion¦AI→ et BA→ sont de sens contraires.¦AI→ = ½·AB→ = −½·BA→, donc k = −1/2.
+2¦Calcul¦Relation de Chasles¦?AB→ + BC→ est égal à…¦AC→¦CA→~vecteur//BB→~vecteur//AB→~vecteur¦On enchaîne les deux déplacements.¦Relation de Chasles : AB→ + BC→ = AC→.
+2¦Calcul¦Calcul vectoriel¦?2u + 3u est égal à…¦5u¦6u~operation//5u²~operation//u~operation¦On additionne les coefficients.¦(2 + 3)u = 5u.
+2¦Calcul¦Calcul vectoriel¦?3(u + v) est égal à…¦3u + 3v¦3u + v~distributivite//u + 3v~distributivite//6uv~operation¦3 multiplie chaque vecteur.¦3(u + v) = 3u + 3v.
+2¦Calcul¦Calcul vectoriel¦?4u − 6u est égal à…¦−2u¦2u~signe//−10u~signe//10u~signe¦Calcule 4 − 6.¦(4 − 6)u = −2u.
+2¦Calcul¦Colinéarité¦?Si v = −2u, alors u et v sont…¦colinéaires de sens contraires¦colinéaires de même sens~signe//non colinéaires~vecteur//orthogonaux~vecteur¦−2 est négatif.¦v = −2u : même direction, sens contraire.
+2¦Géométrie¦Construction¦@Trace un segment [AB] de 4 cm, puis un segment [CD] parallèle à [AB] et de longueur 8 cm (ainsi CD→ = 2·AB→).¦seg=4&seg=8&para¦¦Trace [AB], puis une parallèle, puis [CD] sur cette parallèle.¦[CD] a la même direction que [AB] et une longueur double.
+3¦Calcul¦Alignement¦?AC→ = 3·AB→. Que peut-on dire des points A, B et C ?¦ils sont alignés¦ABC est un triangle rectangle~vecteur//B est le milieu de [AC]~vecteur//ils forment un triangle quelconque~vecteur¦AB→ et AC→ sont colinéaires et ont un point commun.¦Vecteurs colinéaires avec le point A en commun : A, B et C sont alignés.
+3¦Calcul¦Alignement¦AC→ = 3·AB→ et AB = 2 cm. Combien mesure AC, en cm ?¦6¦5~operation//2/3~inversion¦La longueur est multipliée par 3.¦AC = 3 × 2 = 6 cm.
+3¦Calcul¦Milieu¦?I est le milieu de [AB]. IA→ + IB→ est égal à…¦le vecteur nul¦AB→~vecteur//2·IA→~signe//BA→~vecteur¦IA→ et IB→ sont opposés.¦IA→ = −IB→, donc IA→ + IB→ = 0→.
+3¦Calcul¦Centre de gravité¦G est le centre de gravité du triangle ABC et M le milieu de [BC] : AG→ = ⅔·AM→. Si AM = 9 cm, combien mesure AG, en cm ?¦6¦3~inversion//4,5~cours¦Calcule les deux tiers de 9.¦AG = ⅔ × 9 = 6 cm.
+3¦Problème¦Déplacement¦Sur une carte, le vecteur u représente un déplacement de 3 km vers l'est. Quelle distance représente le vecteur −2u, en km ?¦6¦-6~signe//1~operation¦La distance est la norme : elle est positive.¦‖−2u‖ = 2 × 3 = 6 km (vers l'ouest).
+# 3E¦3¦Coordonnées d'un vecteur
+1¦Cours¦Coordonnées d'un vecteur¦?A(xA ; yA) et B(xB ; yB). Les coordonnées de AB→ sont…¦(xB − xA ; yB − yA)¦(xA − xB ; yA − yB)~vecteur//(xA + xB ; yA + yB)~vecteur//(xB − yB ; xA − yA)~vecteur¦Extrémité moins origine.¦AB→(xB − xA ; yB − yA).
+1¦Calcul¦Coordonnées d'un vecteur¦?A(1 ; 2) et B(4 ; 7). Les coordonnées de AB→ sont…¦(3 ; 5)¦(−3 ; −5)~vecteur//(5 ; 9)~operation//(2,5 ; 4,5)~vecteur¦Extrémité moins origine.¦(4 − 1 ; 7 − 2) = (3 ; 5).
+1¦Calcul¦Coordonnées d'un vecteur¦A(−2 ; 5) et B(3 ; 1). Quelle est l'abscisse de AB→ ?¦5¦1~signe//-5~vecteur¦xB − xA = 3 − (−2).¦3 + 2 = 5.
+1¦Calcul¦Coordonnées d'un vecteur¦A(−2 ; 5) et B(3 ; 1). Quelle est l'ordonnée de AB→ ?¦-4¦4~vecteur//6~signe¦yB − yA = 1 − 5.¦1 − 5 = −4.
+1¦Cours¦Vecteurs égaux¦?Deux vecteurs sont égaux lorsque…¦ils ont les mêmes coordonnées¦ils ont la même abscisse seulement~vecteur//ils ont la même origine~vecteur¦Il faut la même abscisse et la même ordonnée.¦u = v équivaut à : mêmes abscisses et mêmes ordonnées.
+1¦Calcul¦Somme de vecteurs¦?u(2 ; −3) et v(−5 ; 4). Les coordonnées de u + v sont…¦(−3 ; 1)¦(7 ; −7)~signe//(3 ; −1)~signe//(−10 ; −12)~operation¦Additionne les abscisses, puis les ordonnées.¦2 + (−5) = −3 et −3 + 4 = 1.
+1¦Calcul¦Produit par un réel¦u(4 ; −1). Quelle est l'ordonnée de −2u ?¦2¦-2~signe//-8~vecteur¦Multiplie l'ordonnée par −2.¦−2 × (−1) = 2.
+2¦Calcul¦Milieu¦A(2 ; 6) et B(8 ; 2). Quelle est l'abscisse du milieu de [AB] ?¦5¦10~oubli_etape//3~vecteur¦Moyenne des abscisses.¦(2 + 8) ÷ 2 = 5.
+2¦Calcul¦Milieu¦A(−4 ; 1) et B(2 ; 7). Quelle est l'ordonnée du milieu de [AB] ?¦4¦8~oubli_etape//3~vecteur¦Moyenne des ordonnées.¦(1 + 7) ÷ 2 = 4.
+2¦Calcul¦Point défini par un vecteur¦A(1 ; 3) et u(2 ; −5). Le point B est tel que AB→ = u. Quelle est l'abscisse de B ?¦3¦-1~vecteur//2~lecture¦xB = xA + 2.¦1 + 2 = 3.
+2¦Calcul¦Point défini par un vecteur¦A(1 ; 3) et u(2 ; −5). AB→ = u. Quelle est l'ordonnée de B ?¦-2¦8~signe//-8~vecteur¦yB = yA + (−5).¦3 − 5 = −2.
+2¦Calcul¦Colinéarité¦u(2 ; 3) et v(6 ; y) sont colinéaires. Que vaut y ?¦9¦7~operation//4~inversion¦v = 3u, puisque 6 = 3 × 2.¦y = 3 × 3 = 9 (ou 2y − 18 = 0).
+2¦Calcul¦Colinéarité¦?Lequel de ces vecteurs est colinéaire à u(1 ; −2) ?¦(−3 ; 6)¦(3 ; 6)~signe//(2 ; 1)~vecteur//(−2 ; −4)~signe¦Cherche k tel que (x ; y) = k(1 ; −2).¦(−3 ; 6) = −3 × (1 ; −2).
+2¦Calcul¦Combinaison linéaire¦u(1 ; 2) et v(3 ; −1). Quelle est l'abscisse de 2u − v ?¦-1¦5~signe//7~signe¦2 × 1 − 3.¦2 − 3 = −1.
+2¦Calcul¦Déterminant¦Calcule le déterminant de u(3 ; 2) et v(4 ; 5), c'est-à-dire xy' − yx'.¦7¦23~signe//-7~inversion¦3 × 5 − 2 × 4.¦15 − 8 = 7.
+3¦Calcul¦Parallélogramme¦A(0 ; 0), B(4 ; 1) et C(5 ; 4). ABCD est un parallélogramme. Quelle est l'abscisse de D ?¦1¦9~vecteur//-1~signe¦ABCD parallélogramme ⇔ AB→ = DC→.¦D = C − AB→ = (5 − 4 ; 4 − 1) = (1 ; 3).
+3¦Calcul¦Parallélogramme¦A(0 ; 0), B(4 ; 1) et C(5 ; 4). ABCD est un parallélogramme. Quelle est l'ordonnée de D ?¦3¦5~vecteur//-3~signe¦AB→ = DC→.¦D(1 ; 3).
+3¦Calcul¦Alignement¦A(1 ; 1), B(3 ; 5) et C(4 ; y). Pour quelle valeur de y les trois points sont-ils alignés ?¦7¦9~vecteur//6~operation¦AB→(2 ; 4) et AC→(3 ; y − 1) doivent être colinéaires.¦2(y − 1) − 4 × 3 = 0, donc y − 1 = 6 et y = 7.
+3¦Géométrie¦Norme et quadrillage¦@Sur le quadrillage (1 carreau = 1 cm), trace le segment qui représente le vecteur (3 ; 4) : 3 carreaux vers la droite et 4 vers le haut.¦seg=5¦¦Place le deuxième point 3 cm à droite et 4 cm plus haut.¦Le segment mesure 5 cm : c'est la norme de (3 ; 4), car 3² + 4² = 25.
+3¦Problème¦Norme d'un vecteur¦Un élève part de l'école, fait 300 m vers l'est puis 400 m vers le nord. À quelle distance de l'école se trouve-t-il, en m ?¦500¦700~operation//250000~racine¦Le déplacement est le vecteur (300 ; 400) : calcule sa norme.¦√(300² + 400²) = √250 000 = 500 m.
+# 3E¦4¦Racines carrées
+1¦Cours¦Définition¦Calcule √81.¦9¦40,5~racine//6561~racine¦Quel nombre positif a pour carré 81 ?¦9 × 9 = 81, donc √81 = 9.
+1¦Cours¦Définition¦Calcule √0,25.¦0,5¦0,05~virgule//0,125~racine¦0,5 × 0,5 = ?¦0,5² = 0,25, donc √0,25 = 0,5.
+1¦Cours¦Définition¦?√a existe seulement si…¦a ≥ 0¦a > 1~cours//a est un carré parfait~cours//a ≤ 0~signe¦Un carré peut-il être négatif ?¦On ne calcule √a que pour a positif ou nul.
+1¦Cours¦Vrai ou faux¦?Vrai ou faux : √(9 + 16) = √9 + √16.¦Faux¦Vrai~racine¦Calcule les deux membres.¦Faux : √25 = 5, alors que √9 + √16 = 3 + 4 = 7.
+1¦Calcul¦Carré d'une racine¦Calcule (√7)².¦7¦49~racine//14~puissance¦Le carré annule la racine.¦(√7)² = 7.
+1¦Calcul¦Racine d'un carré¦Calcule √((−7)²).¦7¦-7~valeur_absolue//49~racine¦√(a²) = |a|.¦(−7)² = 49 et √49 = 7.
+1¦Calcul¦Produit de racines¦Calcule √2 × √8.¦4¦16~racine¦√a × √b = √(a × b).¦√(2 × 8) = √16 = 4.
+2¦Calcul¦Simplification¦?√50 est égal à…¦5√2¦25√2~racine//2√5~racine//10√5~racine¦50 = 25 × 2.¦√50 = √25 × √2 = 5√2.
+2¦Calcul¦Simplification¦?√12 est égal à…¦2√3¦4√3~racine//3√2~racine//6√2~racine¦12 = 4 × 3.¦√12 = √4 × √3 = 2√3.
+2¦Calcul¦Somme de radicaux¦?3√2 + 5√2 est égal à…¦8√2¦8√4~racine//15√2~operation//√16~racine¦On additionne comme 3x + 5x.¦(3 + 5)√2 = 8√2.
+2¦Calcul¦Simplification et somme¦?√18 + √8 est égal à…¦5√2¦√26~racine//6√2~racine//5√4~racine¦Simplifie chaque racine d'abord.¦√18 = 3√2 et √8 = 2√2 ; 3√2 + 2√2 = 5√2.
+2¦Calcul¦Quotient¦Calcule √(49/4) (nombre décimal ou fraction).¦3,5¦12,25~racine//24,5~racine¦√(a/b) = √a / √b.¦√49 / √4 = 7/2 = 3,5.
+2¦Calcul¦Équation x² = a¦?Les solutions de x² = 16 sont…¦−4 et 4¦4 seulement~oubli_solution//8 et −8~racine//256~racine¦Un nombre et son opposé ont le même carré.¦4² = 16 et (−4)² = 16.
+2¦Calcul¦Équation x² = a¦?Les solutions de x² = −9 sont…¦aucune solution¦3 et −3~signe//−3~signe//3~signe¦Un carré peut-il être négatif ?¦Un carré est toujours positif ou nul : x² = −9 n'a pas de solution.
+2¦Calcul¦Rendre un dénominateur rationnel¦?1/√2 est égal à…¦√2/2¦2/√2~racine//√2~racine//1/2~racine¦Multiplie le haut et le bas par √2.¦1/√2 = √2/(√2 × √2) = √2/2.
+3¦Calcul¦Identités remarquables¦?(√3 + 1)² est égal à…¦4 + 2√3¦4~double_produit//4 + √3~double_produit//2 + 2√3~racine¦(a + b)² = a² + 2ab + b².¦3 + 2√3 + 1 = 4 + 2√3.
+3¦Calcul¦Identités remarquables¦Calcule (√5 − 2)(√5 + 2).¦1¦9~signe//3~racine¦(a − b)(a + b) = a² − b².¦(√5)² − 2² = 5 − 4 = 1.
+3¦Géométrie¦Diagonale du carré¦?La diagonale d'un carré de côté 5 cm mesure…¦5√2 cm¦10 cm~operation//√10 cm~racine//25 cm~racine¦Pythagore dans le triangle formé par deux côtés et la diagonale.¦d² = 5² + 5² = 50, donc d = √50 = 5√2 cm.
+3¦Géométrie¦Diagonale du carré¦@Construis deux côtés perpendiculaires de 3 cm d'un carré, puis sa diagonale : elle mesure 3√2 ≈ 4,24 cm.¦seg=3&perp&seg=4,24¦¦Deux segments de 3 cm qui partent du même point à angle droit, puis le segment qui joint leurs extrémités.¦d = √(3² + 3²) = √18 = 3√2 ≈ 4,24 cm.
+3¦Problème¦Racine et aire¦Un champ carré a une aire de 2 500 m². Quelle est la longueur de son côté, en m ?¦50¦625~racine//1250~racine¦Côté = √aire.¦√2 500 = 50 m.
+# TLEA¦1¦Statistiques
+1¦Cours¦Vocabulaire¦?Dans une enquête sur la taille des élèves d'une classe, la taille est…¦le caractère étudié¦la population~statistique//l'effectif~statistique//la fréquence~statistique¦Ce que l'on mesure sur chaque élève.¦La population : les élèves ; le caractère : la taille.
+1¦Cours¦Vocabulaire¦?Le nombre de fois qu'une valeur apparaît s'appelle…¦l'effectif¦la fréquence~statistique//la moyenne~statistique//le mode~statistique¦La fréquence est un rapport.¦L'effectif est un nombre de fois ; la fréquence = effectif ÷ effectif total.
+1¦Calcul¦Étendue¦Calcule l'étendue de la série 4 ; 9 ; 11 ; 6 ; 15.¦11¦15~oubli_etape//9~statistique//19~operation¦Plus grande valeur moins plus petite.¦15 − 4 = 11.
+1¦Calcul¦Moyenne¦Calcule la moyenne des notes 8 ; 12 ; 13.¦11¦33~oubli_etape//12~statistique¦Additionne, puis divise par le nombre de notes.¦(8 + 12 + 13) ÷ 3 = 33 ÷ 3 = 11.
+1¦Calcul¦Mode¦Quel est le mode de la série 5 ; 7 ; 7 ; 9 ; 10 ; 7 ; 5 ?¦7¦3~statistique//5~statistique¦C'est la valeur la plus fréquente.¦7 apparaît 3 fois : le mode est 7.
+1¦Calcul¦Fréquence¦Dans une classe de 40 élèves, 10 viennent à vélo. Quelle est cette fréquence, en % ?¦25¦10~oubli_etape//4~inversion//30~operation¦Effectif ÷ effectif total, puis × 100.¦10 ÷ 40 = 0,25, soit 25 %.
+1¦Calcul¦Médiane¦Quelle est la médiane de la série 3 ; 5 ; 8 ; 12 ; 17 ?¦8¦9~statistique//12~statistique¦La série est déjà rangée : prends la valeur du milieu.¦5 valeurs : la 3e, 8, est la médiane (la moyenne, elle, vaut 9).
+2¦Calcul¦Médiane¦Quelle est la médiane de la série 4 ; 6 ; 9 ; 11 ; 15 ; 20 ?¦10¦9~statistique//11~statistique//10,83~statistique¦Nombre pair de valeurs : moyenne des deux du milieu.¦(9 + 11) ÷ 2 = 10.
+2¦Calcul¦Moyenne pondérée¦Les valeurs 2, 5 et 8 ont pour effectifs 3, 4 et 3. Calcule la moyenne.¦5¦16,67~oubli_etape//50~oubli_etape¦Divise par l'effectif total, 10.¦(2 × 3 + 5 × 4 + 8 × 3) ÷ 10 = 50 ÷ 10 = 5.
+2¦Calcul¦Moyenne pondérée¦Un élève a 10 (coefficient 1) et 14 (coefficient 3). Quelle est sa moyenne ?¦13¦12~statistique//52~oubli_etape//26~statistique¦Divise par la somme des coefficients.¦(10 × 1 + 14 × 3) ÷ 4 = 52 ÷ 4 = 13.
+2¦Calcul¦Variance¦Calcule la variance de la série 2 ; 4 ; 6 ; 8.¦5¦20~oubli_etape//2,24~statistique¦Moyenne des carrés des écarts à la moyenne.¦Moyenne 5 ; écarts −3, −1, 1, 3 ; (9 + 1 + 1 + 9) ÷ 4 = 5.
+2¦Calcul¦Écart-type¦La variance d'une série est 2,25. Calcule son écart-type.¦1,5¦5,0625~racine//1,125~racine¦L'écart-type est la racine carrée de la variance.¦√2,25 = 1,5.
+2¦Calcul¦Effectifs cumulés¦Les effectifs d'une série rangée sont 3 ; 5 ; 8 ; 4. Quel est l'effectif cumulé croissant de la 3e valeur ?¦16¦8~statistique//13~oubli_etape¦Additionne les effectifs jusqu'à la 3e valeur.¦3 + 5 + 8 = 16.
+2¦Calcul¦Fréquence¦Une valeur a un effectif de 12 sur un effectif total de 48. Quelle est sa fréquence (nombre décimal) ?¦0,25¦4~inversion//12~statistique¦Effectif ÷ effectif total.¦12 ÷ 48 = 0,25.
+2¦Calcul¦Classes¦Quel est le centre de la classe [10 ; 20[ ?¦15¦10~statistique//20~statistique//30~operation¦Moyenne des deux bornes.¦(10 + 20) ÷ 2 = 15.
+3¦Calcul¦Moyenne par classes¦Classes [0 ; 10[, [10 ; 20[, [20 ; 30[ d'effectifs 2, 5, 3. Calcule la moyenne avec les centres des classes.¦16¦15~statistique//160~oubli_etape¦Centres : 5, 15 et 25.¦(5 × 2 + 15 × 5 + 25 × 3) ÷ 10 = 160 ÷ 10 = 16.
+3¦Calcul¦Moyenne¦La moyenne de 4 notes est 11. Trois de ces notes sont 9, 12 et 10. Quelle est la quatrième ?¦13¦11~statistique//31~oubli_etape¦La somme des 4 notes vaut 4 × 11.¦44 − (9 + 12 + 10) = 44 − 31 = 13.
+3¦Calcul¦Propriétés de la moyenne¦La moyenne d'une série est 12. On ajoute 2 à chaque valeur. Quelle est la nouvelle moyenne ?¦14¦12~statistique//24~operation¦Chaque valeur augmente de 2.¦La moyenne augmente aussi de 2 : 14.
+3¦Problème¦Moyenne et médiane¦Cinq femmes récoltent 40, 55, 35, 60 et 50 kg de noix de karité. Quelle est la récolte moyenne, en kg ?¦48¦50~statistique//240~oubli_etape¦Additionne les 5 récoltes.¦(40 + 55 + 35 + 60 + 50) ÷ 5 = 240 ÷ 5 = 48 kg.
+3¦Problème¦Pourcentage¦Un lycée compte 250 élèves, dont 40 % de filles. Combien y a-t-il de filles ?¦100¦40~pourcentage//10~pourcentage//210~pourcentage¦40 % de 250 = 250 × 40 ÷ 100.¦250 × 40 ÷ 100 = 100 filles.
+# TLEA¦2¦Suites numériques
+1¦Cours¦Suite arithmétique¦?Une suite est arithmétique lorsqu'on passe d'un terme au suivant en…¦ajoutant toujours le même nombre¦multipliant toujours par le même nombre~suite_formule//ajoutant un nombre chaque fois différent~cours¦Arithmétique : addition.¦uₙ₊₁ = uₙ + r : on ajoute toujours la raison r.
+1¦Cours¦Suite géométrique¦?Une suite est géométrique lorsqu'on passe d'un terme au suivant en…¦multipliant toujours par le même nombre¦ajoutant toujours le même nombre~suite_formule//multipliant par un nombre chaque fois différent~cours¦Géométrique : multiplication.¦vₙ₊₁ = q × vₙ : on multiplie toujours par la raison q.
+1¦Calcul¦Terme suivant¦(uₙ) est arithmétique, u₀ = 5 et r = 3. Calcule u₁.¦8¦15~suite_formule//2~signe¦On ajoute la raison.¦u₁ = 5 + 3 = 8.
+1¦Calcul¦Terme suivant¦(vₙ) est géométrique, v₀ = 5 et q = 3. Calcule v₁.¦15¦8~suite_formule¦On multiplie par la raison.¦v₁ = 5 × 3 = 15.
+1¦Calcul¦Raison¦La suite 7 ; 11 ; 15 ; 19… est arithmétique. Quelle est sa raison ?¦4¦-4~signe//11~lecture¦Calcule u₁ − u₀.¦11 − 7 = 4.
+1¦Calcul¦Raison¦La suite 3 ; 6 ; 12 ; 24… est géométrique. Quelle est sa raison ?¦2¦3~suite_formule//1/2~inversion¦Calcule v₁ ÷ v₀.¦6 ÷ 3 = 2.
+1¦Cours¦Formule explicite¦?Pour une suite arithmétique de premier terme u₀, uₙ = …¦u₀ + n × r¦u₀ × rⁿ~suite_formule//u₀ + r~cours//n × r~oubli_etape¦On ajoute n fois la raison.¦uₙ = u₀ + n × r.
+2¦Calcul¦Terme général¦(uₙ) est arithmétique, u₀ = 3 et r = 4. Calcule u₁₀.¦43¦39~suite_rang//47~suite_rang//70~priorite¦uₙ = u₀ + n × r.¦u₁₀ = 3 + 10 × 4 = 43.
+2¦Calcul¦Terme général¦(uₙ) est arithmétique, u₁ = 5 et r = 3. Calcule u₂₀.¦62¦65~suite_rang//59~suite_rang¦Le premier terme est u₁ : uₙ = u₁ + (n − 1) × r.¦u₂₀ = 5 + 19 × 3 = 62.
+2¦Calcul¦Terme général¦(vₙ) est géométrique, v₀ = 5 et q = 2. Calcule v₄.¦80¦40~suite_rang//13~suite_formule//160~suite_rang¦vₙ = v₀ × qⁿ.¦v₄ = 5 × 2⁴ = 5 × 16 = 80.
+2¦Calcul¦Terme général¦(vₙ) est géométrique, v₁ = 2 et q = 3. Calcule v₅.¦162¦486~suite_rang//54~suite_rang¦vₙ = v₁ × qⁿ⁻¹.¦v₅ = 2 × 3⁴ = 2 × 81 = 162.
+2¦Calcul¦Reconnaître une suite¦?La suite 2 ; 6 ; 18 ; 54 est…¦géométrique de raison 3¦arithmétique de raison 4~suite_formule//géométrique de raison 4~suite_formule//arithmétique de raison 3~suite_formule¦Les écarts sont-ils constants ? Les quotients ?¦6 ÷ 2 = 18 ÷ 6 = 54 ÷ 18 = 3 : géométrique de raison 3.
+2¦Calcul¦Sens de variation¦?Une suite arithmétique de raison −2 est…¦décroissante¦croissante~signe//constante~cours¦On enlève 2 à chaque étape.¦r < 0 : la suite est décroissante.
+2¦Calcul¦Somme de termes¦Calcule 1 + 2 + 3 + … + 10.¦55¦45~suite_rang//100~operation¦Nombre de termes × (premier + dernier) ÷ 2.¦10 × (1 + 10) ÷ 2 = 55.
+2¦Calcul¦Somme de termes¦Calcule 1 + 2 + 4 + 8 + 16 + 32.¦63¦64~suite_formule//31~suite_rang¦Somme géométrique : (qⁿ − 1) ÷ (q − 1) avec 6 termes.¦(2⁶ − 1) ÷ (2 − 1) = 63.
+3¦Calcul¦Limite d'une suite géométrique¦?La limite de la suite de terme général 3 × (0,5)ⁿ est…¦0¦+∞~limite//3~limite//0,5~limite¦0,5 est compris entre −1 et 1.¦(0,5)ⁿ tend vers 0, donc 3 × (0,5)ⁿ tend vers 0.
+3¦Calcul¦Rang d'un terme¦(uₙ) est arithmétique, u₀ = 2 et r = 5. Pour quel n a-t-on uₙ = 47 ?¦9¦10~suite_rang//8~suite_rang¦Résous 2 + 5n = 47.¦5n = 45, donc n = 9.
+3¦Problème¦Épargne¦Awa épargne 500 F la première semaine, puis 100 F de plus chaque semaine. Combien épargne-t-elle la 10e semaine, en F ?¦1400¦1500~suite_rang//1000~operation¦Semaine 1 : 500 F, semaine 2 : 600 F…¦500 + 9 × 100 = 1 400 F.
+3¦Problème¦Pourcentage et suite géométrique¦Un village compte 2 000 habitants et sa population augmente de 10 % par an. Combien d'habitants aura-t-il dans 2 ans ?¦2420¦2400~pourcentage//2200~suite_rang¦Chaque année, on multiplie par 1,1.¦2 000 × 1,1² = 2 000 × 1,21 = 2 420.
+3¦Problème¦Somme de termes¦Awa (500 F la 1re semaine, 100 F de plus chaque semaine) : combien a-t-elle épargné en tout en 10 semaines, en F ?¦9500¦14000~suite_formule//1400~lecture¦Somme = nombre de termes × (premier + dernier) ÷ 2.¦10 × (500 + 1 400) ÷ 2 = 9 500 F.
+# TLEA¦3¦Limites
+1¦Cours¦Limites usuelles¦?La limite de 1/x quand x tend vers +∞ est…¦0¦+∞~limite//1~limite//−∞~signe¦Calcule 1/10, 1/100, 1/1 000…¦1/x devient aussi proche de 0 qu'on veut.
+1¦Cours¦Limites usuelles¦?La limite de x² quand x tend vers −∞ est…¦+∞¦−∞~signe//0~limite¦Un carré est positif.¦(−1 000)² = 1 000 000 : la limite est +∞.
+1¦Cours¦Limites usuelles¦?La limite de √x quand x tend vers +∞ est…¦+∞¦0~limite//1~limite¦√10 000 = 100, √1 000 000 = 1 000…¦√x grandit sans limite : +∞.
+1¦Calcul¦Limite d'un polynôme¦?La limite de −2x² + 5x quand x tend vers +∞ est…¦−∞¦+∞~signe//0~limite//−2~limite¦Regarde le terme de plus haut degré.¦Même limite que −2x² : −∞.
+1¦Calcul¦Limite d'un polynôme¦?La limite de 3x³ − x quand x tend vers −∞ est…¦−∞¦+∞~signe//0~limite¦Terme de plus haut degré : 3x³.¦(−∞)³ = −∞, donc −∞.
+1¦Cours¦Limite en 0¦?La limite de 1/x quand x tend vers 0 avec x > 0 est…¦+∞¦0~limite//−∞~signe//1~limite¦1/0,1 = 10, 1/0,01 = 100…¦1/x devient très grand : +∞.
+1¦Calcul¦Limite d'une somme¦?La limite de x + 1/x quand x tend vers +∞ est…¦+∞¦0~limite//1~limite¦x tend vers +∞ et 1/x vers 0.¦+∞ + 0 = +∞.
+2¦Calcul¦Limite d'un quotient¦Calcule la limite de (6x + 1)/(2x − 5) quand x tend vers +∞.¦3¦-1/5~limite//0~limite//4~operation¦Garde les termes de plus haut degré.¦6x/(2x) = 3.
+2¦Calcul¦Limite d'un quotient¦Calcule la limite de (3x² + 1)/(2x² + 5) quand x tend vers +∞ (fraction ou décimal).¦3/2¦1/5~limite//2/3~inversion//0~limite¦Garde les termes de plus haut degré.¦3x²/(2x²) = 3/2.
+2¦Calcul¦Limite d'un quotient¦Calcule la limite de (x + 2)/(x² + 1) quand x tend vers +∞.¦0¦1~limite//2~limite¦Le dénominateur est de degré plus élevé.¦x/x² = 1/x tend vers 0.
+2¦Calcul¦Limite d'un quotient¦?La limite de (x² + 1)/(x − 3) quand x tend vers +∞ est…¦+∞¦0~limite//1~limite//−1/3~limite¦Le numérateur est de degré plus élevé.¦x²/x = x tend vers +∞.
+2¦Calcul¦Limite en un point¦Calcule la limite de 2x + 3 quand x tend vers 1.¦5¦2~oubli_etape//3~limite¦Remplace x par 1.¦2 × 1 + 3 = 5.
+2¦Calcul¦Forme indéterminée¦Calcule la limite de (x² − 4)/(x − 2) quand x tend vers 2.¦4¦0~limite//2~limite¦x² − 4 = (x − 2)(x + 2).¦Pour x ≠ 2, le quotient vaut x + 2, qui tend vers 4.
+2¦Calcul¦Asymptote horizontale¦La courbe de f(x) = 3 + 1/x a une asymptote horizontale d'équation y = a. Que vaut a ?¦3¦0~limite//1~limite¦Cherche la limite de f en +∞.¦1/x tend vers 0, donc f(x) tend vers 3 : y = 3.
+2¦Calcul¦Asymptote verticale¦La courbe de f(x) = (2x + 1)/(x − 4) a une asymptote verticale d'équation x = a. Que vaut a ?¦4¦-4~signe//2~limite//-1/2~limite¦Quelle valeur annule le dénominateur ?¦x − 4 = 0 pour x = 4.
+3¦Calcul¦Limite d'une racine¦Calcule la limite de √(4 + 5/x) quand x tend vers +∞.¦2¦4~oubli_etape//3~limite¦Cherche d'abord la limite de ce qui est sous la racine.¦4 + 5/x tend vers 4, et √4 = 2.
+3¦Calcul¦Limite à droite¦?La limite de 1/(x − 3) quand x tend vers 3 avec x > 3 est…¦+∞¦−∞~signe//0~limite//3~limite¦x − 3 est un petit nombre positif.¦1/(petit nombre positif) : +∞.
+3¦Calcul¦Forme indéterminée¦Calcule la limite de (x² − x)/x quand x tend vers 0.¦-1¦0~limite//1~signe¦Simplifie par x.¦Pour x ≠ 0, le quotient vaut x − 1, qui tend vers −1.
+3¦Problème¦Coût moyen¦Une coopérative fabrique x savons ; le coût moyen est C(x) = (500 + 2x)/x F par savon. Vers quelle valeur tend C(x) quand x devient très grand ?¦2¦500~limite//0~limite¦C(x) = 500/x + 2.¦500/x tend vers 0, donc C(x) tend vers 2 F.
+3¦Problème¦Température¦La température d'un plat sorti du four est T(t) = 30 + 60/(t + 1) en °C, t en minutes. Vers quelle température tend-il ?¦30¦90~limite//0~limite¦Que devient 60/(t + 1) quand t est très grand ?¦60/(t + 1) tend vers 0 : la température tend vers 30 °C.
+# TLEA¦4¦Dérivation
+1¦Cours¦Dérivées usuelles¦?La dérivée de x² est…¦2x¦x~derivee//2x²~derivee//x³/3~primitive¦On multiplie par l'exposant et on le diminue de 1.¦(x²)' = 2x.
+1¦Cours¦Dérivées usuelles¦?La dérivée de x³ est…¦3x²¦x²~derivee//3x³~derivee//3x~derivee¦Même règle : (xⁿ)' = n xⁿ⁻¹.¦(x³)' = 3x².
+1¦Cours¦Dérivées usuelles¦?La dérivée d'une constante k est…¦0¦k~derivee//1~derivee¦Une constante ne varie pas.¦(k)' = 0.
+1¦Cours¦Dérivées usuelles¦?La dérivée de 1/x est…¦−1/x²¦1/x²~signe//ln x~primitive//−1/x~derivee¦1/x est décroissante sur ]0 ; +∞[.¦(1/x)' = −1/x².
+1¦Cours¦Dérivées usuelles¦?La dérivée de √x est…¦1/(2√x)¦2√x~derivee//1/√x~derivee//√x/2~derivee¦√x = x^(1/2).¦(√x)' = 1/(2√x).
+1¦Calcul¦Dérivée d'un polynôme¦?La dérivée de f(x) = 3x² + 5x est…¦6x + 5¦3x + 5~derivee//6x² + 5~derivee//6x~oubli_etape¦La dérivée de x² est 2x.¦3 × 2x + 5 = 6x + 5.
+1¦Calcul¦Dérivée d'un polynôme¦?La dérivée de f(x) = 4x³ − 2x + 7 est…¦12x² − 2¦12x² − 2 + 7~derivee//4x² − 2~derivee//12x³ − 2~derivee¦La dérivée de la constante 7 est 0.¦4 × 3x² − 2 + 0 = 12x² − 2.
+2¦Calcul¦Nombre dérivé¦f(x) = x³ − 4x. Calcule f'(2).¦8¦0~lecture//12~oubli_etape//2~derivee¦Dérive d'abord, remplace ensuite.¦f'(x) = 3x² − 4, donc f'(2) = 12 − 4 = 8.
+2¦Calcul¦Nombre dérivé¦f(x) = 3x² − 5x. Calcule f'(2).¦7¦2~lecture//12~oubli_etape¦f'(x) = 6x − 5.¦f'(2) = 12 − 5 = 7.
+2¦Calcul¦Dérivée d'un produit¦?La dérivée de f(x) = (x + 1)(x − 2) est…¦2x − 1¦1~derivee//2x + 1~signe//x² − x − 2~derivee¦Développe d'abord : x² − x − 2.¦f(x) = x² − x − 2, donc f'(x) = 2x − 1.
+2¦Calcul¦Dérivée d'un inverse¦?La dérivée de f(x) = 1/(x + 1) est…¦−1/(x + 1)²¦1/(x + 1)²~signe//−1/(x + 1)~derivee//ln(x + 1)~primitive¦(1/u)' = −u'/u².¦u = x + 1, u' = 1 : f'(x) = −1/(x + 1)².
+2¦Cours¦Dérivée et variations¦?Si f' est négative sur un intervalle, alors f y est…¦décroissante¦croissante~signe//négative~cours//constante~cours¦Le signe de f' donne le sens de variation.¦f' < 0 : f est décroissante (cela ne dit rien du signe de f).
+2¦Calcul¦Tangente¦f(x) = x². Quel est le coefficient directeur de la tangente au point d'abscisse 3 ?¦6¦9~lecture//3~derivee¦Le coefficient directeur est f'(3).¦f'(x) = 2x, donc f'(3) = 6.
+2¦Calcul¦Tangente¦f(x) = x². La tangente au point d'abscisse 1 a pour équation y = 2x + b. Que vaut b ?¦-1¦1~signe//0~oubli_etape¦y = f'(1)(x − 1) + f(1).¦y = 2(x − 1) + 1 = 2x − 1, donc b = −1.
+2¦Calcul¦Extremum¦f(x) = x² − 6x + 1. Pour quelle valeur de x a-t-on f'(x) = 0 ?¦3¦6~derivee//-3~signe¦f'(x) = 2x − 6.¦2x − 6 = 0, donc x = 3.
+3¦Calcul¦Dérivée d'une composée¦?La dérivée de f(x) = (2x + 1)³ est…¦6(2x + 1)²¦3(2x + 1)²~derivee_composee//6(2x + 1)³~derivee//3(2x)²~derivee_composee¦N'oublie pas de multiplier par la dérivée de 2x + 1.¦3 × (2x + 1)² × 2 = 6(2x + 1)².
+3¦Calcul¦Minimum¦f(x) = x² − 6x + 1. Quelle est la valeur minimale de f ?¦-8¦3~lecture//1~oubli_etape¦Le minimum est atteint en x = 3.¦f(3) = 9 − 18 + 1 = −8.
+3¦Calcul¦Dérivée d'un quotient¦?La dérivée de f(x) = x/(x + 1) est…¦1/(x + 1)²¦1~derivee//(2x + 1)/(x + 1)²~signe//−1/(x + 1)²~signe¦(u/v)' = (u'v − uv')/v².¦(x + 1 − x)/(x + 1)² = 1/(x + 1)².
+3¦Problème¦Optimisation¦Le bénéfice d'une coopérative est B(x) = −x² + 40x − 300 (en milliers de F) pour x objets vendus. Pour quel x le bénéfice est-il maximal ?¦20¦40~derivee//-20~signe¦Résous B'(x) = 0.¦B'(x) = −2x + 40 = 0, donc x = 20.
+3¦Problème¦Optimisation¦Avec B(x) = −x² + 40x − 300 (milliers de F), quel est le bénéfice maximal, en milliers de F ?¦100¦20~lecture//400~oubli_etape¦Calcule B(20).¦B(20) = −400 + 800 − 300 = 100.
+# TLED¦1¦Suites numériques
+1¦Cours¦Suite arithmétique¦?La relation uₙ₊₁ = uₙ + 4 définit une suite…¦arithmétique de raison 4¦géométrique de raison 4~suite_formule//arithmétique de raison −4~signe¦On ajoute 4 à chaque étape.¦uₙ₊₁ − uₙ = 4 : suite arithmétique de raison 4.
+1¦Cours¦Suite géométrique¦?La relation vₙ₊₁ = 0,5 vₙ définit une suite…¦géométrique de raison 0,5¦arithmétique de raison 0,5~suite_formule//géométrique de raison 2~inversion¦On multiplie par 0,5 à chaque étape.¦Suite géométrique de raison 0,5.
+1¦Calcul¦Suite définie par récurrence¦u₀ = 2 et uₙ₊₁ = 3uₙ − 1. Calcule u₂.¦14¦5~suite_rang//17~operation¦Calcule d'abord u₁.¦u₁ = 3 × 2 − 1 = 5 ; u₂ = 3 × 5 − 1 = 14.
+1¦Calcul¦Terme général¦(uₙ) est arithmétique, u₁ = 5 et r = 3. Calcule u₂₀.¦62¦65~suite_rang//59~suite_rang¦uₙ = u₁ + (n − 1) × r.¦5 + 19 × 3 = 62.
+1¦Calcul¦Terme général¦(vₙ) est géométrique, v₁ = 2 et q = 3. Calcule v₅.¦162¦486~suite_rang//54~suite_rang¦vₙ = v₁ × qⁿ⁻¹.¦2 × 3⁴ = 162.
+1¦Cours¦Sens de variation¦?Si uₙ₊₁ − uₙ > 0 pour tout n, la suite est…¦croissante¦décroissante~signe//convergente~limite//positive~cours¦Chaque terme est plus grand que le précédent.¦uₙ₊₁ > uₙ : la suite est croissante.
+1¦Cours¦Limite d'une suite géométrique¦?Si 0 < q < 1, la limite de qⁿ est…¦0¦1~limite//+∞~limite//q~limite¦Calcule 0,5², 0,5³, 0,5¹⁰…¦Pour 0 < q < 1, qⁿ tend vers 0.
+2¦Calcul¦Limite¦?La limite de 2ⁿ est…¦+∞¦0~limite//2~limite¦2¹⁰ = 1 024, 2²⁰ ≈ 1 000 000…¦q = 2 > 1 : 2ⁿ tend vers +∞.
+2¦Calcul¦Limite¦?La limite de (3n + 1)/(n + 2) est…¦3¦1/2~limite//1~limite//+∞~limite¦Garde les termes de plus haut degré.¦3n/n = 3.
+2¦Cours¦Convergence¦?Une suite croissante et majorée est…¦convergente¦divergente~limite//constante~cours//décroissante~signe¦Elle monte sans dépasser un plafond.¦Théorème : toute suite croissante et majorée converge.
+2¦Calcul¦Limite d'une suite récurrente¦u₀ = 1 et uₙ₊₁ = 0,5 uₙ + 3. La suite converge. Quelle est sa limite ?¦6¦3~oubli_etape//2~signe¦La limite ℓ vérifie ℓ = 0,5 ℓ + 3.¦0,5 ℓ = 3, donc ℓ = 6.
+2¦Calcul¦Somme géométrique¦Calcule 1 + 3 + 9 + … + 3⁵.¦364¦1093~suite_rang//243~oubli_etape¦6 termes de raison 3 : (3⁶ − 1) ÷ (3 − 1).¦(729 − 1) ÷ 2 = 364.
+2¦Calcul¦Somme arithmétique¦Calcule la somme des 20 premiers nombres impairs : 1 + 3 + 5 + … + 39.¦400¦380~suite_rang//420~suite_rang¦20 termes, premier 1, dernier 39.¦20 × (1 + 39) ÷ 2 = 400.
+2¦Calcul¦Suite auxiliaire¦uₙ₊₁ = 2uₙ − 3 et vₙ = uₙ − 3. La suite (vₙ) est géométrique : quelle est sa raison ?¦2¦-3~suite_formule//3~suite_formule¦Calcule vₙ₊₁ = uₙ₊₁ − 3 en fonction de vₙ.¦vₙ₊₁ = 2uₙ − 6 = 2(uₙ − 3) = 2vₙ : raison 2.
+2¦Cours¦Raisonnement par récurrence¦?Dans un raisonnement par récurrence, l'étape où l'on vérifie que P(0) est vraie s'appelle…¦l'initialisation¦l'hérédité~cours//la conclusion~cours¦C'est la première étape.¦Initialisation (P(0)), puis hérédité (P(n) ⇒ P(n + 1)), puis conclusion.
+3¦Calcul¦Suite auxiliaire¦uₙ₊₁ = 2uₙ − 3 et u₀ = 5. Avec vₙ = uₙ − 3, on a vₙ = v₀ × 2ⁿ. Calcule u₃.¦19¦16~oubli_etape//40~suite_formule¦v₀ = 5 − 3 = 2 ; calcule v₃, puis u₃ = v₃ + 3.¦v₃ = 2 × 2³ = 16, donc u₃ = 19.
+3¦Calcul¦Limite¦?La limite de 1 − 0,8ⁿ est…¦1¦0~limite//0,2~limite¦0,8ⁿ tend vers 0.¦1 − 0 = 1.
+3¦Calcul¦Seuil¦(vₙ) est géométrique, v₀ = 1 et q = 2. Quel est le plus petit entier n tel que vₙ > 1 000 ?¦10¦9~suite_rang//11~suite_rang¦2⁹ = 512 et 2¹⁰ = 1 024.¦2¹⁰ = 1 024 > 1 000 et 2⁹ = 512 < 1 000 : n = 10.
+3¦Problème¦Intérêts composés¦Un capital de 100 000 F est placé à 5 % par an, intérêts composés. Quel est le capital au bout de 2 ans, en F ?¦110250¦110000~suite_formule//105000~suite_rang¦Chaque année, on multiplie par 1,05.¦100 000 × 1,05² = 110 250 F.
+3¦Problème¦Suite récurrente¦Chaque jour, on puise 20 % de l'eau d'une citerne, puis on y verse 100 L : uₙ₊₁ = 0,8 uₙ + 100. Vers quel volume, en L, la quantité d'eau se stabilise-t-elle ?¦500¦1000~limite//100~oubli_etape¦Résous ℓ = 0,8 ℓ + 100.¦0,2 ℓ = 100, donc ℓ = 500 L.
+# TLED¦2¦Statistiques
+1¦Cours¦Série à deux variables¦?Un nuage de points représente…¦une série statistique à deux variables¦une série à une seule variable~statistique//une fonction affine~statistique¦Chaque point a deux coordonnées (x ; y).¦Chaque point représente un couple (xᵢ ; yᵢ) : série à deux variables.
+1¦Calcul¦Point moyen¦?Le point moyen du nuage (1 ; 2), (2 ; 5), (6 ; 8) est…¦(3 ; 5)¦(9 ; 15)~oubli_etape//(5 ; 3)~inversion//(2 ; 5)~statistique¦Moyenne des x, puis moyenne des y.¦(1 + 2 + 6) ÷ 3 = 3 et (2 + 5 + 8) ÷ 3 = 5.
+1¦Calcul¦Moyenne¦Les valeurs de x sont 2 ; 4 ; 6 ; 8. Calcule x̄.¦5¦20~oubli_etape//4~statistique¦Somme ÷ nombre de valeurs.¦20 ÷ 4 = 5.
+1¦Calcul¦Distribution marginale¦Dans un tableau à double entrée, une ligne contient les effectifs 4 ; 7 ; 9. Quel est l'effectif marginal de cette ligne ?¦20¦9~statistique//6,67~statistique¦Additionne la ligne.¦4 + 7 + 9 = 20.
+1¦Cours¦Coefficient de corrélation¦?Si r est proche de 1, on peut dire que…¦la corrélation est forte et positive¦il n'y a aucune corrélation~statistique//la corrélation est forte et négative~signe¦r est compris entre −1 et 1.¦r proche de 1 : forte corrélation positive, l'ajustement affine est justifié.
+1¦Cours¦Coefficient de corrélation¦?Si r = −0,95, la corrélation est…¦forte et négative¦faible~statistique//forte et positive~signe¦Regarde le signe et la valeur absolue de r.¦|r| proche de 1 et r < 0 : forte corrélation négative.
+1¦Calcul¦Prévision¦Une droite d'ajustement a pour équation y = 1,5x + 4. Quelle valeur prévoit-elle pour x = 10 ?¦19¦55~priorite//15,5~operation¦Remplace x par 10.¦1,5 × 10 + 4 = 19.
+2¦Calcul¦Variance¦Les valeurs de x sont 1 ; 3 ; 5 ; 7. Calcule V(x).¦5¦20~oubli_etape//4~statistique¦Moyenne des carrés des écarts à x̄ = 4.¦(9 + 1 + 1 + 9) ÷ 4 = 5.
+2¦Calcul¦Covariance¦x : 1 ; 2 ; 3 et y : 2 ; 4 ; 9. Calcule cov(x, y) = moyenne des xy − x̄ × ȳ (fraction ou décimal à 0,01 près).¦7/3|2,33|2,333¦15~oubli_etape//10~statistique¦Moyenne des xy : (2 + 8 + 27) ÷ 3.¦37/3 − 2 × 5 = 37/3 − 30/3 = 7/3 ≈ 2,33.
+2¦Calcul¦Droite de régression¦La covariance de (x, y) vaut 6 et la variance de x vaut 4. Quel est le coefficient directeur a de la droite de régression de y en x ?¦1,5¦24~operation//0,667~inversion¦a = cov(x, y) ÷ V(x).¦6 ÷ 4 = 1,5.
+2¦Calcul¦Droite de régression¦a = 2, x̄ = 3 et ȳ = 10. Calcule b = ȳ − a x̄.¦4¦16~signe//7~oubli_etape¦b = 10 − 2 × 3.¦b = 10 − 6 = 4.
+2¦Cours¦Droite de régression¦?La droite de régression de y en x passe toujours par…¦le point moyen G(x̄ ; ȳ)¦l'origine du repère~statistique//le premier point du nuage~statistique¦Pense au calcul de b.¦b = ȳ − a x̄ garantit que G(x̄ ; ȳ) est sur la droite.
+2¦Calcul¦Coefficient de corrélation¦cov(x, y) = 6, σx = 2 et σy = 4. Calcule r.¦0,75¦3~oubli_etape//12~operation¦r = cov ÷ (σx × σy).¦6 ÷ (2 × 4) = 0,75.
+2¦Calcul¦Fréquence conditionnelle¦Sur 50 élèves, il y a 20 filles, dont 12 font du sport. Quelle est la fréquence des sportives parmi les filles (nombre décimal) ?¦0,6¦0,24~statistique//0,4~lecture¦On divise par le nombre de filles.¦12 ÷ 20 = 0,6.
+2¦Calcul¦Prévision¦La droite d'ajustement est y = −2x + 30. Pour quelle valeur de x prévoit-on y = 10 ?¦10¦-10~signe//20~equation¦Résous −2x + 30 = 10.¦−2x = −20, donc x = 10.
+3¦Calcul¦Méthode de Mayer¦Les points moyens des deux moitiés du nuage sont G₁(2 ; 5) et G₂(6 ; 13). Quel est le coefficient directeur de (G₁G₂) ?¦2¦0,5~inversion//8~oubli_etape¦a = (13 − 5) ÷ (6 − 2).¦8 ÷ 4 = 2.
+3¦Calcul¦Méthode de Mayer¦La droite (G₁G₂) passe par G₁(2 ; 5) et a pour coefficient directeur 2. Quelle est son ordonnée à l'origine ?¦1¦5~lecture//9~signe¦5 = 2 × 2 + b.¦b = 5 − 4 = 1.
+3¦Cours¦Covariance nulle¦?Si cov(x, y) = 0, alors…¦il n'y a pas de corrélation linéaire¦la corrélation est parfaite~statistique//r = 1~statistique¦r = cov ÷ (σx σy).¦cov = 0 donne r = 0 : pas de corrélation linéaire.
+3¦Problème¦Prévision¦Les ventes d'une boutique (en milliers de F) sont ajustées par y = 12x + 50, où x est le numéro du mois. Quelle vente prévoit-on pour le mois 10 ?¦170¦620~priorite//62~operation¦Remplace x par 10.¦12 × 10 + 50 = 170.
+3¦Problème¦Prévision¦La masse y (en kg) en fonction de la taille x (en cm) est ajustée par y = 0,8x − 60. Quelle masse prévoit-on pour 170 cm ?¦76¦136~oubli_etape//80~operation¦0,8 × 170, puis − 60.¦136 − 60 = 76 kg.
+# TLED¦3¦Étude de fonctions
+1¦Cours¦Limites¦?La limite de x³ quand x tend vers −∞ est…¦−∞¦+∞~signe//0~limite¦Un cube garde le signe.¦(−∞)³ = −∞.
+1¦Calcul¦Limite d'un quotient¦Calcule la limite de (3x² + 1)/(2x² + 5) quand x tend vers +∞ (fraction ou décimal).¦3/2¦1/5~limite//2/3~inversion//0~limite¦Garde les termes de plus haut degré.¦3x²/(2x²) = 3/2.
+1¦Cours¦Dérivée d'un quotient¦?La dérivée de f(x) = x/(x + 1) est…¦1/(x + 1)²¦1~derivee//(2x + 1)/(x + 1)²~signe//−1/(x + 1)²~signe¦(u/v)' = (u'v − uv')/v².¦(x + 1 − x)/(x + 1)² = 1/(x + 1)².
+1¦Cours¦Continuité¦?Une fonction dérivable en a est…¦continue en a¦nulle en a~cours//croissante en a~cours//discontinue en a~cours¦Dérivable entraîne continue.¦Toute fonction dérivable en a est continue en a (la réciproque est fausse).
+1¦Calcul¦Nombre dérivé¦f(x) = x³ − 4x. Calcule f'(2).¦8¦0~lecture//12~oubli_etape¦f'(x) = 3x² − 4.¦f'(2) = 12 − 4 = 8.
+1¦Cours¦Dérivée et variations¦?Si f'(x) > 0 sur un intervalle I, alors f est…¦strictement croissante sur I¦positive sur I~cours//décroissante sur I~signe¦Le signe de f' donne le sens de variation.¦f' > 0 sur I : f est strictement croissante sur I.
+1¦Calcul¦Asymptote verticale¦La courbe de f(x) = (2x + 1)/(x − 4) a une asymptote verticale d'équation x = a. Que vaut a ?¦4¦-4~signe//-1/2~limite¦Quelle valeur annule le dénominateur ?¦x − 4 = 0 pour x = 4.
+2¦Calcul¦Continuité¦f(x) = (x² − 4)/(x − 2) si x ≠ 2, et f(2) = k. Pour quelle valeur de k la fonction f est-elle continue en 2 ?¦4¦0~limite//2~limite¦Simplifie le quotient.¦f(x) = x + 2 pour x ≠ 2 ; la limite en 2 est 4.
+2¦Calcul¦Limite trigonométrique¦Calcule la limite de sin(3x)/x quand x tend vers 0.¦3¦1~derivee_composee//0~limite//1/3~inversion¦sin(X)/X tend vers 1 quand X tend vers 0.¦sin(3x)/x = 3 × sin(3x)/(3x), qui tend vers 3.
+2¦Calcul¦Asymptote oblique¦f(x) = x + 1 + 2/x. La droite y = x + b est asymptote oblique en +∞. Que vaut b ?¦1¦2~limite//0~oubli_etape¦Que devient 2/x en +∞ ?¦2/x tend vers 0 : f(x) − (x + 1) tend vers 0, donc b = 1.
+2¦Calcul¦Position par rapport à une asymptote¦?f(x) = x + 1 + 2/x. Pour x > 0, la courbe est … la droite d'équation y = x + 1.¦au-dessus de¦en dessous de~signe//confondue avec~cours¦Étudie le signe de f(x) − (x + 1).¦f(x) − (x + 1) = 2/x > 0 pour x > 0 : la courbe est au-dessus.
+2¦Calcul¦Dérivée d'une composée¦?La dérivée de f(x) = √(2x + 1) est…¦1/√(2x + 1)¦1/(2√(2x + 1))~derivee_composee//2√(2x + 1)~derivee//√2~derivee¦(√u)' = u'/(2√u).¦u' = 2 : f'(x) = 2/(2√(2x + 1)) = 1/√(2x + 1).
+2¦Calcul¦Extremum¦f(x) = x³ − 3x. Pour quelle valeur positive de x a-t-on f'(x) = 0 ?¦1¦3~derivee//0~oubli_etape¦f'(x) = 3x² − 3.¦3x² − 3 = 0 donne x² = 1 ; la valeur positive est 1.
+2¦Calcul¦Extremum¦f(x) = x³ − 3x a un minimum local en x = 1. Quelle est sa valeur ?¦-2¦1~lecture//0~oubli_etape¦Calcule f(1).¦f(1) = 1 − 3 = −2.
+2¦Calcul¦Théorème des valeurs intermédiaires¦?f est continue et strictement croissante sur [0 ; 2], f(0) = −1 et f(2) = 3. L'équation f(x) = 0 a…¦une seule solution dans [0 ; 2]¦aucune solution~cours//deux solutions~cours//une infinité de solutions~cours¦0 est entre f(0) et f(2), et f est strictement monotone.¦Théorème de la bijection : une seule solution dans [0 ; 2].
+3¦Calcul¦Tangente¦f(x) = x² + 1. La tangente au point d'abscisse 1 a pour équation y = ax + b. Que vaut b ?¦0¦2~signe//1~oubli_etape¦y = f'(1)(x − 1) + f(1).¦f(1) = 2 et f'(1) = 2 : y = 2(x − 1) + 2 = 2x, donc b = 0.
+3¦Calcul¦Parité¦?La fonction f(x) = x³ − x est…¦impaire¦paire~signe//ni paire ni impaire~cours¦Calcule f(−x).¦f(−x) = −x³ + x = −f(x) : f est impaire.
+3¦Calcul¦Dérivée trigonométrique¦?La dérivée de f(x) = cos(2x) est…¦−2 sin(2x)¦2 sin(2x)~signe//−sin(2x)~derivee_composee//sin(2x)~signe¦(cos u)' = −u' sin u.¦u = 2x, u' = 2 : f'(x) = −2 sin(2x).
+3¦Problème¦Optimisation¦Dans une feuille carrée de 12 cm de côté, on découpe un carré de côté x à chaque coin pour faire une boîte : V(x) = x(12 − 2x)², avec 0 < x < 6. Pour quelle valeur de x le volume est-il maximal, en cm ?¦2¦6~lecture//3~derivee¦V'(x) = (12 − 2x)(12 − 6x).¦V'(x) = 0 pour x = 2 (x = 6 est exclu) : x = 2 cm.
+3¦Problème¦Optimisation¦Avec V(x) = x(12 − 2x)², quel est le volume maximal, en cm³ ?¦128¦64~oubli_etape//144~lecture¦Calcule V(2).¦V(2) = 2 × 8² = 128 cm³.
+# TLED¦4¦Primitives et intégrales
+1¦Cours¦Primitive¦?F est une primitive de f sur I lorsque…¦F' = f sur I¦f' = F~inversion//F = f'~inversion//F' = F~cours¦On dérive la primitive.¦F est une primitive de f si F' = f.
+1¦Calcul¦Primitives usuelles¦?Une primitive de f(x) = 6x² est…¦2x³¦12x~derivee//6x³~primitive//3x³~primitive¦Une primitive de x² est x³/3.¦6 × x³/3 = 2x³.
+1¦Calcul¦Primitives usuelles¦?Une primitive de f(x) = 1/x² sur ]0 ; +∞[ est…¦−1/x¦1/x~signe//−2/x³~derivee//ln(x²)~primitive¦Dérive −1/x pour vérifier.¦(−1/x)' = 1/x².
+1¦Calcul¦Primitives usuelles¦?Une primitive de cos x est…¦sin x¦−sin x~signe//−cos x~primitive¦La dérivée de sin x est cos x.¦(sin x)' = cos x.
+1¦Calcul¦Primitives usuelles¦?Une primitive de eˣ est…¦eˣ¦xeˣ~primitive//eˣ⁺¹/(x + 1)~primitive¦eˣ est sa propre dérivée.¦(eˣ)' = eˣ.
+1¦Calcul¦Calcul d'une intégrale¦Calcule l'intégrale de 0 à 3 de 2x dx.¦9¦6~derivee//18~primitive¦Une primitive de 2x est x².¦3² − 0² = 9.
+1¦Calcul¦Intégrale d'une constante¦Calcule l'intégrale de 1 à 4 de 5 dx.¦15¦5~oubli_etape//20~primitive¦Une primitive de 5 est 5x.¦5 × 4 − 5 × 1 = 15.
+2¦Calcul¦Calcul d'une intégrale¦Calcule l'intégrale de 0 à 1 de (3x² + 2x) dx.¦2¦8~derivee//5~primitive¦Une primitive est x³ + x².¦(1 + 1) − 0 = 2.
+2¦Calcul¦Primitive avec condition¦F est la primitive de 2x + 1 telle que F(0) = 3. Calcule F(1).¦5¦2~oubli_etape//6~primitive¦F(x) = x² + x + C, avec F(0) = 3.¦F(x) = x² + x + 3, donc F(1) = 5.
+2¦Calcul¦Valeur moyenne¦L'intégrale de f sur [1 ; 5] vaut 20. Quelle est la valeur moyenne de f sur [1 ; 5] ?¦5¦4~operation//20~oubli_etape¦Divise par la longueur de l'intervalle.¦20 ÷ (5 − 1) = 5.
+2¦Calcul¦Linéarité¦Sur [a ; b], l'intégrale de f vaut 3 et celle de g vaut 5. Calcule l'intégrale de (2f − g).¦1¦11~signe//-2~operation¦Linéarité : 2 × 3 − 5.¦6 − 5 = 1.
+2¦Calcul¦Relation de Chasles¦L'intégrale de f de 0 à 2 vaut 4 et celle de 2 à 5 vaut 7. Calcule l'intégrale de f de 0 à 5.¦11¦3~signe//28~operation¦Relation de Chasles.¦4 + 7 = 11.
+2¦Calcul¦Intégrale avec ln¦?L'intégrale de 1 à e² de (1/x) dx vaut…¦2¦e²~primitive//e² − 1~primitive//1 − 1/e²~primitive¦Une primitive de 1/x sur ]0 ; +∞[ est ln x.¦ln(e²) − ln 1 = 2 − 0 = 2.
+2¦Calcul¦Primitive d'une composée¦?Une primitive de (2x + 1)³ est…¦(2x + 1)⁴/8¦(2x + 1)⁴/4~primitive//6(2x + 1)²~derivee//(2x + 1)⁴~primitive¦Dérive (2x + 1)⁴ : tu obtiens 8(2x + 1)³.¦((2x + 1)⁴/8)' = 4 × 2 × (2x + 1)³/8 = (2x + 1)³.
+2¦Calcul¦Primitive de u'/u¦?Une primitive de 2x/(x² + 1) est…¦ln(x² + 1)¦1/(x² + 1)~primitive//2 ln x~primitive//x² ln x~primitive¦2x est la dérivée de x² + 1.¦u'/u a pour primitive ln u (u > 0).
+3¦Calcul¦Calcul d'aire¦Calcule l'aire, en unités d'aire, entre la courbe de f(x) = x² et l'axe des abscisses sur [0 ; 3].¦9¦27~primitive//6~derivee¦Une primitive de x² est x³/3.¦27/3 − 0 = 9 u.a.
+3¦Calcul¦Signe d'une intégrale¦Calcule l'intégrale de −1 à 0 de x dx.¦-1/2¦1/2~signe//0~primitive¦Une primitive de x est x²/2.¦0 − 1/2 = −1/2.
+3¦Calcul¦Intégrale avec exponentielle¦Calcule l'intégrale de 0 à ln 2 de eˣ dx.¦1¦2~oubli_etape//0,69~primitive¦e^(ln 2) − e⁰.¦2 − 1 = 1.
+3¦Problème¦Distance parcourue¦Une moto roule à la vitesse v(t) = 2t + 3 (en m/s). Quelle distance parcourt-elle entre t = 0 et t = 4 s, en m ?¦28¦11~lecture//8~primitive¦Distance = intégrale de la vitesse.¦[t² + 3t] de 0 à 4 = 16 + 12 = 28 m.
+3¦Problème¦Valeur moyenne¦La température d'un four solaire est T(t) = 20 + 2t (°C) pour t de 0 à 5 h. Quelle est la température moyenne sur cette durée ?¦25¦30~lecture//125~oubli_etape¦Valeur moyenne = intégrale ÷ durée.¦[20t + t²] de 0 à 5 = 125 ; 125 ÷ 5 = 25 °C.
+</script>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CL={'6E':'6e','3E':'3e',TLEA:'Tle A',TLED:'Tle D'};
+const COL=['id_trace','code_eleve','code_exercice','reponse_donnee','resultat','type_erreur','numero_essai','indices_vus','correction_ouverte','temps_reponse_s','je_ne_sais_pas','date_heure','contexte','classe','chapitre','competence','niveau','rubrique','enonce','bonne_reponse','figure','reformulation_vue'];
+/* ---- types d'erreurs ---- */
+const TY={};$('types').textContent.trim().split('\n').forEach(l=>{const p=l.trim().split('¦');if(p.length>=4)TY[p[0]]={nom:p[1],regle:p[2],astuce:p[3]}});
+const lib=t=>t==='non_prevue'?'Erreur non prévue':TY[t]?TY[t].nom:(t.charAt(0).toUpperCase()+t.slice(1)).replace(/_/g,' ');
+/* ---- banque ---- */
+const CH=[],Q=[],QI={};let c=null;
+$('banque').textContent.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;const p=l.split('¦');
+ if(l[0]==='#'){c={cl:p[0].slice(1).trim(),n:+p[1],t:p[2],q:[]};CH.push(c);return}
+ const s=p[3][0],kind=s==='?'?'qcm':s==='!'?'texte':s==='@'?'construction':'nombre';
+ const q={code:c.cl+'-'+String(c.n).padStart(2,'0')+'-'+String(c.q.length+1).padStart(2,'0'),ch:c,niv:+p[0],rub:p[1],comp:p[2],kind,qcm:kind==='qcm',en:kind==='nombre'?p[3]:p[3].slice(1),r:p[4],rs:p[4].split('|'),er:p[5]?p[5].split('//').map(e=>e.split('~')):[],ind:p[6],cor:p[7]};
+ c.q.push(q);Q.push(q);QI[q.code]=q});
+const REF={};$('reformulations').textContent.trim().split('\n').forEach(l=>{const i=l.indexOf('¦');if(i>0)REF[l.slice(0,i).trim()]=l.slice(i+1).trim()});
+const LEX=$('lexique').textContent.trim().split('\n').map(l=>l.split('¦')).filter(p=>p.length===2).map(p=>[p[0].trim(),p[1].trim()]);
+const sansAcc=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const motsDe=en=>{const t=' '+sansAcc(en).replace(/[^a-z0-9'-]+/g,' ')+' ';return LEX.filter(([m])=>{const k=sansAcc(m);return new RegExp("[ ']"+k.replace(/[-]/g,'\\-')+"s? ").test(t)})};
+/* ---- mémoire ---- */
+let memo=true;const lire=(k,d)=>{try{const v=localStorage.getItem('cm_'+k);return v?JSON.parse(v):d}catch(e){memo=false;return d}};
+const avis=t=>{$('avis').hidden=!t;$('avisT').textContent=t||''};
+const garder=(k,v)=>{try{localStorage.setItem('cm_'+k,JSON.stringify(v));return true}catch(e){avis("Cet appareil n'arrive pas à garder les réponses. Téléchargez le fichier avant de fermer la page.");return false}};
+const obj=a=>{const o={};COL.forEach((k,i)=>o[k]=a[i]==null?'':a[i]);return o},arr=o=>COL.map(k=>o[k]);
+let T=lire('traces',[]).map(obj),IMP=lire('import',[]).map(obj),VU=lire('corr',{}),moi=lire('moi',{code:'',cl:'6E'}),demo=null;
+if(!CL[moi.cl])moi.cl='6E';
+const codeOk=s=>/^[A-Z]{1,2}\d{1,4}$/.test(s);
+/* ---- réponses ---- */
+const net=s=>String(s).replace(/[\s\u00a0\u202f]/g,'').replace(/[−–]/g,'-').replace(/\./g,',').replace(/^\+/,'');
+const mot=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s'’«»".!?]/g,'');
+const val=s=>{const m=net(s).replace(/,/g,'.').match(/^(-?\d+(?:\.\d+)?|-?\.\d+)(?:\/(-?\d+(?:\.\d+)?))?$/);if(!m)return null;const v=m[2]?+m[1]/+m[2]:+m[1];return isFinite(v)?v:null};
+const eg=(a,b)=>{if(net(a)===net(b))return true;const x=val(a),y=val(b);return x!==null&&y!==null&&Math.abs(x-y)<1e-9};
+function juger(q,a){
+ if(q.kind==='qcm'){if(net(a)===net(q.r))return['juste',''];const s=q.er.find(e=>net(e[0])===net(a));return['faux',s?s[1]:'non_prevue']}
+ if(q.kind==='texte'){if(q.rs.some(r=>mot(r)===mot(a)))return['juste',''];const s=q.er.find(e=>mot(e[0])===mot(a));return['faux',s?s[1]:'non_prevue']}
+ if(q.rs.some(r=>net(r)===net(a)))return['juste',''];const s=q.er.find(e=>net(e[0])===net(a));if(s)return['faux',s[1]];
+ if(q.rs.some(r=>eg(a,r)))return['juste',''];const v=q.er.find(e=>eg(e[0],a));return['faux',v?v[1]:'non_prevue']}
+/* ---- navigation ---- */
+let S=null,tic=0;
+function voir(v){['exos','jeu','fin','bilan','prof'].forEach(x=>$('v-'+x).hidden=x!==v);$('copie').hidden=true;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===(v==='jeu'||v==='fin'?'exos':v))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(v!=='jeu'){S=null;clearInterval(tic)}if(v==='exos'){$('code').value=moi.code;accueil()}if(v==='bilan')bilan();if(v==='prof')prof();scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>voir(b.dataset.v));
+/* ---- accueil ---- */
+const mes=()=>T.filter(t=>t.code_eleve===moi.code);
+const dern=()=>{const m={};mes().forEach(t=>m[t.code_exercice]=t);return m};
+const aRefaire=()=>{const m=dern();return Object.keys(m).filter(k=>m[k].resultat==='faux'&&QI[k]&&QI[k].ch.cl===moi.cl).sort((a,b)=>m[a].date_heure<m[b].date_heure?-1:1).slice(0,10).map(k=>QI[k])};
+function accueil(){
+ $('cl').innerHTML=Object.keys(CL).map(k=>`<button data-k="${k}" aria-pressed="${k===moi.cl}">${CL[k]}</button>`).join('');
+ const m=dern(),l=CH.filter(x=>x.cl===moi.cl);
+ $('chs').innerHTML=l.map(x=>{const f=x.q.filter(q=>m[q.code]).length,j=x.q.filter(q=>m[q.code]&&m[q.code].resultat==='juste').length;return`<button class="ch" data-n="${x.n}"><span data-n="${x.n}"><b>${E(x.t)}</b></span><span class="d">${f?`<span class="ok">${j} juste${j>1?'s':''}</span> sur ${x.q.length}`:x.q.length+' questions'}</span></button>`}).join('');
+ const v=$('jusq').value;$('jusq').innerHTML=l.map(x=>`<option>${x.n}</option>`).join('');$('jusq').value=l.some(x=>x.n==v)?v:l.length;
+ const n=aRefaire().length;$('rev').disabled=!n;$('revT').textContent=n?`${n} question${n>1?'s':''} à refaire dans cette classe.`:"Aucune erreur à refaire pour l'instant."}
+$('code').oninput=()=>{const v=$('code').value.trim().toUpperCase();moi.code=codeOk(v)?v:'';if(moi.code||!v)garder('moi',moi);$('codeM').className='d';$('codeM').textContent=moi.code?'Code enregistré.':'Une lettre puis des chiffres, par exemple E0347.';accueil()};
+$('cl').onclick=e=>{const b=e.target.closest('button');if(b){moi.cl=b.dataset.k;garder('moi',moi);accueil()}};
+const pret=()=>{if(moi.code)return true;$('codeM').className='ko';$('codeM').textContent="Écris d'abord ton code élève.";$('code').focus();scrollTo(0,0);return false};
+$('chs').onclick=e=>{const b=e.target.closest('.ch');if(b&&pret()){const x=CH.find(x=>x.cl===moi.cl&&x.n==b.dataset.n);lancer('chapitre',x.q,`Chapitre ${x.n} : ${x.t}`)}};
+$('rev').onclick=()=>{if(pret())lancer('revision',aRefaire(),'Révision de mes erreurs')};
+$('test').onclick=()=>{if(!pret())return;const n={};mes().forEach(t=>{if(t.contexte==='test')n[t.code_exercice]=(n[t.code_exercice]||0)+1});
+ lancer('test',CH.filter(x=>x.cl===moi.cl&&x.n<=+$('jusq').value).map(x=>{const c=x.q.filter(q=>q.kind!=='construction');return c.reduce((a,b)=>(n[b.code]||0)<(n[a.code]||0)?b:a)}),'Test '+CL[moi.cl])};
+/* ---- séance ---- */
+function lancer(ctx,qs,titre){if(!qs.length)return;voir('jeu');S={ctx,qs,titre,i:0,res:[]};poser()}
+const ecoule=()=>S.cum+(S.t0?performance.now()-S.t0:0);
+document.addEventListener('visibilitychange',()=>{if(!S||S.fini)return;if(document.hidden){S.cum=ecoule();S.t0=0}else S.t0=performance.now()});
+const chrono=()=>{S.cum=0;S.t0=performance.now();clearInterval(tic);const f=()=>{if(S)$('chrono').textContent=Math.floor(ecoule()/1000)+' s'};f();tic=setInterval(f,500)};
+function poser(){const q=S.q=S.qs[S.i];S.fini=false;S.essai=0;S.ind=0;S.ref=0;$('refo').hidden=true;$('pcqB').textContent='🤔 Je ne comprends pas la question';
+ $('jT').textContent=S.titre;$('jN').textContent=`Question ${S.i+1} sur ${S.qs.length}`;$('pg').firstChild.style.width=100*S.i/S.qs.length+'%';
+ $('jC').innerHTML=`<span class="rub">${E(q.rub)}</span>${E(q.comp)}`;$('en').textContent=q.en;
+ $('op').hidden=!q.qcm;$('sai').hidden=q.qcm||q.kind==='construction';$('rep').value='';$('fb').hidden=true;
+ document.querySelectorAll('#sai .t').forEach(b=>b.hidden=q.kind!=='nombre');$('rep').setAttribute('inputmode',q.kind==='nombre'?'decimal':'text');$('rep').placeholder=q.kind==='texte'?'Écris un mot':'';
+ if(q.qcm){const o=[q.r,...q.er.map(e=>e[0])];for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}S.op=o;$('op').innerHTML=o.map((x,i)=>`<button data-i="${i}">${E(x)}</button>`).join('')}
+ GEO.preparer(q);
+ boutons();chrono();$('en').focus({preventScroll:true})}
+function boutons(){const t=S.ctx==='test',f=S.fini;$('suiv').hidden=!f&&(t||!S.essai);$('suiv').textContent=S.i+1<S.qs.length?(f?'Question suivante':'Passer à la suivante'):'Terminer';$('suiv').className=f?'p':'';
+ $('ind').hidden=t||f||S.ind>0;$('nsp').hidden=f;$('cor').hidden=t||(!f&&!S.essai)||S.vuCor;$('geoOk').disabled=f;
+ document.querySelectorAll('#op button,#sai button,#rep').forEach(b=>{if(f)b.disabled=true;else if(!b.classList.contains('faux'))b.disabled=false})}
+const date=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
+let serie=0;
+function noter(a,nsp,jug,fig){const q=S.q,[r,ty]=nsp?['faux','']:(jug||juger(q,a)),k=moi.code+'|'+q.code;
+ const t={id_trace:moi.code+'-'+Date.now().toString(36)+(serie++).toString(36),code_eleve:moi.code,code_exercice:q.code,reponse_donnee:nsp?'':a,resultat:r,type_erreur:ty,numero_essai:mes().filter(x=>x.code_exercice===q.code&&x.contexte===S.ctx).length+1,indices_vus:S.ind,correction_ouverte:VU[k]?'oui':'non',temps_reponse_s:Math.max(1,Math.round(ecoule()/1000)),je_ne_sais_pas:nsp?'oui':'non',date_heure:date(),contexte:S.ctx,classe:CL[q.ch.cl],chapitre:q.ch.t,competence:q.comp,niveau:q.niv,rubrique:q.rub,enonce:q.en,bonne_reponse:q.r,figure:fig||'',reformulation_vue:S.ref?'oui':'non'};
+ T.push(t);garder('traces',T.map(arr));S.essai++;if(S.essai===1)S.res.push({q,ok:r==='juste',a:nsp?'Je ne sais pas':a});return t}
+function dire(h,k){$('fb').hidden=false;$('fb').className=k||'';$('fb').innerHTML=h}
+const corrige=()=>{VU[moi.code+'|'+S.q.code]=1;garder('corr',VU);S.vuCor=true;return`<p><b>Correction.</b> ${E(S.q.cor)}</p>`};
+const aide=ty=>TY[ty]?`<p><b>🔍 ${E(TY[ty].nom)}</b></p><p>📏 ${E(TY[ty].regle)}</p><p>💡 ${E(TY[ty].astuce)}</p>`:'';
+function repondre(a,nsp,bt,jug,fig){if(!S||S.fini)return;const t=noter(a,nsp,jug,fig);
+ if(S.ctx==='test'){suivant();return}
+ if(t.resultat==='juste'){S.fini=true;clearInterval(tic);dire(`<p class="ok">Juste !</p>`,'o')}
+ else{if(bt)bt.className='faux',bt.disabled=true;
+  const reste=S.q.qcm&&S.q.er.length<2?1:3;
+  if(S.essai>=reste){S.fini=true;clearInterval(tic);dire(`<p class="ko">${nsp?"D'accord, voici comment faire.":'Pas encore.'}</p>`+(nsp?'':aide(t.type_erreur))+corrige(),'f')}
+  else{dire(`<p class="ko">${nsp?"Merci de l'avoir dit. Lis l'indice et essaie encore.":'Pas encore.'+(t.type_erreur&&t.type_erreur!=='non_prevue'?'':' Relis bien la question.')}</p>`+(nsp?indice():aide(t.type_erreur)),'f');$('rep').value='';chrono()}}
+ boutons()}
+const indice=()=>{S.ind=1;return`<p><b>Indice.</b> ${E(S.q.ind)}</p>`};
+function suivant(){S.vuCor=false;if(++S.i<S.qs.length)poser();else fin()}
+$('op').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)repondre(S.op[+b.dataset.i],false,b)};
+$('sai').onsubmit=e=>{e.preventDefault();const a=$('rep').value.trim(),q=S.q;
+ if(q.kind==='texte'){if(!a){dire('<p class="ko">Écris ta réponse.</p>');return}repondre(a);return}
+ if(val(a)===null){dire('<p class="ko">Écris un nombre, par exemple 12, −4, 3,5 ou 5/7.</p>');return}repondre(net(a))};
+document.querySelectorAll('#sai .t').forEach(b=>b.onclick=()=>{const r=$('rep'),p=r.selectionStart==null?r.value.length:r.selectionStart;r.value=r.value.slice(0,p)+b.dataset.c+r.value.slice(r.selectionEnd==null?p:r.selectionEnd);r.focus();r.setSelectionRange(p+1,p+1)});
+$('nsp').onclick=()=>repondre('',true);
+const autrement=q=>{if(REF[q.code])return REF[q.code];const d={qcm:'Lis chaque proposition, puis choisis celle qui est juste.',texte:'Écris le mot qui manque.',nombre:'Écris un seul nombre comme réponse.',construction:"Fais la figure dans l'espace de construction."};return d[q.kind]};
+$('pcqB').onclick=()=>{if(!S)return;const z=$('refo');if(!z.hidden){z.hidden=true;$('pcqB').textContent='🤔 Je ne comprends pas la question';return}
+ S.ref=1;const q=S.q,m=motsDe(q.en);
+ z.innerHTML=`<p><b>Autrement dit :</b> ${E(autrement(q))}</p>`+(m.length?`<p><b>Les mots à connaître :</b></p><ul>${m.map(([a,b])=>`<li><b>${E(a)}</b> : ${E(b)}</li>`).join('')}</ul>`:'');
+ z.hidden=false;$('pcqB').textContent='Masquer l\'explication'};
+$('ind').onclick=()=>{const h=$('fb').hidden?'':$('fb').innerHTML;dire(h+indice(),$('fb').className);boutons()};
+$('cor').onclick=()=>{dire($('fb').innerHTML+corrige(),$('fb').className);boutons()};
+$('suiv').onclick=suivant;$('stop').onclick=()=>S.res.length?fin():voir('exos');
+function fin(){const s=S,n=s.res.filter(r=>r.ok).length;voir('fin');
+ $('v-fin').innerHTML=`<h2>${n} réponse${n>1?'s':''} juste${n>1?'s':''} du premier coup sur ${s.res.length}</h2><p>${E(s.titre)}. ${memo?'Tes réponses sont enregistrées sur cet appareil.':'Télécharge ton fichier avant de fermer la page.'}</p><div class="r"><button class="p" id="fD">Fichier pour le professeur</button><button id="fR">Retour aux chapitres</button></div><h3>Mes premières réponses</h3><div class="scroll"><table><tr><th>Question</th><th>Ma réponse</th><th>Résultat</th></tr>${s.res.map(r=>`<tr><td>${E(r.q.en)}</td><td>${E(r.a)}</td><td class="${r.ok?'ok':'ko'}">${r.ok?'Juste':'Faux'}</td></tr>`).join('')}</table></div>`;
+ $('fD').onclick=envoyer;$('fR').onclick=()=>voir('exos')}
+
+/* =================== ESPACE DE CONSTRUCTION =================== */
+const GEO=(()=>{
+ const sv=$('geoSvg'),SC=30;      // 30 pixels pour 1 cm
+ let P=[],O=[],H=[],outil='seg',clics=[],souris=null,mesure='',nom=0,q=null;
+ const AIDE={point:'Clique pour placer un point.',seg:'Clique deux points : la longueur du segment s\'affiche.',droite:'Clique deux points de la droite.',demi:"Clique l'origine, puis un point de la demi-droite.",cercle:'Compas : clique le centre, puis un point du cercle.',perp:'Équerre : clique une droite ou un segment, puis le point par où passe la perpendiculaire.',para:'Clique une droite ou un segment, puis le point par où passe la parallèle.',milieu:'Clique un segment : son milieu est placé.',regle:'Règle : clique deux points pour mesurer leur distance.',rap:"Rapporteur : clique un point du 1er côté, le sommet, puis un point du 2e côté.",gomme:'Clique un point, une ligne ou un cercle pour l\'effacer.'};
+ const lettre=()=>{const n=nom++;return String.fromCharCode(65+n%26)+(n>=26?Math.floor(n/26):'')};
+ const fmt=v=>(Math.round(v*10)/10).toFixed(1).replace('.',',');
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ const pt=id=>P.find(p=>p.id===id);
+ const garderH=()=>{H.push(JSON.stringify({P,O,nom}));if(H.length>60)H.shift()};
+ const dims=()=>{const r=sv.getBoundingClientRect();return{w:Math.max(200,r.width),h:Math.max(200,r.height)}};
+ function cm(ev){const r=sv.getBoundingClientRect();let x=(ev.clientX-r.left)/SC,y=(ev.clientY-r.top)/SC;x=Math.round(x*10)/10;y=Math.round(y*10)/10;
+  const proche=P.find(p=>Math.hypot(p.x-x,p.y-y)<0.35);return proche?{x:proche.x,y:proche.y,id:proche.id}:{x,y}}
+ function point(c){if(c.id)return c.id;const p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),x:c.x,y:c.y,n:lettre()};P.push(p);return p.id}
+ function dir(o){if(o.k==='ligne')return{x:o.dx,y:o.dy};const a=pt(o.a),b=pt(o.b);return{x:b.x-a.x,y:b.y-a.y}}
+ function origine(o){return o.k==='ligne'?pt(o.p):pt(o.a)}
+ const lineaire=o=>['seg','droite','demi','ligne'].includes(o.k);
+ function dLigne(o,c){const a=origine(o),d=dir(o),L=Math.hypot(d.x,d.y);if(!L)return 99;let t=((c.x-a.x)*d.x+(c.y-a.y)*d.y)/(L*L);
+  if(o.k==='seg')t=Math.max(0,Math.min(1,t));if(o.k==='demi')t=Math.max(0,t);return Math.hypot(a.x+t*d.x-c.x,a.y+t*d.y-c.y)}
+ function objetProche(c,filtre){let m=null,dm=0.4;O.forEach(o=>{if(filtre&&!filtre(o))return;const d=o.k==='cercle'?Math.abs(dist(pt(o.c),c)-o.r):dLigne(o,c);if(d<dm){dm=d;m=o}});return m}
+ function angle(a,o,b){const u={x:a.x-o.x,y:a.y-o.y},v={x:b.x-o.x,y:b.y-o.y};const c=(u.x*v.x+u.y*v.y)/(Math.hypot(u.x,u.y)*Math.hypot(v.x,v.y));return Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI}
+ function cliquer(ev){if(!q)return;const c=cm(ev);
+  if(outil==='point'){garderH();point(c)}
+  else if(['seg','droite','demi'].includes(outil)){clics.push(c);if(clics.length===2){if(dist(clics[0],clics[1])<0.05){clics.pop();return}garderH();const a=point(clics[0]),b=point(clics[1]);O.push({id:'o'+Date.now().toString(36),k:outil,a,b});clics=[]}}
+  else if(outil==='cercle'){clics.push(c);if(clics.length===2){const r=dist(clics[0],clics[1]);if(r<0.05){clics.pop();return}garderH();const cc=point(clics[0]);O.push({id:'o'+Date.now().toString(36),k:'cercle',c:cc,r:Math.round(r*10)/10});clics=[]}}
+  else if(outil==='perp'||outil==='para'){if(!clics.length){const o=objetProche(c,lineaire);if(o){clics.push(o);mesure=''}else mesure='Clique d\'abord sur une droite ou un segment.'}
+   else{garderH();const o=clics[0],d=dir(o),p=point(c),dd=outil==='perp'?{x:-d.y,y:d.x}:{x:d.x,y:d.y};O.push({id:'o'+Date.now().toString(36),k:'ligne',p,dx:dd.x,dy:dd.y,f:outil});clics=[]}}
+  else if(outil==='milieu'){const o=objetProche(c,x=>x.k==='seg');if(o){const a=pt(o.a),b=pt(o.b),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};if(!P.some(p=>dist(p,m)<0.01)){garderH();point(m)}}else mesure='Clique sur un segment.'}
+  else if(outil==='regle'){clics.push(c);if(clics.length===2){mesure=`Distance : ${fmt(dist(clics[0],clics[1]))} cm`;clics=[]}}
+  else if(outil==='rap'){clics.push(c);if(clics.length===3){mesure=`Angle : ${Math.round(angle(clics[0],clics[1],clics[2]))}°`;clics=[]}}
+  else if(outil==='gomme'){const p=P.find(p=>dist(p,c)<0.35);if(p){garderH();P=P.filter(x=>x!==p);O=O.filter(o=>![o.a,o.b,o.c,o.p].includes(p.id))}else{const o=objetProche(c);if(o){garderH();O=O.filter(x=>x!==o)}}}
+  dessiner()}
+ function bords(a,d){const {w,h}=dims(),W=w/SC,Hh=h/SC,L=Math.hypot(d.x,d.y),k=(W+Hh)*2/L;return[{x:a.x-k*d.x,y:a.y-k*d.y},{x:a.x+k*d.x,y:a.y+k*d.y}]}
+ const X=v=>(v*SC).toFixed(1);
+ function ligneSvg(o,cls){const a=origine(o),d=dir(o);let p1,p2;
+  if(o.k==='seg'){p1=a;p2=pt(o.b)}else if(o.k==='demi'){p1=a;p2=bords(a,d)[1]}else[p1,p2]=bords(a,d);
+  return`<line class="${cls}" x1="${X(p1.x)}" y1="${X(p1.y)}" x2="${X(p2.x)}" y2="${X(p2.y)}"/>`}
+ function dessiner(){const {w,h}=dims();sv.setAttribute('viewBox',`0 0 ${w} ${h}`);let s='';
+  for(let x=0;x<=w/SC;x+=0.5)s+=`<line class="${x%1?'g1':'g2'}" x1="${X(x)}" y1="0" x2="${X(x)}" y2="${h}"/>`;
+  for(let y=0;y<=h/SC;y+=0.5)s+=`<line class="${y%1?'g1':'g2'}" x1="0" y1="${X(y)}" x2="${w}" y2="${X(y)}"/>`;
+  O.forEach(o=>{const sel=clics[0]===o?' sel':'';if(o.k==='cercle'){const c=pt(o.c);s+=`<circle class="o${sel}" cx="${X(c.x)}" cy="${X(c.y)}" r="${X(o.r)}"/><text class="mes" x="${X(c.x)+6}" y="${X(c.y-o.r)-4}">r = ${fmt(o.r)} cm</text>`}
+   else{s+=ligneSvg(o,'o'+sel);if(o.k==='seg'){const a=pt(o.a),b=pt(o.b),L=dist(a,b)||1;let nx=-(b.y-a.y)/L,ny=(b.x-a.x)/L;if(ny>0){nx=-nx;ny=-ny}s+=`<text class="mes" text-anchor="middle" x="${X((a.x+b.x)/2+0.45*nx)}" y="${X((a.y+b.y)/2+0.45*ny)+4}">${fmt(L)} cm</text>`}}});
+  // aperçu pendant le tracé
+  if(souris&&clics.length&&clics[0].x!==undefined){const a=clics[0];
+   if(['seg','droite','demi','regle'].includes(outil)){s+=`<line class="tmp" x1="${X(a.x)}" y1="${X(a.y)}" x2="${X(souris.x)}" y2="${X(souris.y)}"/><text class="mes" x="${X(souris.x)+8}" y="${X(souris.y)-8}">${fmt(dist(a,souris))} cm</text>`;
+    if(a.id&&outil==='seg'){const autre=O.find(o=>o.k==='seg'&&(o.a===a.id||o.b===a.id));if(autre&&dist(a,souris)>0.2){const b=pt(autre.a===a.id?autre.b:autre.a),u={x:b.x-a.x,y:b.y-a.y},v={x:souris.x-a.x,y:souris.y-a.y},nu=Math.hypot(u.x,u.y),nv=Math.hypot(v.x,v.y);let w={x:u.x/nu+v.x/nv,y:u.y/nu+v.y/nv};const nw=Math.hypot(w.x,w.y)||1;w={x:w.x/nw,y:w.y/nw};s+=`<text class="mes" text-anchor="middle" x="${X(a.x+1.1*w.x)}" y="${X(a.y+1.1*w.y)+4}">${Math.round(angle(b,a,souris))}°</text>`}}}
+   if(outil==='cercle')s+=`<circle class="tmp" cx="${X(a.x)}" cy="${X(a.y)}" r="${X(dist(a,souris))}"/><text class="mes" x="${X(souris.x)+8}" y="${X(souris.y)-8}">r = ${fmt(dist(a,souris))} cm</text>`}
+  P.forEach(p=>{s+=`<circle class="pt" cx="${X(p.x)}" cy="${X(p.y)}" r="4"/><text x="${X(p.x)+6}" y="${X(p.y)+16}">${E(p.n)}</text>`});
+  clics.forEach(c=>{if(c.x!==undefined)s+=`<circle class="pt" cx="${X(c.x)}" cy="${X(c.y)}" r="5" opacity=".5"/>`});
+  sv.innerHTML=s;$('geoSt').textContent=mesure||AIDE[outil]}
+ sv.addEventListener('pointerdown',e=>{e.preventDefault();cliquer(e)});
+ sv.addEventListener('pointermove',e=>{if(clics.length){souris=cm(e);dessiner()}});
+ sv.addEventListener('pointerleave',()=>{souris=null;dessiner()});
+ $('geoOut').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){outil=b.dataset.t;clics=[];mesure='';document.querySelectorAll('#geoOut [data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  if(b.dataset.a==='annuler'&&H.length){const s=JSON.parse(H.pop());P=s.P;O=s.O;nom=s.nom;clics=[]}
+  if(b.dataset.a==='vider'){garderH();P=[];O=[];nom=0;clics=[];mesure=''}
+  dessiner()};
+ addEventListener('resize',()=>{if(!$('geo').hidden)dessiner()});
+ // ---- vérification d'une construction ----
+ function verifier(spec){const lin=O.filter(lineaire),segs=O.filter(o=>o.k==='seg'),manque=[];
+  const angDir=(u,v)=>{const a=Math.abs(Math.atan2(u.x*v.y-u.y*v.x,u.x*v.x+u.y*v.y))*180/Math.PI;return Math.min(a,180-a)};
+  const rayons=[];O.filter(o=>o.k==='seg'||o.k==='demi').forEach(o=>{rayons.push({o:o.a,vers:pt(o.b)});if(o.k==='seg')rayons.push({o:o.b,vers:pt(o.a)})});
+  const angles=[];for(let i=0;i<rayons.length;i++)for(let j=i+1;j<rayons.length;j++){const r1=rayons[i],r2=rayons[j],s1=pt(r1.o),s2=pt(r2.o);if(r1.o===r2.o||dist(s1,s2)<0.01)angles.push(angle(r1.vers,s1,r2.vers))}
+  const utilises={seg:new Set()};
+  spec.split('&').forEach(c=>{const [k,v]=c.split('='),n=v?+v.replace(',','.'):0;
+   if(k==='seg'){const s=segs.find(o=>!utilises.seg.has(o)&&Math.abs(dist(pt(o.a),pt(o.b))-n)<=0.1);if(s)utilises.seg.add(s);else manque.push(`un segment de ${v} cm`)}
+   else if(k==='cercle'){if(!O.some(o=>o.k==='cercle'&&Math.abs(o.r-n)<=0.1))manque.push(`un cercle de rayon ${v} cm`)}
+   else if(k==='angle'){if(!angles.some(a=>Math.abs(a-n)<=1.5))manque.push(`un angle de ${v}°`)}
+   else if(k==='perp'){let ok=false;for(let i=0;i<lin.length&&!ok;i++)for(let j=i+1;j<lin.length;j++)if(Math.abs(angDir(dir(lin[i]),dir(lin[j]))-90)<=1){ok=true;break}if(!ok)manque.push('deux droites perpendiculaires')}
+   else if(k==='para'){let ok=false;for(let i=0;i<lin.length&&!ok;i++)for(let j=i+1;j<lin.length;j++)if(angDir(dir(lin[i]),dir(lin[j]))<=1){ok=true;break}if(!ok)manque.push('deux droites parallèles')}
+   else if(k==='milieu'){if(!segs.some(o=>{const a=pt(o.a),b=pt(o.b),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};return P.some(p=>p.id!==o.a&&p.id!==o.b&&dist(p,m)<=0.1)}))manque.push('le milieu d\'un segment')}});
+  return manque}
+ function resume(){const s=O.map(o=>o.k==='cercle'?`cercle r=${fmt(o.r)}`:o.k==='seg'?`segment ${fmt(dist(pt(o.a),pt(o.b)))}`:o.k==='ligne'?(o.f==='perp'?'perpendiculaire':'parallèle'):o.k);return s.join(' ; ')||'figure vide'}
+ function serialiser(){const n=id=>{const p=pt(id);return p?p.n:'?'},r=v=>Math.round(v*10)/10;
+  return P.map(p=>`${p.n}(${r(p.x)};${r(p.y)})`).join(' ')+' | '+O.map(o=>o.k==='cercle'?`C ${n(o.c)} ${r(o.r)}`:o.k==='ligne'?`${o.f==='perp'?'⊥':'∥'} ${n(o.p)}`:`${o.k} ${n(o.a)}${n(o.b)}`).join(' ; ')}
+ $('geoB').onclick=()=>{$('geo').hidden=!$('geo').hidden;$('geoB').textContent=$('geo').hidden?"📐 Ouvrir l'espace de construction":"Fermer l'espace de construction";if(!$('geo').hidden)dessiner()};
+ $('geoOk').onclick=()=>{if(!S||S.fini||!q)return;const manque=verifier(q.r),ok=!manque.length,fig=serialiser();
+  repondre(resume(),false,null,ok?['juste','']:['faux','geometrie'],fig);
+  if(!ok&&!S.fini&&S.ctx!=='test')$('fb').insertAdjacentHTML('afterbegin',`<p class="ko">Il manque : ${E(manque.join(', '))}.</p>`)};
+ return{preparer(nq){q=nq;const geom=nq.rub==='Géométrie',cons=nq.kind==='construction';
+  P=[];O=[];H=[];nom=0;clics=[];mesure='';outil='seg';document.querySelectorAll('#geoOut [data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='seg'));
+  $('geoB').hidden=!geom||cons;$('geo').hidden=!cons;$('geoV').hidden=!cons;$('geoB').textContent="📐 Ouvrir l'espace de construction";if(cons)requestAnimationFrame(dessiner)}}
+})();
+
+/* ---- calculs de bilan ---- */
+const med=a=>{if(!a.length)return 0;a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const grp=(l,f)=>{const m=new Map();l.forEach(x=>{const k=f(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)});return m};
+const prem=l=>l.filter(t=>+t.numero_essai===1),taux=l=>l.length?l.filter(t=>t.resultat==='juste').length/l.length:null,pc=v=>v===null?'–':Math.round(100*v)+' %';
+const types=l=>[...grp(l.filter(t=>t.type_erreur),t=>t.type_erreur)].map(([k,v])=>[k,v.length,new Set(v.map(t=>t.code_eleve)).size]).sort((a,b)=>b[1]-a[1]);
+const kpi=a=>`<div class="k">${a.map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join('')}</div>`;
+const barres=(l,max)=>{const m=l.length?l[0][1]:1;return l.slice(0,max).map(x=>`<div class="b"><span>${E(lib(x[0]))}</span><i style="width:${100*x[1]/m}%"></i><b>${x[1]}</b></div>`).join('')||'<p>Aucune erreur enregistrée.</p>'};
+const parComp=l=>[...grp(l,t=>[t.classe,t.chapitre,t.competence].join('|'))].map(([k,v])=>[...k.split('|'),prem(v).length,taux(prem(v)),med(v.map(t=>+t.temps_reponse_s||0)),types(v)]).sort((a,b)=>(a[4]===null?2:a[4])-(b[4]===null?2:b[4]));
+/* ---- bilan élève ---- */
+function bilan(){const l=mes(),v=$('v-bilan');if(!l.length){v.innerHTML=`<h2>${moi.code?'Pas encore de réponse':'Écris ton code élève'}</h2><p>${moi.code?'Fais un chapitre : ton bilan apparaîtra ici.':'Ton bilan apparaîtra ici après ton premier exercice.'}</p><button class="p" id="bG">Aller aux exercices</button>`;$('bG').onclick=()=>voir('exos');return}
+ const f=l.filter(t=>t.resultat==='faux').slice(-30).reverse();
+ v.innerHTML=`<h2>Bilan de ${E(moi.code)}</h2>${kpi([[l.length,'réponses données'],[pc(taux(prem(l))),'justes au premier essai'],[Math.round(med(l.map(t=>+t.temps_reponse_s)))+' s','temps de réponse médian']])}<div class="r"><button class="p" id="bD">Fichier pour le professeur</button></div><h3>Mes erreurs les plus fréquentes</h3>${barres(types(l),8)}
+ <h3>Ce que je dois revoir en premier</h3><div class="scroll"><table><tr><th>Compétence</th><th class="n">Réussite</th><th class="n">Temps médian</th></tr>${parComp(l).filter(r=>r[4]!==1).slice(0,10).map(r=>`<tr><td><b>${E(r[2])}</b><br><span class="d">${E(r[0])}, ${E(r[1])}</span></td><td class="n">${pc(r[4])}</td><td class="n">${Math.round(r[5])} s</td></tr>`).join('')}</table></div>
+ <h3>Mes dernières erreurs</h3>${f.length?`<div class="scroll"><table><tr><th>Question</th><th>Ma réponse</th><th>Erreur repérée</th></tr>${f.map(t=>`<tr><td>${E(QI[t.code_exercice]?QI[t.code_exercice].en:t.enonce||t.code_exercice)}</td><td class="ko">${E(t.reponse_donnee||'Je ne sais pas')}</td><td>${t.type_erreur?E(lib(t.type_erreur)):'–'}</td></tr>`).join('')}</table></div>`:'<p>Aucune erreur.</p>'}`;
+ $('bD').onclick=envoyer}
+/* ---- fichiers ---- */
+const csv=l=>'\ufeff'+[COL.join(';'),...l.map(t=>COL.map(k=>{const s=String(t[k]==null?'':t[k]);return/[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';'))].join('\r\n');
+const CA=window.claude&&window.claude.use?window.claude:null;let dl=null;if(CA)CA.use('downloads').then(d=>dl=d).catch(()=>{});
+async function sauver(nom,blob,texte){if(!CA){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);return true}
+ if(dl)try{await dl.save({filename:nom,data:blob});return true}catch(e){}
+ if(texte){$('copT').value=texte;$('copie').hidden=false;$('copie').scrollIntoView()}else $('pM').textContent="Le téléchargement n'a pas abouti.";return false}
+const jour=()=>date().slice(0,10);
+const envoyer=()=>{const x=csv(mes());sauver(`reponses_${moi.code}_${jour()}.csv`,new Blob([x],{type:'text/csv;charset=utf-8'}),x)};
+$('copB').onclick=()=>{$('copT').select();const ok=()=>$('copB').textContent='Copié';if(navigator.clipboard)navigator.clipboard.writeText($('copT').value).then(ok,()=>{if(document.execCommand('copy'))ok()});else if(document.execCommand('copy'))ok()};
+function lireCsv(s){s=s.replace(/^\ufeff/,'');const n=s.split(/\r?\n/)[0],sep=(n.match(/;/g)||[]).length>=(n.match(/,/g)||[]).length?((n.match(/\t/g)||[]).length>3?'\t':';'):',';const R=[];let r=[],x='',g=false;
+ for(let i=0;i<s.length;i++){const h=s[i];if(g){if(h==='"'){if(s[i+1]==='"'){x+='"';i++}else g=false}else x+=h}else if(h==='"')g=true;else if(h===sep){r.push(x);x=''}else if(h==='\n'){r.push(x.replace(/\r$/,''));R.push(r);r=[];x=''}else x+=h}
+ if(x||r.length){r.push(x.replace(/\r$/,''));R.push(r)}const H=(R.shift()||[]).map(h=>h.trim());if(!['id_trace','code_eleve','code_exercice','resultat'].every(k=>H.includes(k)))return null;
+ return R.filter(a=>a.length>3).map(a=>{const o={};COL.forEach(k=>{const i=H.indexOf(k);o[k]=i<0||a[i]==null?'':a[i]});o.numero_essai=+o.numero_essai||1;o.indices_vus=+o.indices_vus||0;o.temps_reponse_s=+String(o.temps_reponse_s).replace(',','.')||0;const q=QI[o.code_exercice];if(q){o.classe=o.classe||CL[q.ch.cl];o.chapitre=o.chapitre||q.ch.t;o.competence=o.competence||q.comp;o.enonce=o.enonce||q.en;o.bonne_reponse=o.bonne_reponse||q.r;o.niveau=o.niveau||q.niv;o.rubrique=o.rubrique||q.rub}return o})}
+function ajouter(txts){const vus=new Set([...T,...IMP].map(t=>t.id_trace));let n=0,d=0,bad=0;txts.forEach(s=>{const l=lireCsv(s);if(!l){bad++;return}l.forEach(o=>{if(vus.has(o.id_trace))d++;else{vus.add(o.id_trace);IMP.push(o);n++}})});demo=null;
+ garder('import',IMP.map(arr));prof();$('pM').textContent=`${n} réponse${n>1?'s':''} ajoutée${n>1?'s':''}`+(d?`, ${d} déjà présente${d>1?'s':''}`:'')+(bad?`. ${bad} fichier${bad>1?'s':''} non reconnu${bad>1?'s':''} : utilisez les fichiers créés par ce site.`:'.')}
+$('bImp').onclick=()=>$('imp').click();$('imp').onchange=async()=>{const f=[...$('imp').files];const t=[];for(const x of f)t.push(await new Promise(r=>{const l=new FileReader();l.onload=()=>r(l.result);l.onerror=()=>r('');l.readAsText(x)}));$('imp').value='';ajouter(t)};
+$('bCol').onclick=()=>{$('col').hidden=!$('col').hidden};$('colB').onclick=()=>{ajouter([$('colT').value]);$('colT').value='';$('col').hidden=true};
+/* petit fichier Excel, sans bibliothèque : fonctionne hors ligne */
+const crcT=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+function zip(fs){const e=new TextEncoder(),P=[],D=[];let o=0;const w=(...a)=>{const b=[];a.forEach(([v,n])=>{for(let i=0;i<n;i++)b.push(v>>>(8*i)&255)});return new Uint8Array(b)};
+ fs.forEach(([n,s])=>{const N=e.encode(n),B=e.encode(s);let c=~0;for(const x of B)c=crcT[(c^x)&255]^(c>>>8);c=~c>>>0;const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5A21,2],[c,4],[B.length,4],[B.length,4],[N.length,2],[0,2]];
+  P.push(w([0x04034b50,4],...h),N,B);D.push(w([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[o,4]),N);o+=30+N.length+B.length});
+ const t=D.reduce((a,x)=>a+x.length,0);return new Blob([...P,...D,w([0x06054b50,4],[0,2],[0,2],[fs.length,2],[fs.length,2],[t,4],[o,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function excel(F){const X=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),L=n=>n<26?String.fromCharCode(65+n):L(Math.floor(n/26)-1)+L(n%26),ns='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const cel=(v,r,j)=>{const a=L(j)+(r+1);if(v===null||v===undefined||v==='')return'';if(typeof v==='object')return`<c r="${a}" s="2"><v>${v.p}</v></c>`;return typeof v==='number'?`<c r="${a}"><v>${v}</v></c>`:`<c r="${a}" t="inlineStr"${r?' s="3"':' s="1"'}><is><t xml:space="preserve">${X(v)}</t></is></c>`};
+ const f=F.map(([,rows],i)=>[`xl/worksheets/sheet${i+1}.xml`,`${H}<worksheet ${ns}><sheetViews><sheetView workbookViewId="0"${i?'':' tabSelected="1"'}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${rows[0].map((h,j)=>{const m=Math.min(55,Math.max(...rows.slice(0,200).map(r=>r[j]==null?0:typeof r[j]==='object'?5:String(r[j]).length))+3);return`<col min="${j+1}" max="${j+1}" width="${m}" customWidth="1"/>`}).join('')}</cols><sheetData>${rows.map((r,n)=>`<row r="${n+1}">${r.map((v,j)=>cel(v,n,j)).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${L(rows[0].length-1)}${rows.length}"/></worksheet>`]);
+ return zip([['[Content_Types].xml',`${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${F.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+ ['_rels/.rels',`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',`${H}<workbook ${ns} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${F.map(([n],i)=>`<sheet name="${X(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+ ['xl/_rels/workbook.xml.rels',`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${F.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId99" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',`${H}<styleSheet ${ns}><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1D2F86"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="4"><xf fontId="0"/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf fontId="0" numFmtId="9" applyNumberFormat="1"/><xf fontId="0" numFmtId="49" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],...f])}
+/* ---- professeur ---- */
+$('fcl').innerHTML='<option value="">Toutes</option>'+Object.values(CL).map(x=>`<option>${x}</option>`).join('');$('fcl').onchange=()=>prof();
+const eleves=l=>[...grp(l,t=>t.code_eleve)].map(([k,v])=>{const y=types(v);return{k,cl:[...new Set(v.map(t=>t.classe))].join(', '),n:v.length,t:taux(prem(v)),m:med(v.map(t=>+t.temps_reponse_s||0)),nsp:v.filter(t=>t.je_ne_sais_pas==='oui').length,ref:new Set(v.filter(t=>t.reformulation_vue==='oui').map(t=>t.code_exercice)).size,y,d:v.reduce((a,t)=>t.date_heure>a?t.date_heure:a,'')}}).sort((a,b)=>(a.t===null?2:a.t)-(b.t===null?2:b.t));
+const malCompris=l=>[...grp(l.filter(t=>t.reformulation_vue==='oui'),t=>t.code_exercice)].map(([k,v])=>{const e=new Set(v.map(t=>t.code_eleve)),tous=new Set(l.filter(t=>t.code_exercice===k).map(t=>t.code_eleve));return[k,e.size,tous.size]}).sort((a,b)=>b[1]-a[1]);
+const nonPrev=l=>[...grp(l.filter(t=>t.type_erreur==='non_prevue'),t=>t.code_exercice+'|'+t.reponse_donnee)].map(([k,v])=>{const [x,a]=[k.slice(0,k.indexOf('|')),k.slice(k.indexOf('|')+1)];return[x,a,new Set(v.map(t=>t.code_eleve)).size,v.length]}).sort((a,b)=>b[2]-a[2]);
+function prof(){const tout=demo||[...T,...IMP],f=$('fcl').value,l=tout.filter(t=>!f||t.classe===f),z=$('pC');$('pM').textContent='';
+ if(!l.length){z.innerHTML=`<h3>${tout.length?'Aucune réponse pour cette classe':'Aucune réponse pour le moment'}</h3><p>${tout.length?'Choisissez une autre classe.':"Ajoutez les fichiers des élèves, ou regardez l'exemple pour voir à quoi ressemble le bilan."}</p>`;return}
+ const el=eleves(l),np=nonPrev(l);
+ z.innerHTML=(demo?'<p class="ko">Exemple avec des élèves inventés. Rien n\'est enregistré.</p>':'')+kpi([[el.length,'élèves'],[l.length,'réponses'],[pc(taux(prem(l))),'justes au premier essai'],[Math.round(med(l.map(t=>+t.temps_reponse_s||0)))+' s','temps de réponse médian']])+`<div class="r"><button class="p" id="pX">Bilan Excel</button><button id="pV">Toutes les réponses (CSV)</button></div>
+ <h3>Erreurs les plus fréquentes</h3>${barres(types(l),10)}
+ <h3>Élèves, du plus en difficulté au plus à l'aise</h3><div class="scroll"><table><tr><th>Élève</th><th>Classe</th><th class="n">Réponses</th><th class="n">Réussite</th><th class="n">Temps médian</th><th>Erreur principale</th></tr>${el.map(e=>`<tr><td><b>${E(e.k)}</b></td><td>${E(e.cl)}</td><td class="n">${e.n}</td><td class="n">${pc(e.t)}</td><td class="n">${Math.round(e.m)} s</td><td>${e.y.length?E(lib(e.y[0][0]))+' ('+e.y[0][1]+')':'–'}</td></tr>`).join('')}</table></div>
+ <h3>Compétences à reprendre en classe</h3><div class="scroll"><table><tr><th>Compétence</th><th class="n">Réussite</th><th>Erreur principale</th></tr>${parComp(l).slice(0,12).map(r=>`<tr><td><b>${E(r[2])}</b><br><span class="d">${E(r[0])}, ${E(r[1])}</span></td><td class="n">${pc(r[4])}</td><td>${r[6].length?E(lib(r[6][0][0])):'–'}</td></tr>`).join('')}</table></div>
+ <h3>Questions mal comprises</h3><p class="d">Élèves qui ont demandé une reformulation. Une question souvent demandée est à réécrire.</p>${(mc=>mc.length?`<div class="scroll"><table><tr><th>Question</th><th class="n">Élèves qui ont demandé</th><th class="n">Sur</th></tr>${mc.slice(0,15).map(r=>`<tr><td>${E(QI[r[0]]?QI[r[0]].en:r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')}</table></div>`:'<p>Aucune pour le moment.</p>')(malCompris(l))}
+ <h3>Réponses fausses non prévues</h3>${np.length?`<div class="scroll"><table><tr><th>Question</th><th>Réponse donnée</th><th class="n">Élèves</th></tr>${np.slice(0,15).map(r=>`<tr><td>${E(QI[r[0]]?QI[r[0]].en:r[0])}</td><td class="ko">${E(r[1])}</td><td class="n">${r[2]}</td></tr>`).join('')}</table></div>`:'<p>Aucune pour le moment.</p>'}
+ ${demo?'<p><button id="pF">Fermer l\'exemple</button></p>':`<h3>Effacer les données de cet appareil</h3><p>Téléchargez d'abord toutes les réponses. L'effacement est définitif.</p><div class="r"><label for="eff">Écrivez EFFACER</label><input id="eff" autocomplete="off" style="width:140px"><button id="effB" disabled>Tout effacer</button></div>`}`;
+ const pre=(demo?'exemple_':'')+(f?f.replace(' ','')+'_':'');
+ $('pV').onclick=()=>{const x=csv(l);sauver(`toutes_les_reponses_${pre}${jour()}.csv`,new Blob([x],{type:'text/csv;charset=utf-8'}),x)};
+ $('pX').onclick=()=>sauver(`bilan_erreurs_${pre}${jour()}.xlsx`,classeur(l));
+ if(demo)$('pF').onclick=()=>{demo=null;prof()};else{$('eff').oninput=()=>$('effB').disabled=$('eff').value.trim()!=='EFFACER';$('effB').onclick=()=>{T=[];IMP=[];VU={};garder('traces',T);garder('import',IMP);garder('corr',VU);prof()}}}
+const P=v=>v===null?'':{p:Math.round(v*1000)/1000};
+function classeur(l){const tq=x=>QI[x]||{en:'',r:''};return excel([
+ ['Bilan par élève',[['Élève','Classe','Réponses','Réussite au 1er essai','Temps médian (s)','« Je ne sais pas »','Questions reformulées','Erreur principale','Nombre','2e erreur','Nombre ','Dernière réponse'],...eleves(l).map(e=>[e.k,e.cl,e.n,P(e.t),e.m,e.nsp,e.ref,e.y[0]?lib(e.y[0][0]):'',e.y[0]?e.y[0][1]:'',e.y[1]?lib(e.y[1][0]):'',e.y[1]?e.y[1][1]:'',e.d])]],
+ ['Erreurs par type',[['Code','Type d’erreur','Nombre','Élèves concernés'],...types(l).map(r=>[r[0],lib(r[0]),r[1],r[2]])]],
+ ['Par compétence',[['Classe','Chapitre','Compétence','1ers essais','Réussite au 1er essai','Temps médian (s)','Erreur principale'],...parComp(l).map(r=>[r[0],r[1],r[2],r[3],P(r[4]),r[5],r[6][0]?lib(r[6][0][0]):''])]],
+ ['Erreurs détaillées',[['Élève','Classe','Exercice','Rubrique','Question','Réponse donnée','Bonne réponse','Type d’erreur','Essai','Temps (s)','Contexte','Date'],...l.filter(t=>t.resultat==='faux').map(t=>[t.code_eleve,t.classe,t.code_exercice,t.rubrique||(QI[t.code_exercice]||{}).rub||'',tq(t.code_exercice).en||t.enonce,t.reponse_donnee||'Je ne sais pas',tq(t.code_exercice).r||t.bonne_reponse,t.type_erreur?lib(t.type_erreur):'',+t.numero_essai,+t.temps_reponse_s,t.contexte,t.date_heure])]],
+ ['Mal comprises',[['Exercice','Question','Élèves qui ont demandé la reformulation','Élèves qui ont vu la question','Reformulation proposée'],...malCompris(l).map(r=>[r[0],tq(r[0]).en,r[1],r[2],REF[r[0]]||''])]],
+ ['Non prévues',[['Exercice','Question','Bonne réponse','Réponse donnée','Élèves','Fois','Type choisi par le professeur'],...nonPrev(l).map(r=>[r[0],tq(r[0]).en,tq(r[0]).r,r[1],r[2],r[3],''])]],
+ ['Toutes les réponses',[COL,...l.map(arr)]]])}
+$('bDemo').onclick=()=>{demo=[];let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;Object.keys(CL).forEach((k,a)=>{for(let e=0;e<6;e++){const code='X'+(a+1)+'0'+(e+1),niv=.35+.5*R(),fav=R();CH.filter(x=>x.cl===k).forEach(x=>x.q.forEach((q,i)=>{if(R()<.2||q.kind==='construction'||!q.er.length)return;for(let n=1;n<4;n++){const ok=R()<niv+.12*(n-1),nsp=!ok&&R()<.1;const w=q.er[Math.floor((R()<.7?fav:R())*q.er.length)],au=!ok&&!nsp&&q.kind==='nombre'&&R()<.15,rep=ok?q.rs[0]:nsp?'':au?String(Math.round(val(q.rs[0]))+(i%2?1:-1)*(1+Math.floor(R()*2))):w[0],j=ok||nsp?['','']:juger(q,rep);const bon=ok||(!nsp&&j[0]==='juste');demo.push({id_trace:'X'+demo.length,code_eleve:code,code_exercice:q.code,reponse_donnee:rep,resultat:bon?'juste':'faux',type_erreur:bon||nsp?'':j[1],numero_essai:n,indices_vus:n>1?1:0,correction_ouverte:'non',temps_reponse_s:Math.round(8+30*R()*q.niv),je_ne_sais_pas:nsp?'oui':'non',date_heure:'2027-02-1'+(1+x.n%8)+' 16:'+(10+i)+':0'+n,contexte:'chapitre',classe:CL[k],chapitre:x.t,competence:q.comp,niveau:q.niv,rubrique:q.rub,enonce:q.en,bonne_reponse:q.r,figure:''});if(bon)break}}))}});prof()};
+lire('moi',null);if(!memo)avis("Cet appareil ne garde pas les réponses après la fermeture. Téléchargez le fichier à la fin de la séance.");
+voir('exos');
+}</script></body></html>
