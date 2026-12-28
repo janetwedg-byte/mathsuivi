@@ -669,13 +669,41 @@
         .replace(/−/g, "-");
     }
 
+    // L'élève recopie parfois les mots de l'énoncé autour des pointillés
+    // (« une seule droite » au lieu de « une seule ») : on les retire.
+    function retirerMotsEnonce(question, saisie) {
+      let enonce = question.enonce || "";
+      let i = enonce.indexOf("…");
+      if (i < 0) {
+        return saisie;
+      }
+      let avant = enonce.slice(0, i);
+      avant = avant.slice(Math.max(avant.lastIndexOf(":"), avant.lastIndexOf("«"), avant.lastIndexOf(",")) + 1);
+      let apres = enonce.slice(i + 1).split(/[»,.;?!]/)[0];
+      let premierMotApres = apres.trim().split(/\s+/)[0] || "";
+      let x = saisie;
+      let a = nettoyer(avant);
+      if (a !== "" && x.startsWith(a) && x.length > a.length) {
+        x = x.slice(a.length);
+      }
+      for (let mot of [nettoyer(apres), nettoyer(premierMotApres)]) {
+        if (mot !== "" && x.endsWith(mot) && x.length > mot.length) {
+          x = x.slice(0, x.length - mot.length);
+          break;
+        }
+      }
+      return x;
+    }
+
     function estJuste(question, saisie) {
-      return question.reponses.map(nettoyer).includes(saisie);
+      let bonnes = question.reponses.map(nettoyer);
+      return bonnes.includes(saisie) || bonnes.includes(retirerMotsEnonce(question, saisie));
     }
 
     function chercherErreur(question, saisie) {
+      let autre = retirerMotsEnonce(question, saisie);
       for (let e of (question.erreurs || [])) {
-        if (nettoyer(e.reponse) === saisie) {
+        if (nettoyer(e.reponse) === saisie || nettoyer(e.reponse) === autre) {
           return e;
         }
       }

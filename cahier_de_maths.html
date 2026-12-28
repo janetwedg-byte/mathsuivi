@@ -931,9 +931,17 @@ const net=s=>String(s).replace(/[\s\u00a0\u202f]/g,'').replace(/[−–]/g,'-').
 const mot=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s'’«»".!?]/g,'');
 const val=s=>{const m=net(s).replace(/,/g,'.').match(/^(-?\d+(?:\.\d+)?|-?\.\d+)(?:\/(-?\d+(?:\.\d+)?))?$/);if(!m)return null;const v=m[2]?+m[1]/+m[2]:+m[1];return isFinite(v)?v:null};
 const eg=(a,b)=>{if(net(a)===net(b))return true;const x=val(a),y=val(b);return x!==null&&y!==null&&Math.abs(x-y)<1e-9};
+/* L'élève recopie parfois les mots de l'énoncé autour des pointillés (« une seule droite », « est inclus dans ») :
+   on les retire avant de comparer. */
+function autourPointilles(q,a){const en=q.en,i=en.indexOf('…');if(i<0)return a;
+ let av=en.slice(0,i),ap=en.slice(i+1);av=av.slice(Math.max(av.lastIndexOf(':'),av.lastIndexOf('«'),av.lastIndexOf(','))+1);ap=ap.split(/[»,.;?!]/)[0];
+ let x=mot(a);const A=mot(av),B=mot(ap),B1=mot(ap.trim().split(/\s+/)[0]||'');
+ if(A&&x.startsWith(A)&&x.length>A.length)x=x.slice(A.length);
+ for(const s of [B,B1])if(s&&x.endsWith(s)&&x.length>s.length){x=x.slice(0,-s.length);break}
+ return x}
 function juger(q,a){
  if(q.kind==='qcm'){if(net(a)===net(q.r))return['juste',''];const s=q.er.find(e=>net(e[0])===net(a));return['faux',s?s[1]:'non_prevue']}
- if(q.kind==='texte'){if(q.rs.some(r=>mot(r)===mot(a)))return['juste',''];const s=q.er.find(e=>mot(e[0])===mot(a));return['faux',s?s[1]:'non_prevue']}
+ if(q.kind==='texte'){const x=autourPointilles(q,a);if(q.rs.some(r=>mot(r)===mot(a)||mot(r)===x))return['juste',''];const s=q.er.find(e=>mot(e[0])===mot(a)||mot(e[0])===x);return['faux',s?s[1]:'non_prevue']}
  if(q.rs.some(r=>net(r)===net(a)))return['juste',''];const s=q.er.find(e=>net(e[0])===net(a));if(s)return['faux',s[1]];
  if(q.rs.some(r=>eg(a,r)))return['juste',''];const v=q.er.find(e=>eg(e[0],a));return['faux',v?v[1]:'non_prevue']}
 /* ---- navigation ---- */
