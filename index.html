@@ -3,77 +3,820 @@
 <head>
   <meta charset="utf-8">
   <title>MathSuivi</title>
-<style>
-  body {
-    font-family: Arial, sans serif;
-    background-color: #faf7f0;
-    background-image: linear-gradient(rgba(250, 247, 240, 0.78), rgba(250, 247, 240, 0.78)), url("Assitant_image.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    color: #3a3344;
-    max-width: 800px;
-    margin: auto;
-    padding: 20px;
-  }
-  h1 {
-    color: #000000;
-  }
-  P {
-    color: #4f475c;
-  }
-  button {
-    background-color: #8a7bab;
-    color: #fffdf7;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 18px;
-    font-size: 16px;
-    cursor: pointer;
-  }
-  button:hover {
-    background-color: #74679a;
-  }
-  .carte {
-    background-color: rgba(255, 253, 247, 0.92);
-    border-radius: 12px;
-    padding-top: 20px;
-    margin-top: 24px;
-  }
-  input {
-    padding: 10px;
-    font-size: 16px;
-    border: 1px solid #b9aed0;
-    border-radius: 8px solid
-  }
-</style>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #faf7f0;
+      background-image: linear-gradient(rgba(250, 247, 240, 0.78), rgba(250, 247, 240, 0.78)), url("Assitant_image.jpeg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3a3344;
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    h1 {
+      color: #000000;
+    }
+    p {
+      color: #4f475c;
+    }
+    button {
+      background-color: #8a7bab;
+      color: #fffdf7;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 2px 0;
+    }
+    button:hover {
+      background-color: #74679a;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .secondaire {
+      background-color: transparent;
+      color: #5e4f7e;
+      border: 1px solid #8a7bab;
+    }
+    .secondaire:hover {
+      background-color: #efeaf6;
+    }
+    .carte {
+      background-color: rgba(255, 253, 247, 0.92);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 24px;
+    }
+    .actif {
+      background-color: #5e4f7e;
+      outline: 3px solid #c9bfdc;
+    }
+    .chiffre {
+      font-size: 28px;
+      font-weight: bold;
+      color: #5e4f7e;
+    }
+    .diagnostic {
+      background-color: #efeaf6;
+      border-left: 5px solid #8a7bab;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .diagnostic p {
+      margin: 6px 0;
+    }
+    .alerte {
+      background-color: #fbeee6;
+      border-left: 5px solid #c0723f;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .aide {
+      font-style: italic;
+      color: #6b6478;
+      margin-top: -6px;
+    }
+    .enonce {
+      font-size: 20px;
+      font-weight: bold;
+      color: #3a3344;
+    }
+    .reformulation {
+      display: none;
+      background-color: #f3eefc;
+      border-left: 5px solid #8a7bab;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 8px 0 12px;
+      font-size: 17px;
+    }
+    .reformulation p {
+      margin: 4px 0;
+    }
+    .reformulation ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 15px;
+    }
+    input, select {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #b9aed0;
+      border-radius: 8px;
+    }
+  </style>
 </head>
 <body>
   <h1>MathSuivi</h1>
   <p>Suivi individuel en mathématiques : 6e, 3e, terminale.</p>
-  <button>Espace élève</button>
-  <button>Espace enseignant</button>
-  <button>Espace administration</button>
-  <div class="carte">
-    <h2> Exercice - 3e</h2>
-    <p>Résous l'équation : <strong>3x - 5 = 16</strong></p>
-    <input id="reponse" placeholder="Ta réponse">
-    <button onclick="verifier()"> Vérifier</button>
-    <p id="message"></p>
+  <button id="btn-eleve" onclick="afficherEspace('eleve')">Espace élève</button>
+  <button id="btn-enseignant" onclick="afficherEspace('enseignant')">Espace enseignant</button>
+  <button id="btn-admin" onclick="afficherEspace('admin')">Espace administration</button>
+
+  <div id="eleve" class="carte espace">
+    <label for="classe">Ma classe :</label>
+    <select id="classe" onchange="changerClasse()"></select>
+
+    <!-- 1. Test diagnostique -->
+    <div id="blocTest">
+      <h2>🧭 Test de niveau</h2>
+      <div id="testAccueil">
+        <p>Avant de travailler par chapitre, réponds à quelques questions. Elles servent à repérer ce que tu maîtrises déjà et ce qu'il faut revoir. Ce n'est pas une note !</p>
+        <p>Une seule réponse par question, sans indice. Si tu ne sais pas, clique sur « Je ne sais pas » : c'est mieux que de répondre au hasard.</p>
+        <button onclick="commencerTest()">Commencer le test</button>
+      </div>
+      <div id="testQuestion">
+        <p id="testProgression"></p>
+        <p id="testEnonce" class="enonce"></p>
+        <button class="secondaire" id="testBoutonComprendre" onclick="expliquerQuestion('test')">🤔 Je ne comprends pas la question</button>
+        <div id="testReformulation" class="reformulation"></div>
+        <input id="testReponse" placeholder="Ta réponse">
+        <button onclick="validerQuestion()">Valider</button>
+        <button class="secondaire" onclick="jeNeSaisPas()">Je ne sais pas</button>
+        <p id="testMessage"></p>
+      </div>
+    </div>
+
+    <!-- 2. Résultat du diagnostic -->
+    <div id="blocResultat"></div>
+
+    <!-- 3. Travail par chapitre -->
+    <div id="blocChapitres">
+      <p>
+        <button class="secondaire" id="boutonVoirDiagnostic" onclick="voirDiagnostic()">📋 Mon diagnostic</button>
+        <button class="secondaire" id="boutonRefaireTest" onclick="refaireTest()">🔄 Refaire le test</button>
+      </p>
+      <label for="chapitre">Chapitre :</label>
+      <select id="chapitre" onchange="changerChapitre()"></select>
+
+      <h2 id="titre"></h2>
+      <p id="enonce" class="enonce"></p>
+      <p id="aide" class="aide"></p>
+      <button class="secondaire" id="boutonComprendre" onclick="expliquerQuestion('exercice')">🤔 Je ne comprends pas la question</button>
+      <div id="reformulation" class="reformulation"></div>
+      <input id="reponse" placeholder="Ta réponse">
+      <button id="boutonVerifier" onclick="verifier()">Vérifier</button>
+      <button id="boutonIndice" onclick="indice()">Un indice</button>
+      <button id="boutonCorrection" onclick="correction()" disabled>Voir la correction</button>
+      <p id="message"></p>
+      <div id="zoneDiagnostic"></div>
+      <p id="zoneIndice"></p>
+      <p id="essais">Essais : 0</p>
+      <button id="boutonSuivant" onclick="exerciceSuivant()">Exercice suivant</button>
+    </div>
   </div>
+
+  <div id="enseignant" class="carte espace">
+    <h2>Espace enseignant</h2>
+    <p>Réglez le nombre d'essais avant que l'élève puisse voir la correction.</p>
+    <label for="nbEssais">Essais avant la correction :</label>
+    <select id="nbEssais" onchange="changerEssais()">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3" selected>3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+    </select>
+    <p id="infoEssais"></p>
+  </div>
+
+  <div id="admin" class="carte espace">
+    <h2>Espace administration</h2>
+    <h3>Tests diagnostiques passés sur cet appareil</h3>
+    <ul id="listeDiagnostics"></ul>
+    <h3>Utilisation pendant cette séance</h3>
+    <p>Réponses envoyées : <span id="statReponses" class="chiffre">0</span></p>
+    <p>Bonnes réponses : <span id="statBonnes" class="chiffre">0</span></p>
+    <p>Indices demandés : <span id="statIndices" class="chiffre">0</span></p>
+    <p>Corrections ouvertes : <span id="statCorrections" class="chiffre">0</span></p>
+    <h3>Erreurs repérées</h3>
+    <ul id="listeErreurs"></ul>
+    <p><em>Les résultats des tests restent dans ce navigateur ; les compteurs de séance s'effacent quand on recharge la page. Le vrai suivi, élève par élève, viendra avec la base de données.</em></p>
+  </div>
+
+  <script src="programme.js"></script>
   <script>
+    // Si programme.js est une ancienne version sans tests, le site continue de marcher.
+    const TESTS = (typeof testsDiagnostiques !== "undefined") ? testsDiagnostiques : {};
+
+    // ===================== Réglages =====================
+    let MAX_ESSAIS = 3;
+    const TEMPS_RAPIDE = 4000;     // moins de 4 secondes = réponse très rapide
+    const SEUIL_HASARD = 0.5;      // la moitié des réponses ou plus semblent dues au hasard
+    const SEUIL_REUSSITE = 0.5;    // moins de la moitié de bonnes réponses
+
+    let stats = {
+      reponses: 0,
+      bonnes: 0,
+      indices: 0,
+      corrections: 0,
+      erreurs: {}
+    };
+
+    // ===================== Mémoire du navigateur =====================
+    // Le résultat du test est gardé dans le navigateur pour ne pas
+    // redemander le test à chaque visite. Si le navigateur refuse,
+    // on garde le résultat seulement le temps de la visite.
+    let memoireSecours = {};
+
+    function lireResultat(classe) {
+      try {
+        let texte = localStorage.getItem("mathsuivi-diagnostic-" + classe);
+        return texte ? JSON.parse(texte) : null;
+      } catch (e) {
+        return memoireSecours[classe] || null;
+      }
+    }
+
+    function enregistrerResultat(classe, resultat) {
+      memoireSecours[classe] = resultat;
+      try {
+        localStorage.setItem("mathsuivi-diagnostic-" + classe, JSON.stringify(resultat));
+      } catch (e) {}
+    }
+
+    function effacerResultat(classe) {
+      delete memoireSecours[classe];
+      try {
+        localStorage.removeItem("mathsuivi-diagnostic-" + classe);
+      } catch (e) {}
+    }
+
+    // ===================== Espaces =====================
+    function afficherEspace(nom) {
+      let espaces = ["eleve", "enseignant", "admin"];
+      for (let e of espaces) {
+        document.getElementById(e).style.display = "none";
+        document.getElementById("btn-" + e).classList.remove("actif");
+      }
+      document.getElementById(nom).style.display = "block";
+      document.getElementById("btn-" + nom).classList.add("actif");
+      if (nom === "admin") {
+        majStats();
+      }
+    }
+
+    function changerEssais() {
+      MAX_ESSAIS = Number(document.getElementById("nbEssais").value);
+      document.getElementById("infoEssais").textContent = "C'est noté : la correction s'ouvrira après " + MAX_ESSAIS + " essai(s).";
+    }
+
+    function montrer(id, visible) {
+      document.getElementById(id).style.display = visible ? "block" : "none";
+    }
+
+    // ===================== Classe : test ou chapitres ? =====================
+    function remplirClasses() {
+      let listeClasses = document.getElementById("classe");
+      for (let classe in programme) {
+        let option = document.createElement("option");
+        option.value = classe;
+        option.textContent = classe;
+        listeClasses.appendChild(option);
+      }
+    }
+
+    function classeActuelle() {
+      return document.getElementById("classe").value;
+    }
+
+    function changerClasse() {
+      let classe = classeActuelle();
+      let test = TESTS[classe];
+      montrer("blocResultat", false);
+
+      if (test && test.length > 0 && !lireResultat(classe)) {
+        // Première fois : test obligatoire
+        montrer("blocTest", true);
+        montrer("testAccueil", true);
+        montrer("testQuestion", false);
+        montrer("blocChapitres", false);
+      } else {
+        ouvrirChapitres();
+      }
+    }
+
+    function ouvrirChapitres() {
+      let classe = classeActuelle();
+      let aUnTest = TESTS[classe] && TESTS[classe].length > 0;
+      montrer("blocTest", false);
+      montrer("blocResultat", false);
+      montrer("blocChapitres", true);
+      document.getElementById("boutonVoirDiagnostic").style.display = aUnTest ? "inline-block" : "none";
+      document.getElementById("boutonRefaireTest").style.display = aUnTest ? "inline-block" : "none";
+
+      let listeChapitres = document.getElementById("chapitre");
+      listeChapitres.innerHTML = "";
+      let premierAvecExercices = null;
+      for (let nom in programme[classe]) {
+        let nombre = programme[classe][nom].length;
+        let option = document.createElement("option");
+        option.value = nom;
+        if (nombre > 0) {
+          option.textContent = "📘 " + nom + " (" + nombre + " exercice" + (nombre > 1 ? "s" : "") + ")";
+          if (premierAvecExercices === null) {
+            premierAvecExercices = nom;
+          }
+        } else {
+          option.textContent = "⏳ " + nom + " (bientôt)";
+        }
+        listeChapitres.appendChild(option);
+      }
+      if (premierAvecExercices !== null) {
+        listeChapitres.value = premierAvecExercices;
+      }
+      changerChapitre();
+    }
+
+    // ===================== Test diagnostique =====================
+    let questionsTest = [];
+    let numeroQuestion = 0;
+    let reponsesTest = [];
+    let debutQuestion = 0;
+
+    function commencerTest() {
+      questionsTest = TESTS[classeActuelle()];
+      numeroQuestion = 0;
+      reponsesTest = [];
+      montrer("testAccueil", false);
+      montrer("testQuestion", true);
+      afficherQuestion();
+    }
+
+    function afficherQuestion() {
+      let q = questionsTest[numeroQuestion];
+      document.getElementById("testProgression").textContent = "Question " + (numeroQuestion + 1) + " sur " + questionsTest.length + " · " + q.notion;
+      document.getElementById("testEnonce").textContent = q.enonce;
+      cacherReformulation("test");
+      document.getElementById("testReponse").value = "";
+      document.getElementById("testMessage").textContent = "";
+      document.getElementById("testReponse").focus();
+      debutQuestion = Date.now();
+    }
+
+    function validerQuestion() {
+      let saisie = nettoyer(document.getElementById("testReponse").value);
+      if (saisie === "") {
+        document.getElementById("testMessage").textContent = "Écris ta réponse, ou clique sur « Je ne sais pas ».";
+        return;
+      }
+      enregistrerReponse(saisie, false);
+    }
+
+    // ---------- « Je ne comprends pas la question » ----------
+    // Montre la question dite plus simplement (champ « reformulation »
+    // de programme.js) et explique les mots difficiles (lexique).
+    const LEXIQUE = (typeof lexique !== "undefined") ? lexique : [];
+    let questionReformulee = false;
+
+    function sansAccents(texte) {
+      return texte.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function motsDifficiles(enonce) {
+      let texte = " " + sansAccents(enonce).replace(/[^a-z0-9'-]+/g, " ") + " ";
+      return LEXIQUE.filter(function (m) {
+        let mot = sansAccents(m.mot).replace(/-/g, "\\-");
+        return new RegExp("[ ']" + mot + "s? ").test(texte);
+      });
+    }
+
+    function cacherReformulation(zone) {
+      let boite = document.getElementById(zone === "test" ? "testReformulation" : "reformulation");
+      let bouton = document.getElementById(zone === "test" ? "testBoutonComprendre" : "boutonComprendre");
+      boite.style.display = "none";
+      boite.innerHTML = "";
+      bouton.textContent = "🤔 Je ne comprends pas la question";
+      if (zone === "test") {
+        questionReformulee = false;
+      }
+    }
+
+    function expliquerQuestion(zone) {
+      let boite = document.getElementById(zone === "test" ? "testReformulation" : "reformulation");
+      let bouton = document.getElementById(zone === "test" ? "testBoutonComprendre" : "boutonComprendre");
+      let q = zone === "test" ? questionsTest[numeroQuestion] : exercice;
+      if (!q) {
+        return;
+      }
+      if (boite.style.display === "block") {
+        boite.style.display = "none";
+        bouton.textContent = "🤔 Je ne comprends pas la question";
+        return;
+      }
+      if (zone === "test") {
+        questionReformulee = true;
+      }
+      let texte = q.reformulation || "Lis la question lentement, mot par mot. Cherche ce qu'on te demande de trouver, puis écris un seul nombre ou un seul mot comme réponse.";
+      boite.innerHTML = "";
+      let p = document.createElement("p");
+      p.innerHTML = "<b>Autrement dit :</b> ";
+      p.appendChild(document.createTextNode(texte));
+      boite.appendChild(p);
+      let mots = motsDifficiles(q.enonce);
+      if (mots.length > 0) {
+        let titre = document.createElement("p");
+        titre.innerHTML = "<b>Les mots à connaître :</b>";
+        boite.appendChild(titre);
+        let liste = document.createElement("ul");
+        mots.forEach(function (m) {
+          let li = document.createElement("li");
+          let b = document.createElement("b");
+          b.textContent = m.mot;
+          li.appendChild(b);
+          li.appendChild(document.createTextNode(" : " + m.sens));
+          liste.appendChild(li);
+        });
+        boite.appendChild(liste);
+      }
+      boite.style.display = "block";
+      bouton.textContent = "Masquer l'explication";
+    }
+
+    function jeNeSaisPas() {
+      enregistrerReponse("", true);
+    }
+
+    function enregistrerReponse(saisie, neSaitPas) {
+      let q = questionsTest[numeroQuestion];
+      let duree = Date.now() - debutQuestion;
+      let resultat = {
+        notion: q.notion,
+        juste: false,
+        typeErreur: null,
+        neSaitPas: neSaitPas,
+        reformulee: questionReformulee,
+        rapide: duree < TEMPS_RAPIDE
+      };
+
+      if (!neSaitPas) {
+        if (estJuste(q, saisie)) {
+          resultat.juste = true;
+        } else {
+          let e = chercherErreur(q, saisie);
+          if (e) {
+            resultat.typeErreur = e.type;
+          }
+        }
+      }
+
+      reponsesTest.push(resultat);
+      numeroQuestion = numeroQuestion + 1;
+
+      if (numeroQuestion < questionsTest.length) {
+        afficherQuestion();
+      } else {
+        terminerTest();
+      }
+    }
+
+    function analyserTest(reponses) {
+      let total = reponses.length;
+      let justes = 0;
+      let auHasard = 0;
+      let notions = {};
+      let erreurs = {};
+
+      for (let r of reponses) {
+        if (!notions[r.notion]) {
+          notions[r.notion] = { justes: 0, total: 0 };
+        }
+        notions[r.notion].total = notions[r.notion].total + 1;
+
+        if (r.juste) {
+          justes = justes + 1;
+          notions[r.notion].justes = notions[r.notion].justes + 1;
+        } else if (r.typeErreur) {
+          erreurs[r.typeErreur] = (erreurs[r.typeErreur] || 0) + 1;
+          if (r.rapide) {
+            auHasard = auHasard + 1;
+          }
+        } else if (!r.neSaitPas) {
+          // Réponse fausse qui ne correspond à aucune erreur connue
+          auHasard = auHasard + 1;
+        }
+      }
+
+      let hasard = (auHasard / total >= SEUIL_HASARD) && (justes / total < SEUIL_REUSSITE);
+
+      return {
+        date: new Date().toLocaleDateString("fr-FR"),
+        justes: justes,
+        total: total,
+        auHasard: auHasard,
+        hasard: hasard,
+        notions: notions,
+        erreurs: erreurs
+      };
+    }
+
+    function terminerTest() {
+      let classe = classeActuelle();
+      let resultat = analyserTest(reponsesTest);
+      enregistrerResultat(classe, resultat);
+      montrer("blocTest", false);
+      afficherResultat(resultat);
+    }
+
+    function afficherResultat(resultat) {
+      let zone = document.getElementById("blocResultat");
+      zone.innerHTML = "";
+      montrer("blocChapitres", false);
+      montrer("blocResultat", true);
+
+      function ajouter(balise, texte, classe) {
+        let el = document.createElement(balise);
+        el.textContent = texte;
+        if (classe) {
+          el.className = classe;
+        }
+        zone.appendChild(el);
+        return el;
+      }
+
+      ajouter("h2", "📋 Ton diagnostic");
+      ajouter("p", "Test passé le " + resultat.date + " : " + resultat.justes + " bonne(s) réponse(s) sur " + resultat.total + ".", "enonce");
+
+      if (resultat.hasard) {
+        let alerte = ajouter("div", "", "alerte");
+        let p1 = document.createElement("p");
+        p1.innerHTML = "<strong>⚠️ Beaucoup de réponses semblent données au hasard.</strong>";
+        let p2 = document.createElement("p");
+        p2.textContent = "Tes erreurs ne ressemblent pas aux erreurs habituelles, ou tu as répondu très vite. Ce n'est pas grave : cela veut dire qu'il faut d'abord revenir aux bases, avec l'aide de ton enseignant. La prochaine fois, n'hésite pas à cliquer sur « Je ne sais pas ».";
+        alerte.appendChild(p1);
+        alerte.appendChild(p2);
+      }
+
+      ajouter("h3", "Ce que tu maîtrises et ce qu'il faut revoir");
+      let liste = ajouter("ul", "");
+      for (let nom in resultat.notions) {
+        let n = resultat.notions[nom];
+        let li = document.createElement("li");
+        li.textContent = (n.justes === n.total ? "✅ " : "❌ ") + nom + " (" + n.justes + "/" + n.total + ")";
+        liste.appendChild(li);
+      }
+
+      let types = Object.keys(resultat.erreurs);
+      if (types.length > 0) {
+        ajouter("h3", "Erreurs repérées");
+        for (let type of types) {
+          let bloc = ajouter("div", "", "diagnostic");
+          let titre = document.createElement("p");
+          titre.innerHTML = "<strong>🔍 " + typesErreurs[type].nom + "</strong>";
+          let regle = document.createElement("p");
+          regle.textContent = "📏 Règle : " + typesErreurs[type].regle;
+          let astuce = document.createElement("p");
+          astuce.textContent = "💡 Astuce : " + typesErreurs[type].astuce;
+          bloc.appendChild(titre);
+          bloc.appendChild(regle);
+          bloc.appendChild(astuce);
+        }
+      }
+
+      let bouton = document.createElement("button");
+      bouton.textContent = "Commencer le travail par chapitre";
+      bouton.style.marginTop = "16px";
+      bouton.onclick = ouvrirChapitres;
+      zone.appendChild(bouton);
+    }
+
+    function voirDiagnostic() {
+      let resultat = lireResultat(classeActuelle());
+      if (resultat) {
+        afficherResultat(resultat);
+      }
+    }
+
+    function refaireTest() {
+      effacerResultat(classeActuelle());
+      changerClasse();
+    }
+
+    // ===================== Travail par chapitre =====================
+    let exercice;
+    let numeroExercice = 0;
+    let essais = 0;
+    let numeroIndice = 0;
+
+    function changerChapitre() {
+      numeroExercice = 0;
+      afficherExercice();
+    }
+
+    function exerciceSuivant() {
+      numeroExercice = numeroExercice + 1;
+      afficherExercice();
+    }
+
+    function afficherExercice() {
+      let classe = classeActuelle();
+      let chapitre = document.getElementById("chapitre").value;
+      let liste = programme[classe][chapitre];
+
+      essais = 0;
+      numeroIndice = 0;
+      document.getElementById("reponse").value = "";
+      document.getElementById("message").textContent = "";
+      document.getElementById("zoneIndice").textContent = "";
+      document.getElementById("essais").textContent = "Essais : 0";
+      document.getElementById("boutonCorrection").disabled = true;
+      effacerDiagnostic();
+      cacherReformulation("exercice");
+
+      if (liste.length === 0) {
+        exercice = null;
+        document.getElementById("titre").textContent = classe + " – " + chapitre;
+        document.getElementById("enonce").textContent = "Les exercices de ce chapitre seront bientôt disponibles.";
+        document.getElementById("aide").textContent = "";
+        document.getElementById("reponse").disabled = true;
+        document.getElementById("boutonVerifier").disabled = true;
+        document.getElementById("boutonIndice").disabled = true;
+        document.getElementById("boutonComprendre").style.display = "none";
+        document.getElementById("boutonSuivant").style.display = "none";
+        return;
+      }
+
+      if (numeroExercice >= liste.length) {
+        numeroExercice = 0;
+      }
+      exercice = liste[numeroExercice];
+
+      document.getElementById("titre").textContent = classe + " – " + chapitre + " (exercice " + (numeroExercice + 1) + " sur " + liste.length + ")";
+      document.getElementById("enonce").textContent = exercice.enonce;
+      document.getElementById("aide").textContent = exercice.aide || "";
+      document.getElementById("reponse").disabled = false;
+      document.getElementById("boutonVerifier").disabled = false;
+      document.getElementById("boutonIndice").disabled = false;
+      document.getElementById("boutonComprendre").style.display = "inline-block";
+      document.getElementById("boutonSuivant").style.display = liste.length > 1 ? "inline-block" : "none";
+    }
+
+    // Met une réponse sous une forme standard : minuscules, sans accents,
+    // sans espaces, virgule → point, vrai signe moins → tiret.
+    function nettoyer(texte) {
+      return texte.toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s/g, "")
+        .replace(/,/g, ".")
+        .replace(/−/g, "-");
+    }
+
+    function estJuste(question, saisie) {
+      return question.reponses.map(nettoyer).includes(saisie);
+    }
+
+    function chercherErreur(question, saisie) {
+      for (let e of (question.erreurs || [])) {
+        if (nettoyer(e.reponse) === saisie) {
+          return e;
+        }
+      }
+      return null;
+    }
+
+    function afficherDiagnostic(type) {
+      let erreur = typesErreurs[type];
+      let zone = document.getElementById("zoneDiagnostic");
+      zone.innerHTML = "";
+      zone.className = "diagnostic";
+
+      let titre = document.createElement("p");
+      titre.innerHTML = "<strong>🔍 " + erreur.nom + "</strong>";
+      let regle = document.createElement("p");
+      regle.textContent = "📏 Règle : " + erreur.regle;
+      let astuce = document.createElement("p");
+      astuce.textContent = "💡 Astuce : " + erreur.astuce;
+
+      zone.appendChild(titre);
+      zone.appendChild(regle);
+      zone.appendChild(astuce);
+    }
+
+    function effacerDiagnostic() {
+      let zone = document.getElementById("zoneDiagnostic");
+      zone.innerHTML = "";
+      zone.className = "";
+    }
+
     function verifier() {
-      let saisie = document.getElementById("reponse").value;
+      let saisie = nettoyer(document.getElementById("reponse").value);
       let message = document.getElementById("message");
 
-      if (saisie.trim() === "7") {
-        message.textContent = "Bravo, c'est juste! 3x=21, donc x = 7.";
+      if (saisie === "") {
+        message.textContent = "Écris d'abord ta réponse.";
+        message.style.color = "#a33b3b";
+        return;
+      }
+
+      essais = essais + 1;
+      stats.reponses = stats.reponses + 1;
+      document.getElementById("essais").textContent = "Essais : " + essais;
+
+      if (estJuste(exercice, saisie)) {
+        stats.bonnes = stats.bonnes + 1;
+        effacerDiagnostic();
+        message.textContent = "Bravo, c'est juste ! " + exercice.correction;
         message.style.color = "#2f7a4f";
+        return;
+      }
+
+      let erreurTrouvee = chercherErreur(exercice, saisie);
+
+      if (erreurTrouvee) {
+        let type = erreurTrouvee.type;
+        stats.erreurs[type] = (stats.erreurs[type] || 0) + 1;
+        afficherDiagnostic(type);
       } else {
-        message.textContent = "Pas encore. Commence par ajouter 5 des deux côtés.";
+        effacerDiagnostic();
+      }
+
+      if (essais >= MAX_ESSAIS) {
+        message.textContent = "Pas encore. Tu peux maintenant voir la correction.";
+        message.style.color = "#a33b3b";
+        document.getElementById("boutonCorrection").disabled = false;
+      } else {
+        message.textContent = "Pas encore. Relis l'énoncé ou demande un indice.";
         message.style.color = "#a33b3b";
       }
     }
-</script>
+
+    function indice() {
+      if (numeroIndice < exercice.indices.length) {
+        document.getElementById("zoneIndice").textContent = "Indice " + (numeroIndice + 1) + " : " + exercice.indices[numeroIndice];
+        numeroIndice = numeroIndice + 1;
+        stats.indices = stats.indices + 1;
+      } else {
+        document.getElementById("zoneIndice").textContent = "Tu as vu tous les indices. Essaie encore !";
+      }
+    }
+
+    function correction() {
+      stats.corrections = stats.corrections + 1;
+      document.getElementById("message").textContent = "Correction : " + exercice.correction;
+      document.getElementById("message").style.color = "#5e4f7e";
+    }
+
+    // ===================== Administration =====================
+    function majStats() {
+      document.getElementById("statReponses").textContent = stats.reponses;
+      document.getElementById("statBonnes").textContent = stats.bonnes;
+      document.getElementById("statIndices").textContent = stats.indices;
+      document.getElementById("statCorrections").textContent = stats.corrections;
+
+      let listeD = document.getElementById("listeDiagnostics");
+      listeD.innerHTML = "";
+      for (let classe in TESTS) {
+        let r = lireResultat(classe);
+        if (r) {
+          let li = document.createElement("li");
+          li.textContent = classe + " : " + r.justes + "/" + r.total + " le " + r.date + (r.hasard ? " · ⚠️ réponses au hasard probables, retour aux bases conseillé" : "");
+          listeD.appendChild(li);
+        }
+      }
+      if (listeD.children.length === 0) {
+        let li = document.createElement("li");
+        li.textContent = "Aucun test passé pour l'instant.";
+        listeD.appendChild(li);
+      }
+
+      let liste = document.getElementById("listeErreurs");
+      liste.innerHTML = "";
+      let types = Object.keys(stats.erreurs);
+      if (types.length === 0) {
+        let li = document.createElement("li");
+        li.textContent = "Aucune erreur typique repérée pendant cette séance.";
+        liste.appendChild(li);
+      }
+      for (let type of types) {
+        let li = document.createElement("li");
+        li.textContent = typesErreurs[type].nom + " : " + stats.erreurs[type] + " fois";
+        liste.appendChild(li);
+      }
+    }
+
+    // ===================== Démarrage =====================
+    document.getElementById("testReponse").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        validerQuestion();
+      }
+    });
+    document.getElementById("reponse").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        verifier();
+      }
+    });
+
+    remplirClasses();
+    changerClasse();
+    afficherEspace("eleve");
+  </script>
 </body>
 </html>
