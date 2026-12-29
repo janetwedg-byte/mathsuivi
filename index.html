@@ -271,6 +271,16 @@
     .carteResume .coche { font-size: 13px; color: var(--doux); font-weight: 700; white-space: nowrap; }
     .carteResume.compris { background: #eef8f1; border-color: #8fd0a7; }
     .carteResume.compris .num { background: var(--vert); color: #fff; animation: pop 0.4s; }
+    /* ----- Clavier de symboles ----- */
+    .clavier { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; padding: 8px; background: #f7f4fb; border-radius: 12px; }
+    .clavier .touche {
+      min-width: 44px; margin: 0; padding: 7px 10px; border-radius: 10px;
+      background: #fff; color: var(--violet); border: 2px solid #d3c9e4; box-shadow: 0 2px 0 #d3c9e4;
+      font-family: "Cambria Math", "Times New Roman", serif; font-size: 19px; font-weight: 700;
+    }
+    .clavier .touche:hover { background: var(--violet-clair); }
+    .clavier .touche:active { transform: translateY(2px); box-shadow: none; }
+    .clavier .sep { width: 1px; background: #d3c9e4; margin: 0 4px; }
     .progresResume { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--violet); }
     .progresResume .barre { flex: 1; width: auto; height: 12px; }
     .progresResume .barre span { transition: width 0.6s; }
@@ -476,7 +486,7 @@
           <p id="consIndice" class="aide"></p>
           <p id="consMessage"></p>
           <p id="consEssais"></p>
-          <button id="consSuivante" onclick="constructionSuivante()">Autre construction</button>
+          <button id="consSuivante" onclick="suiteConstruction()">Autre construction</button>
         </div>
 
         <div id="blocQuestion">
@@ -491,6 +501,7 @@
         <button id="boutonVerifier" onclick="verifier()">Vérifier</button>
         <button id="boutonIndice" onclick="indice()">Un indice</button>
         <button id="boutonCorrection" onclick="correction()" disabled>Voir la correction</button>
+        <div id="clavierReponse" class="clavier" data-champ="reponse" aria-label="Symboles mathématiques"></div>
         <p id="message"></p>
         <div id="zoneVerification" class="alerte" style="display: none;">
           <p><strong>✋ Vérifie ta réponse avant de valider.</strong></p>
@@ -507,6 +518,7 @@
           <input id="rechercheReponse" placeholder="Ta réponse">
           <button onclick="validerRecherche(false)">Valider</button>
           <button class="secondaire" onclick="validerRecherche(true)">Je ne sais pas</button>
+          <div id="clavierRecherche" class="clavier" data-champ="rechercheReponse" aria-label="Symboles mathématiques"></div>
           <p id="rechercheMessage"></p>
         </div>
         <p id="zoneIndice"></p>
@@ -1004,6 +1016,17 @@
     let mode = "questions";
     let exercice = null;       // la question affichée
     let numeroFixe = 0;        // questions du programme déjà posées
+    let ordreFixe = [];        // ordre (tiré au hasard) des questions du programme
+
+    // Mélange une liste (chaque élève, à chaque séance, a un ordre différent).
+    function melanger(liste) {
+      let l = liste.slice();
+      for (let i = l.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        let x = l[i]; l[i] = l[j]; l[j] = x;
+      }
+      return l;
+    }
     let compteur = 0;          // numéro de la question affichée
     let serie = null;          // série d'exercices en cours
     let essais = 0;
@@ -1042,6 +1065,7 @@
 
     function choisirMode(m) {
       mode = m;
+      preparerClaviers();
       let titres = { questions: "🧮 Questions", exercices: "📝 Exercices", constructions: "📐 Constructions" };
       document.getElementById("titreTravail").textContent = titres[m] + " · " + chapitreActuel();
       ouvrirVue("travail");
@@ -1212,14 +1236,16 @@
 
     function demarrerMode() {
       numeroFixe = 0;
+      let fixes = (programme[classeActuelle()] && programme[classeActuelle()][chapitreActuel()]) || [];
+      ordreFixe = melanger(fixes.map(function (x, i) { return i; }));
       compteur = 0;
       serie = null;
       montrer("bilanSerie", false);
       let constructions = mode === "constructions";
       montrer("blocConstruction", constructions);
       montrer("blocQuestion", !constructions);
+      numeroConstruction = 0;
       if (constructions) {
-        numeroConstruction = 0;
         constructionSuivante();
         return;
       }
@@ -1241,10 +1267,22 @@
       let classe = classeActuelle(), chapitre = chapitreActuel();
       let liste = programme[classe][chapitre];
       compteur = compteur + 1;
-      if (numeroFixe < liste.length) {
-        let ex = Object.assign({}, liste[numeroFixe]);
+      // Questions du programme dans un ordre tiré au hasard, mélangées avec des
+      // questions fabriquées (d'autres nombres, d'autres situations) : deux élèves
+      // qui s'entraînent en même temps n'ont pas les mêmes questions.
+      // Dans les chapitres de géométrie, environ une question sur cinq est une construction.
+      if (compteur > 1 && Constructions.existe(classe, chapitre) && Math.random() < 0.2) {
+        montrer("blocQuestion", false);
+        montrer("blocConstruction", true);
+        constructionSuivante();
+        return;
+      }
+      let fabriquees = notionsChapitre(classe, chapitre).length > 0;
+      if (numeroFixe < liste.length && (!fabriquees || Math.random() < 0.6)) {
+        let i = ordreFixe[numeroFixe];
+        let ex = Object.assign({}, liste[i]);
         let t = notionsExercices[classe] && notionsExercices[classe][chapitre];
-        ex.notion = ex.notion || (t ? t[Math.min(numeroFixe, t.length - 1)] : null);
+        ex.notion = ex.notion || (t ? t[Math.min(i, t.length - 1)] : null);
         numeroFixe = numeroFixe + 1;
         afficherItem(ex, classe + " – " + chapitre + " · question " + compteur);
         return;
@@ -1262,16 +1300,75 @@
       afficherItem(item, classe + " – " + chapitre + " · question " + compteur);
     }
 
+    // ===================== Clavier de symboles =====================
+    // Des touches pour écrire les symboles directement : virgule, signe moins,
+    // fraction, racine carrée, valeur absolue, ∈, ⊂, crochets… selon la classe.
+    const TOUCHES = {
+      base: ["−", ",", "/", "(", ")", "²", "³", "×", "÷"],
+      ensembles: ["[", "]", "{", "}", "∈", "∉", "⊂", "⊄", "∩", "∪", "∅", "°"],
+      algebre: ["√", "| |", "π", "≤", "≥", "≠", "<", ">", "±", "∞", "→"],
+      analyse: ["ln", "e", "′", "∫", "ℓ", "+∞", "−∞"]
+    };
+
+    function touchesDeLaClasse(classe) {
+      if (classe === "6e") return [TOUCHES.base, TOUCHES.ensembles];
+      if (classe === "3e") return [TOUCHES.base, TOUCHES.algebre, ["[", "]", "∈", "∉", "⊂", "∩", "∪", "∅", "°"]];
+      return [TOUCHES.base, TOUCHES.algebre, TOUCHES.analyse, ["[", "]", "∈", "∅"]];
+    }
+
+    function insererSymbole(champ, symbole) {
+      let debut = champ.selectionStart, fin = champ.selectionEnd;
+      if (symbole === "| |") {
+        // Valeur absolue : on écrit les deux barres et on se place entre elles.
+        champ.setRangeText("||", debut, fin, "start");
+        champ.selectionStart = champ.selectionEnd = debut + 1;
+      } else {
+        champ.setRangeText(symbole, debut, fin, "end");
+      }
+      champ.focus();
+    }
+
+    function preparerClaviers() {
+      let groupes = touchesDeLaClasse(classeActuelle());
+      document.querySelectorAll(".clavier").forEach(function (zone) {
+        let champ = document.getElementById(zone.dataset.champ);
+        zone.innerHTML = "";
+        groupes.forEach(function (g, k) {
+          if (k > 0) {
+            let sep = document.createElement("span");
+            sep.className = "sep";
+            zone.appendChild(sep);
+          }
+          g.forEach(function (sym) {
+            let b = document.createElement("button");
+            b.type = "button";
+            b.className = "touche";
+            b.textContent = sym;
+            b.title = sym === "| |" ? "Valeur absolue" : sym === "√" ? "Racine carrée" : "Écrire " + sym;
+            // On garde le curseur dans la case de réponse (surtout sur téléphone).
+            b.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+            b.onclick = function () { insererSymbole(champ, sym); };
+            zone.appendChild(b);
+          });
+        });
+      });
+    }
+
     // ===================== Constructions géométriques =====================
     // L'élève construit la figure avec les instruments (geometrie.js). La figure
     // est vérifiée automatiquement ; on lui dit ce qui manque, sans faire la figure à sa place.
     let numeroConstruction = 0;
+    let ordreConstructions = [];
     let construction = null;   // { enonce, spec, aide, correction, niveau }
     let essaisConstruction = 0;
     let debutConstruction = 0;
 
     function constructionSuivante() {
-      construction = Constructions.numero(classeActuelle(), chapitreActuel(), numeroConstruction);
+      if (numeroConstruction === 0) {
+        let n = Constructions.nombreFixes(classeActuelle(), chapitreActuel());
+        ordreConstructions = melanger(Array.from({ length: n }, function (x, i) { return i; }));
+      }
+      construction = Constructions.numero(classeActuelle(), chapitreActuel(), numeroConstruction, ordreConstructions);
       numeroConstruction = numeroConstruction + 1;
       essaisConstruction = 0;
       debutConstruction = Date.now();
@@ -1284,7 +1381,9 @@
         GEO.fermer();
         return;
       }
-      document.getElementById("consTitre").textContent = classeActuelle() + " – " + chapitreActuel() + " · construction " + numeroConstruction;
+      document.getElementById("consTitre").textContent = classeActuelle() + " – " + chapitreActuel() +
+        (mode === "questions" ? " · question " + compteur + " (construction)" : " · construction " + numeroConstruction);
+      document.getElementById("consSuivante").textContent = mode === "questions" ? "Question suivante" : "Autre construction";
       document.getElementById("consEnonce").textContent = construction.enonce;
       document.getElementById("consBoutonIndice").disabled = !construction.aide;
       GEO.preparer(questionGeo());
@@ -1293,6 +1392,18 @@
     // La question sous la forme attendue par l'espace de construction.
     function questionGeo() {
       return { en: construction.enonce, r: construction.spec, rub: "Géométrie", kind: "construction" };
+    }
+
+    // Après une construction : en mode Questions, on revient aux questions.
+    function suiteConstruction() {
+      if (mode === "questions") {
+        GEO.fermer();
+        montrer("blocConstruction", false);
+        montrer("blocQuestion", true);
+        itemSuivant();
+      } else {
+        constructionSuivante();
+      }
     }
 
     function indiceConstruction() {
@@ -1452,7 +1563,9 @@
     // Met une réponse sous une forme standard : minuscules, sans accents,
     // sans espaces, virgule → point, vrai signe moins → tiret.
     function nettoyer(texte) {
-      return texte.toLowerCase()
+      // ∉, ⊄ et ≠ perdraient leur barre en retirant les accents : on les protège.
+      return texte.replace(/∉/g, "!∈").replace(/⊄/g, "!⊂").replace(/≠/g, "!=")
+        .toLowerCase()
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .replace(/\s/g, "")
         .replace(/,/g, ".")
@@ -1519,6 +1632,11 @@
     // Faute de frappe sans gravité dans un mot (pas dans un nombre).
     function fauteLegere(saisie, bonne) {
       if (/\d/.test(bonne) || saisie === "" || bonne === "") {
+        return false;
+      }
+      // Pas de « faute de frappe » permise quand la réponse contient des symboles (∈, ∉, [AB)…) :
+      // un seul signe change tout le sens.
+      if (!/^[a-z'’\-]+$/.test(bonne)) {
         return false;
       }
       let n = Math.max(saisie.length, bonne.length);

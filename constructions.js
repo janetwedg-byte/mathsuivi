@@ -139,17 +139,27 @@ const Constructions = (function () {
     existe: function (classe, chapitre) {
       return !!((fixes[classe] && fixes[classe][chapitre]) || (fabriques[classe] && fabriques[classe][chapitre]));
     },
-    // La construction numéro n : d'abord celles du cahier, puis des fabriquées.
-    numero: function (classe, chapitre, n) {
+    // La construction numéro n. « ordre » est l'ordre (tiré au hasard) des
+    // constructions du cahier ; elles sont mélangées avec des constructions
+    // fabriquées, pour que deux élèves n'aient pas la même suite.
+    numero: function (classe, chapitre, n, ordre) {
       let f = (fixes[classe] && fixes[classe][chapitre]) || [];
-      if (n < f.length) {
-        return Object.assign({}, f[n]);
-      }
       let g = (fabriques[classe] && fabriques[classe][chapitre]) || [];
+      ordre = ordre || f.map(function (x, i) { return i; });
+      this._pos = this._pos || 0;
+      if (n === 0) { this._pos = 0; }
+      if (this._pos < f.length && (g.length === 0 || Math.random() < 0.6)) {
+        let item = Object.assign({}, f[ordre[this._pos]]);
+        this._pos = this._pos + 1;
+        return item;
+      }
       if (g.length === 0) {
-        return f.length ? Object.assign({}, f[n % f.length]) : null;
+        return f.length ? Object.assign({}, f[Math.floor(Math.random() * f.length)]) : null;
       }
       return choix(g)();
+    },
+    nombreFixes: function (classe, chapitre) {
+      return ((fixes[classe] && fixes[classe][chapitre]) || []).length;
     },
     chapitres: function () {
       let l = [];
