@@ -21,6 +21,12 @@ const Donnees = (function () {
     return c;
   }
   function erreur(texte) { return new Error(texte); }
+  // Clé d'inscription d'une classe, donnée par l'enseignante en classe (ex. 6E-INSCR-7KQ4).
+  function nouvelleCle(classe) {
+    let c = (PREFIXES[classe] || "XX") + "-INSCR-";
+    for (let i = 0; i < 4; i++) c += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+    return c;
+  }
 
   // =================== MODE ESSAI (sans Firebase) ===================
   if (modeEssai) {
@@ -29,8 +35,9 @@ const Donnees = (function () {
     function lire() {
       let d = secours;
       try { d = JSON.parse(localStorage.getItem(CLE)) || secours; } catch (e) {}
+      if (d && !d.cles) d.cles = {};
       if (!d) {
-        d = { codes: {}, reponses: [], maitrises: {}, lacunes: [], reglages: {} };
+        d = { codes: {}, cles: {}, reponses: [], maitrises: {}, lacunes: [], reglages: {} };
         Object.keys(PREFIXES).forEach(function (classe) {
           let code = PREFIXES[classe] + "-ESSAI";
           d.codes[code.toLowerCase()] = { code: code, classe: classe, actif: true, cree: new Date().toISOString() };
@@ -72,6 +79,27 @@ const Donnees = (function () {
         return liste;
       },
       listerCodes: async function () { let c = lire().codes; return Object.keys(c).map(function (k) { return c[k]; }); },
+      // Une seule clé active par classe : en créer une nouvelle ferme l'ancienne.
+      creerCle: async function (classe) {
+        let d = lire();
+        Object.keys(d.cles).forEach(function (k) { if (d.cles[k].classe === classe) d.cles[k].actif = false; });
+        let cle = nouvelleCle(classe);
+        d.cles[cle.toLowerCase()] = { cle: cle, classe: classe, actif: true, cree: new Date().toISOString() };
+        ecrire(d);
+        return cle;
+      },
+      listerCles: async function () { let c = lire().cles; return Object.keys(c).map(function (k) { return c[k]; }); },
+      changerCle: async function (cle, actif) { let d = lire(); if (d.cles[cle.toLowerCase()]) d.cles[cle.toLowerCase()].actif = actif; ecrire(d); },
+      inscrireEleve: async function (cle) {
+        cle = cle.trim().toUpperCase();
+        let d = lire(), k = d.cles[cle.toLowerCase()];
+        if (!k || k.actif === false) throw erreur("Clé d'inscription inconnue ou fermée. Demande la clé à ton enseignant(e).");
+        let code;
+        do { code = nouveauCode(k.classe); } while (d.codes[code.toLowerCase()]);
+        d.codes[code.toLowerCase()] = { code: code, classe: k.classe, actif: true, cree: new Date().toISOString(), inscription: true };
+        ecrire(d);
+        return garderSession({ role: "eleve", uid: "essai-" + code, code: code, classe: k.classe });
+      },
       changerCode: async function (code, actif) { let d = lire(); if (d.codes[code.toLowerCase()]) d.codes[code.toLowerCase()].actif = actif; ecrire(d); },
       enregistrerReponse: async function (r) {
         let d = lire();
@@ -79,9 +107,10 @@ const Donnees = (function () {
         ecrire(d);
       },
       lireMaitrise: async function () { return (lire().maitrises[session.uid] || {}).notions || {}; },
-      sauverMaitrise: async function (m) {
+      lireHistorique: async function () { return (lire().maitrises[session.uid] || {}).historique || {}; },
+      sauverMaitrise: async function (m, h) {
         let d = lire();
-        d.maitrises[session.uid] = { uid: session.uid, code: session.code, classe: session.classe, notions: m, maj: new Date().toISOString() };
+        d.maitrises[session.uid] = { uid: session.uid, code: session.code, classe: session.classe, notions: m, historique: h || {}, maj: new Date().toISOString() };
         ecrire(d);
       },
       enregistrerLacune: async function (l) {
@@ -100,7 +129,7 @@ const Donnees = (function () {
   // =================== AVEC FIREBASE ===================
   if (typeof firebase === "undefined") {
     let horsLigne = async function () { throw erreur("Impossible de joindre Firebase : vérifiez la connexion internet, puis rechargez la page."); };
-    return { modeEssai: false, restaurer: async function () { return null; }, connexionEleve: horsLigne, connexionPersonnel: horsLigne, deconnexion: async function () {} };
+    return { modeEssai: false, restaurer: async function () { return null; }, connexionEleve: horsLigne, connexionPersonnel: horsLigne, inscrireEleve: horsLigne, deconnexion: async function () {} };
   }
 
   firebase.initializeApp(configFirebase);
@@ -206,6 +235,42 @@ const Donnees = (function () {
       return liste;
     },
     listerCodes: function () { return tout("codes"); },
+    // Clés d'inscription : une seule active par classe.
+    creerCle: async function (classe) {
+      let anciennes = await db.collection("clesInscription").where("classe", "==", classe).get();
+      await Promise.all(anciennes.docs.map(function (d) { return d.ref.update({ actif: false }); }));
+      let cle = nouvelleCle(classe);
+      await db.collection("clesInscription").doc(cle.toLowerCase()).set({ cle: cle, classe: classe, actif: true, cree: maintenant() });
+      return cle;
+    },
+    listerCles: function () { return tout("clesInscription"); },
+    changerCle: function (cle, actif) { return db.collection("clesInscription").doc(cle.toLowerCase()).update({ actif: actif }); },
+    // L'élève s'inscrit seul avec la clé de sa classe : un code lui est attribué.
+    inscrireEleve: async function (cle) {
+      cle = cle.trim().toUpperCase();
+      let doc;
+      try { doc = await db.collection("clesInscription").doc(cle.toLowerCase()).get(); } catch (e) { throw erreur(messageAuth(e) || "Clé d'inscription inconnue ou fermée. Demande la clé à ton enseignant(e)."); }
+      if (!doc.exists || doc.data().actif === false) throw erreur("Clé d'inscription inconnue ou fermée. Demande la clé à ton enseignant(e).");
+      let classe = doc.data().classe;
+      for (let essai = 0; essai < 5; essai++) {
+        let code = nouveauCode(classe), r;
+        try {
+          r = await auth.createUserWithEmailAndPassword(code.toLowerCase() + "@" + DOMAINE_ELEVES, code);
+        } catch (e) {
+          if (e.code === "auth/email-already-in-use") continue;
+          throw erreur(messageAuth(e) || "Inscription impossible pour le moment. Réessaie.");
+        }
+        try {
+          await db.collection("codes").doc(code.toLowerCase()).set({ code: code, classe: classe, actif: true, cree: maintenant(), inscription: true, cle: cle.toLowerCase() });
+        } catch (e) {
+          // Le code n'a pas pu être enregistré : on supprime le compte à moitié créé.
+          try { await r.user.delete(); } catch (e2) { await auth.signOut(); }
+          throw erreur("Inscription refusée : la clé vient peut-être d'être fermée. Demande à ton enseignant(e).");
+        }
+        return await sessionDe(r.user);
+      }
+      throw erreur("Inscription impossible pour le moment. Réessaie.");
+    },
     changerCode: function (code, actif) { return db.collection("codes").doc(code.toLowerCase()).update({ actif: actif }); },
     enregistrerReponse: function (r) {
       return db.collection("reponses").add(Object.assign({ uid: session.uid, code: session.code, date: maintenant(), dateLocale: new Date().toISOString() }, r)).catch(function () {});
@@ -214,8 +279,12 @@ const Donnees = (function () {
       let doc = await db.collection("maitrise").doc(session.uid).get();
       return doc.exists ? (doc.data().notions || {}) : {};
     },
-    sauverMaitrise: function (m) {
-      return db.collection("maitrise").doc(session.uid).set({ uid: session.uid, code: session.code, classe: session.classe, notions: m, maj: maintenant() }).catch(function () {});
+    lireHistorique: async function () {
+      let doc = await db.collection("maitrise").doc(session.uid).get();
+      return doc.exists ? (doc.data().historique || {}) : {};
+    },
+    sauverMaitrise: function (m, h) {
+      return db.collection("maitrise").doc(session.uid).set({ uid: session.uid, code: session.code, classe: session.classe, notions: m, historique: h || {}, maj: maintenant() }).catch(function () {});
     },
     enregistrerLacune: function (l) {
       return db.collection("lacunes").add(Object.assign({ uid: session.uid, code: session.code, date: maintenant(), dateLocale: new Date().toISOString() }, l)).catch(function () {});

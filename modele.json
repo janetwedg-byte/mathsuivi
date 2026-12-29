@@ -1,0 +1,379 @@
+{
+ "version": "2026-12-29",
+ "fichier": "réponses_diagnostique_devoirs.csv",
+ "donnees": {
+  "reponses": 6584,
+  "eleves": 84
+ },
+ "reussite": {
+  "constante": -0.2046,
+  "coefficients": {
+   "niveau2": -0.5921,
+   "niveau3": -0.9458,
+   "taux_avant": 1.5999,
+   "taux_chap_avant": 0.2043
+  },
+  "auc": 0.594,
+  "valide": true,
+  "zone": [
+   0.5,
+   0.85
+  ],
+  "explication": "p = 1 / (1 + exp(-(constante + somme des coefficients × variables)))"
+ },
+ "bkt": {
+  "chapitre:Angles": {
+   "eleves": 22,
+   "valide": false,
+   "depart": 0.7,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.584
+  },
+  "chapitre:Coordonnées d'un vecteur": {
+   "eleves": 20,
+   "valide": false,
+   "depart": 0.6,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.363
+  },
+  "chapitre:Dérivation": {
+   "eleves": 20,
+   "valide": false,
+   "depart": 0.7,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.293
+  },
+  "chapitre:Limites": {
+   "eleves": 20,
+   "valide": false,
+   "depart": 0.3,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.454
+  },
+  "chapitre:Nombres réels": {
+   "eleves": 21,
+   "valide": false,
+   "depart": 0.7,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.516
+  },
+  "chapitre:Numération": {
+   "eleves": 22,
+   "valide": false,
+   "depart": 0.7,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.483
+  },
+  "chapitre:Opérations": {
+   "eleves": 22,
+   "valide": false,
+   "depart": 0.6,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.555
+  },
+  "chapitre:Primitives et intégrales": {
+   "eleves": 20,
+   "valide": false,
+   "depart": 0.6,
+   "apprend": 0.05,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.448
+  },
+  "chapitre:Produit d'un vecteur par un réel": {
+   "eleves": 20,
+   "valide": false,
+   "depart": 0.6,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.402
+  },
+  "chapitre:Racines carrées": {
+   "eleves": 20,
+   "valide": false,
+   "depart": 0.6,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.554
+  },
+  "chapitre:Statistiques": {
+   "eleves": 40,
+   "valide": false,
+   "depart": 0.5,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.441
+  },
+  "chapitre:Suites numériques": {
+   "eleves": 40,
+   "valide": false,
+   "depart": 0.7,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.556
+  },
+  "chapitre:Éléments de géométrie": {
+   "eleves": 23,
+   "valide": false,
+   "depart": 0.4,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.437
+  },
+  "chapitre:Étude de fonctions": {
+   "eleves": 20,
+   "valide": false,
+   "depart": 0.6,
+   "apprend": 0.01,
+   "glisse": 0.3,
+   "devine": 0.4,
+   "auc": 0.549
+  }
+ },
+ "profils": {
+  "variables": [
+   "reussite",
+   "jnsp",
+   "reussite_niv1",
+   "reussite_niv2",
+   "reussite_niv3"
+  ],
+  "moyenne": [
+   0.5846,
+   0.1193,
+   0.6973,
+   0.5637,
+   0.4444
+  ],
+  "ecart_type": [
+   0.0968,
+   0.0432,
+   0.1521,
+   0.1024,
+   0.1922
+  ],
+  "centres": [
+   [
+    -0.799,
+    0.5703,
+    -0.5687,
+    -0.6676,
+    -0.5185
+   ],
+   [
+    0.78,
+    -0.5567,
+    0.5551,
+    0.6517,
+    0.5062
+   ]
+  ],
+  "noms": [
+   "En difficulté",
+   "À l'aise"
+  ],
+  "silhouette": 0.322,
+  "min_reponses": 10
+ },
+ "erreurs_a_ajouter": [
+  {
+   "enonce": "La dérivée de f(x) = x/(x + 1) est…",
+   "bonne_reponse": "1/(x + 1)²",
+   "reponse_eleve": "−1/(x + 1)²",
+   "fois": 7
+  },
+  {
+   "enonce": "Vrai ou faux : √(9 + 16) = √9 + √16.",
+   "bonne_reponse": "Faux",
+   "reponse_eleve": "Vrai",
+   "fois": 7
+  },
+  {
+   "enonce": "La limite de 2ⁿ est…",
+   "bonne_reponse": "+∞",
+   "reponse_eleve": "0",
+   "fois": 7
+  },
+  {
+   "enonce": "La fonction f(x) = x³ − x est…",
+   "bonne_reponse": "impaire",
+   "reponse_eleve": "paire",
+   "fois": 7
+  },
+  {
+   "enonce": "La limite de x + 1/x quand x tend vers +∞ est…",
+   "bonne_reponse": "+∞",
+   "reponse_eleve": "0",
+   "fois": 6
+  },
+  {
+   "enonce": "La dérivée de f(x) = 4x³ − 2x + 7 est…",
+   "bonne_reponse": "12x² − 2",
+   "reponse_eleve": "12x² − 2 + 7",
+   "fois": 5
+  },
+  {
+   "enonce": "La limite de (x² + 1)/(x − 3) quand x tend vers +∞ est…",
+   "bonne_reponse": "+∞",
+   "reponse_eleve": "0",
+   "fois": 5
+  },
+  {
+   "enonce": "La limite de 1/(x − 3) quand x tend vers 3 avec x > 3 est…",
+   "bonne_reponse": "+∞",
+   "reponse_eleve": "−∞",
+   "fois": 5
+  },
+  {
+   "enonce": "I est le milieu de [AB]. IA→ + IB→ est égal à…",
+   "bonne_reponse": "le vecteur nul",
+   "reponse_eleve": "BA→",
+   "fois": 5
+  },
+  {
+   "enonce": "Vrai ou faux : un angle de 90° est un angle aigu.",
+   "bonne_reponse": "Faux",
+   "reponse_eleve": "Vrai",
+   "fois": 5
+  },
+  {
+   "enonce": "Vrai ou faux : 4,50 et 4,5 sont deux nombres égaux.",
+   "bonne_reponse": "Vrai",
+   "reponse_eleve": "Faux",
+   "fois": 5
+  },
+  {
+   "enonce": "AB→ + BC→ est égal à…",
+   "bonne_reponse": "AC→",
+   "reponse_eleve": "BB→",
+   "fois": 5
+  },
+  {
+   "enonce": "Calcule la limite de (x + 2)/(x² + 1) quand x tend vers +∞.",
+   "bonne_reponse": "0",
+   "reponse_eleve": "2",
+   "fois": 5
+  },
+  {
+   "enonce": "u(2 ; −3) et v(−5 ; 4). Les coordonnées de u + v sont…",
+   "bonne_reponse": "(−3 ; 1)",
+   "reponse_eleve": "(7 ; −7)",
+   "fois": 5
+  },
+  {
+   "enonce": "√18 + √8 est égal à…",
+   "bonne_reponse": "5√2",
+   "reponse_eleve": "6√2",
+   "fois": 5
+  },
+  {
+   "enonce": "(vₙ) est géométrique, v₁ = 2 et q = 3. Calcule v₅.",
+   "bonne_reponse": "162",
+   "reponse_eleve": "164",
+   "fois": 5
+  },
+  {
+   "enonce": "(√3 + 1)² est égal à…",
+   "bonne_reponse": "4 + 2√3",
+   "reponse_eleve": "2 + 2√3",
+   "fois": 5
+  },
+  {
+   "enonce": "Calcule la limite de (3x² + 1)/(2x² + 5) quand x tend vers +∞ (fraction ou décimal).",
+   "bonne_reponse": "1,5",
+   "reponse_eleve": "15",
+   "fois": 5
+  },
+  {
+   "enonce": "Une moto roule à la vitesse v(t) = 2t + 3 (en m/s). Quelle distance parcourt-elle entre t = 0 et t = 4 s, en m ?",
+   "bonne_reponse": "28",
+   "reponse_eleve": "38",
+   "fois": 5
+  },
+  {
+   "enonce": "Choisis le bon signe : 7,08 … 7,8",
+   "bonne_reponse": "<",
+   "reponse_eleve": "=",
+   "fois": 5
+  },
+  {
+   "enonce": "Une primitive de eˣ est…",
+   "bonne_reponse": "eˣ",
+   "reponse_eleve": "xeˣ",
+   "fois": 5
+  },
+  {
+   "enonce": "Une primitive de eˣ est…",
+   "bonne_reponse": "eˣ",
+   "reponse_eleve": "eˣ⁺¹/(x + 1)",
+   "fois": 5
+  },
+  {
+   "enonce": "Awa épargne 500 F la première semaine, puis 100 F de plus chaque semaine. Combien épargne-t-elle la 10e semaine, en F ?",
+   "bonne_reponse": "1400",
+   "reponse_eleve": "2400",
+   "fois": 5
+  },
+  {
+   "enonce": "Une primitive de cos x est…",
+   "bonne_reponse": "sin x",
+   "reponse_eleve": "−sin x",
+   "fois": 5
+  },
+  {
+   "enonce": "La relation vₙ₊₁ = 0,5 vₙ définit une suite…",
+   "bonne_reponse": "géométrique de raison 0,5",
+   "reponse_eleve": "arithmétique de raison 0,5",
+   "fois": 5
+  },
+  {
+   "enonce": "On sait que 2 < x < 3. Un encadrement de x + 5 est…",
+   "bonne_reponse": "7 < x + 5 < 8",
+   "reponse_eleve": "10 < x + 5 < 15",
+   "fois": 5
+  },
+  {
+   "enonce": "Une suite arithmétique de raison −2 est…",
+   "bonne_reponse": "décroissante",
+   "reponse_eleve": "croissante",
+   "fois": 4
+  },
+  {
+   "enonce": "Dans une feuille carrée de 12 cm de côté, on découpe un carré de côté x à chaque coin pour faire une boîte : V(x) = x(12 − 2x)², avec 0 < x < 6. Pour quelle valeur de x le volume est-il maximal, en cm ?",
+   "bonne_reponse": "2",
+   "reponse_eleve": "1",
+   "fois": 4
+  },
+  {
+   "enonce": "La limite de la suite de terme général 3 × (0,5)ⁿ est…",
+   "bonne_reponse": "0",
+   "reponse_eleve": "+∞",
+   "fois": 4
+  },
+  {
+   "enonce": "[1 ; 6] ∩ [4 ; 9] est égal à…",
+   "bonne_reponse": "[4 ; 6]",
+   "reponse_eleve": "∅",
+   "fois": 4
+  }
+ ]
+}
