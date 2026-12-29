@@ -9,15 +9,15 @@
 // tout reste dans le navigateur, avec des codes d'essai.
 // =====================================================
 const configFirebase = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyAo57DMDoLWxltHkgX6McgztGpHSGLkCac",
+  authDomain: "mathsuivi.firebaseapp.com",
+  projectId: "mathsuivi",
+  storageBucket: "mathsuivi.firebasestorage.app",
+  messagingSenderId: "374912947424",
+  appId: "1:374912947424:web:e4e46fa2cad1babfb02c85"
 };
 
 const comptesPersonnel = {
-  prof: "",            // ex. "prof.mathsuivi@gmail.com" : espace enseignant + administration
-  administration: ""   // ex. "admin.mathsuivi@gmail.com" : espace administration seulement
+  prof: "janetwedg@gmail.com",                       // espace enseignant + administration
+  administration: "kalifacheicksangare@gmail.com"   // espace administration seulement
 };

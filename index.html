@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MathSuivi</title>
   <style>
     body {
@@ -112,103 +113,308 @@
       border: 1px solid #b9aed0;
       border-radius: 8px;
     }
+    .contexte {
+      background-color: #fffaf0;
+      border: 1px solid #e2d6bd;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 17px;
+    }
+    .colonnes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .colonnes > div {
+      flex: 1 1 280px;
+    }
+    .colonnes input {
+      width: 100%;
+      box-sizing: border-box;
+      margin-bottom: 8px;
+    }
+    .barre {
+      display: inline-block;
+      width: 120px;
+      height: 10px;
+      background-color: #e7e0f1;
+      border-radius: 5px;
+      vertical-align: middle;
+      margin: 0 8px;
+    }
+    .barre span {
+      display: block;
+      height: 100%;
+      background-color: #8a7bab;
+      border-radius: 5px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+    th, td {
+      border-bottom: 1px solid #e2dcea;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th {
+      color: #5e4f7e;
+    }
+    .codes {
+      font-family: "Courier New", monospace;
+      font-size: 18px;
+    }
+    #bandeauEssai {
+      display: none;
+    }
+    @media print {
+      body.imprimer * { visibility: hidden; }
+      body.imprimer #nouveauxCodes, body.imprimer #nouveauxCodes * { visibility: visible; }
+      body.imprimer #nouveauxCodes { position: absolute; top: 0; left: 0; }
+    }
   </style>
 </head>
 <body>
   <h1>MathSuivi</h1>
   <p>Suivi individuel en mathématiques : 6e, 3e, terminale.</p>
-  <button id="btn-eleve" onclick="afficherEspace('eleve')">Espace élève</button>
-  <button id="btn-enseignant" onclick="afficherEspace('enseignant')">Espace enseignant</button>
-  <button id="btn-admin" onclick="afficherEspace('admin')">Espace administration</button>
+  <div id="bandeauEssai" class="alerte">
+    <p><strong>Mode essai</strong> : Firebase n'est pas encore configuré. Les données restent dans ce navigateur.</p>
+    <p>Codes élèves d'essai : 6E-ESSAI, 3E-ESSAI, TA-ESSAI, TD-ESSAI. Enseignant : <b>prof</b> / <b>essai</b>. Administration : <b>admin</b> / <b>essai</b>.</p>
+  </div>
 
-  <div id="eleve" class="carte espace">
-    <label for="classe">Ma classe :</label>
-    <select id="classe" onchange="changerClasse()"></select>
-
-    <!-- 3. Travail par chapitre -->
-    <div id="blocChapitres">
-      <label for="chapitre">Chapitre :</label>
-      <select id="chapitre" onchange="changerChapitre()"></select>
-
-      <h2 id="titre"></h2>
-      <p id="enonce" class="enonce"></p>
-      <p id="aide" class="aide"></p>
-      <button class="secondaire" id="boutonComprendre" onclick="expliquerQuestion('exercice')">🤔 Je ne comprends pas la question</button>
-      <div id="reformulation" class="reformulation"></div>
-      <input id="reponse" placeholder="Ta réponse">
-      <button id="boutonVerifier" onclick="verifier()">Vérifier</button>
-      <button id="boutonIndice" onclick="indice()">Un indice</button>
-      <button id="boutonCorrection" onclick="correction()" disabled>Voir la correction</button>
-      <p id="message"></p>
-      <div id="zoneVerification" class="alerte" style="display: none;">
-        <p><strong>✋ Vérifie ta réponse avant de valider.</strong></p>
-        <p>Relis chaque chiffre et le signe, et compare avec ton brouillon.</p>
-        <button onclick="corrigerReponse()">Je corrige ma réponse</button>
-        <button class="secondaire" onclick="confirmerReponse()">Je confirme ma réponse</button>
+  <!-- ===================== Connexion ===================== -->
+  <div id="ecranConnexion" class="carte" style="display: none;">
+    <div class="colonnes">
+      <div>
+        <h2>🎒 Je suis élève</h2>
+        <label for="codeEleve">Mon code :</label>
+        <input id="codeEleve" placeholder="ex. 6E-K4P7QX" autocomplete="off">
+        <button onclick="connecterEleve()">Entrer</button>
       </div>
-      <div id="zoneDiagnostic"></div>
-      <button class="secondaire" id="boutonChercher" onclick="lancerRecherche()" style="display: none;">🔎 Trouver d'où vient mon erreur</button>
-      <div id="zoneRecherche" class="diagnostic" style="display: none;">
-        <p><strong>🔎 Cherchons ensemble d'où vient l'erreur</strong></p>
-        <p id="rechercheProgression" class="aide"></p>
-        <p id="rechercheQuestion" class="enonce"></p>
-        <input id="rechercheReponse" placeholder="Ta réponse">
-        <button onclick="validerRecherche(false)">Valider</button>
-        <button class="secondaire" onclick="validerRecherche(true)">Je ne sais pas</button>
-        <p id="rechercheMessage"></p>
+      <div>
+        <h2>👩🏾‍🏫 Personnel</h2>
+        <label for="emailPersonnel">E-mail :</label>
+        <input id="emailPersonnel" autocomplete="username">
+        <label for="mdpPersonnel">Mot de passe :</label>
+        <input id="mdpPersonnel" type="password" autocomplete="current-password">
+        <button onclick="connecterPersonnel()">Se connecter</button>
       </div>
-      <p id="zoneIndice"></p>
-      <p id="essais">Essais : 0</p>
-      <button id="boutonSuivant" onclick="exerciceSuivant()">Exercice suivant</button>
+    </div>
+    <p id="messageConnexion" style="color: #a33b3b;"></p>
+  </div>
+
+  <!-- ===================== Application ===================== -->
+  <div id="application" style="display: none;">
+    <p><span id="qui"></span> <button class="secondaire" onclick="deconnecter()">Se déconnecter</button></p>
+    <button id="btn-eleve" onclick="afficherEspace('eleve')">Espace élève</button>
+    <button id="btn-enseignant" onclick="afficherEspace('enseignant')">Espace enseignant</button>
+    <button id="btn-admin" onclick="afficherEspace('admin')">Espace administration</button>
+
+    <!-- ===== Espace élève ===== -->
+    <div id="eleve" class="carte espace">
+      <label for="classe">Classe :</label>
+      <select id="classe" onchange="changerClasse()"></select>
+      <span id="infoApercu" class="aide"></span>
+
+      <div id="blocChapitres">
+        <p>
+          <label for="chapitre">Chapitre :</label>
+          <select id="chapitre" onchange="changerChapitre()"></select>
+        </p>
+        <p>
+          <button id="btnModeQuestions" onclick="choisirMode('questions')">🧮 Questions</button>
+          <button id="btnModeExercices" class="secondaire" onclick="choisirMode('exercices')">📝 Exercices</button>
+        </p>
+        <div id="maitrise" class="aide"></div>
+
+        <h2 id="titre"></h2>
+        <div id="contexte" class="contexte" style="display: none;"></div>
+        <p id="enonce" class="enonce"></p>
+        <p id="aide" class="aide"></p>
+        <button class="secondaire" id="boutonComprendre" onclick="expliquerQuestion('exercice')">🤔 Je ne comprends pas la question</button>
+        <div id="reformulation" class="reformulation"></div>
+        <input id="reponse" placeholder="Ta réponse">
+        <button id="boutonVerifier" onclick="verifier()">Vérifier</button>
+        <button id="boutonIndice" onclick="indice()">Un indice</button>
+        <button id="boutonCorrection" onclick="correction()" disabled>Voir la correction</button>
+        <p id="message"></p>
+        <div id="zoneVerification" class="alerte" style="display: none;">
+          <p><strong>✋ Vérifie ta réponse avant de valider.</strong></p>
+          <p>Relis chaque chiffre et le signe, et compare avec ton brouillon.</p>
+          <button onclick="corrigerReponse()">Je corrige ma réponse</button>
+          <button class="secondaire" onclick="confirmerReponse()">Je confirme ma réponse</button>
+        </div>
+        <div id="zoneDiagnostic"></div>
+        <button class="secondaire" id="boutonChercher" onclick="lancerRecherche()" style="display: none;">🔎 Trouver d'où vient mon erreur</button>
+        <div id="zoneRecherche" class="diagnostic" style="display: none;">
+          <p><strong>🔎 Cherchons ensemble d'où vient l'erreur</strong></p>
+          <p id="rechercheProgression" class="aide"></p>
+          <p id="rechercheQuestion" class="enonce"></p>
+          <input id="rechercheReponse" placeholder="Ta réponse">
+          <button onclick="validerRecherche(false)">Valider</button>
+          <button class="secondaire" onclick="validerRecherche(true)">Je ne sais pas</button>
+          <p id="rechercheMessage"></p>
+        </div>
+        <p id="zoneIndice"></p>
+        <p id="essais">Essais : 0</p>
+        <button id="boutonSuivant" onclick="itemSuivant()">Question suivante</button>
+        <div id="bilanSerie" class="diagnostic" style="display: none;"></div>
+      </div>
+    </div>
+
+    <!-- ===== Espace enseignant ===== -->
+    <div id="enseignant" class="carte espace">
+      <h2>Espace enseignant</h2>
+
+      <h3>Réglages</h3>
+      <label for="nbEssais">Essais avant la correction :</label>
+      <select id="nbEssais">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+      <label for="nbExercices">Exercices par série :</label>
+      <select id="nbExercices">
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+      <button onclick="enregistrerReglages()">Enregistrer</button>
+      <p id="infoReglages"></p>
+
+      <h3>Codes des élèves</h3>
+      <p>Chaque élève reçoit un code anonyme. Gardez sur papier la liste « nom ↔ code » : elle ne doit pas aller sur le site.</p>
+      <label for="classeCodes">Classe :</label>
+      <select id="classeCodes"></select>
+      <label for="nombreCodes">Nombre de codes :</label>
+      <input id="nombreCodes" type="number" min="1" max="60" value="5" style="width: 80px;">
+      <button onclick="creerCodes()">Créer les codes</button>
+      <div id="nouveauxCodes"></div>
+      <div id="listeCodes"></div>
+
+      <h3>Suivi des élèves</h3>
+      <button class="secondaire" onclick="chargerEnseignant()">🔄 Actualiser</button>
+      <button class="secondaire" onclick="exporterReponses()">⬇️ Télécharger toutes les réponses (CSV)</button>
+      <div id="suiviEleves"></div>
+    </div>
+
+    <!-- ===== Espace administration ===== -->
+    <div id="admin" class="carte espace">
+      <h2>Espace administration</h2>
+      <button class="secondaire" onclick="chargerAdministration()">🔄 Actualiser</button>
+      <h3>Par classe</h3>
+      <div id="statsClasses"></div>
+      <h3>Notions bloquantes les plus fréquentes</h3>
+      <ul id="listeLacunes"></ul>
+      <h3>Erreurs les plus fréquentes</h3>
+      <ul id="listeErreurs"></ul>
+      <p>Fautes d'inattention corrigées après vérification : <span id="statInattention" class="chiffre">0</span></p>
+      <p><em>Les élèves sont identifiés seulement par leur code : aucune donnée nominative n'est enregistrée.</em></p>
     </div>
   </div>
 
-  <div id="enseignant" class="carte espace">
-    <h2>Espace enseignant</h2>
-    <p>Réglez le nombre d'essais avant que l'élève puisse voir la correction.</p>
-    <label for="nbEssais">Essais avant la correction :</label>
-    <select id="nbEssais" onchange="changerEssais()">
-      <option value="1">1</option>
-      <option value="2">2</option>
-      <option value="3" selected>3</option>
-      <option value="4">4</option>
-      <option value="5">5</option>
-    </select>
-    <p id="infoEssais"></p>
-  </div>
-
-  <div id="admin" class="carte espace">
-    <h2>Espace administration</h2>
-    <h3>Utilisation pendant cette séance</h3>
-    <p>Réponses envoyées : <span id="statReponses" class="chiffre">0</span></p>
-    <p>Bonnes réponses : <span id="statBonnes" class="chiffre">0</span></p>
-    <p>Indices demandés : <span id="statIndices" class="chiffre">0</span></p>
-    <p>Corrections ouvertes : <span id="statCorrections" class="chiffre">0</span></p>
-    <h3>Erreurs repérées</h3>
-    <ul id="listeErreurs"></ul>
-    <h3>Notions bloquantes trouvées</h3>
-    <ul id="listeLacunes"></ul>
-    <p>Fautes d'inattention corrigées après vérification : <span id="statInattention" class="chiffre">0</span></p>
-    <p><em>Les lacunes trouvées restent dans ce navigateur ; les compteurs de séance s'effacent quand on recharge la page. Le vrai suivi, élève par élève, viendra avec la base de données.</em></p>
-  </div>
-
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
   <script src="programme.js"></script>
+  <script src="generateurs.js"></script>
+  <script src="donnees.js"></script>
   <script>
     // ===================== Réglages =====================
     let MAX_ESSAIS = 3;
-
-    let stats = {
-      reponses: 0,
-      bonnes: 0,
-      indices: 0,
-      corrections: 0,
-      inattentionsCorrigees: 0,
-      erreurs: {}
-    };
+    let reglages = { essais: 3, exercicesParSerie: 3 };
     const NOTIONS = (typeof carteNotions !== "undefined") ? carteNotions : {};
+    const SEUIL_MAITRISE = 0.95;
+
+    let session = null;     // qui est connecté : { role, uid, code, classe, email }
+    let apercu = false;     // l'enseignant regarde l'espace élève : rien n'est enregistré
+    let maitrise = {};      // notion → probabilité que l'élève la maîtrise
+
+    // ===================== Connexion =====================
+    async function demarrer() {
+      verifierCarte();
+      document.getElementById("bandeauEssai").style.display = Donnees.modeEssai ? "block" : "none";
+      let s = null;
+      try { s = await Donnees.restaurer(); } catch (e) {}
+      if (s) {
+        ouvrirSession(s);
+      } else {
+        document.getElementById("ecranConnexion").style.display = "block";
+      }
+    }
+
+    async function connecterEleve() {
+      let code = document.getElementById("codeEleve").value;
+      if (!code.trim()) {
+        document.getElementById("messageConnexion").textContent = "Écris ton code.";
+        return;
+      }
+      document.getElementById("messageConnexion").textContent = "Connexion…";
+      try {
+        ouvrirSession(await Donnees.connexionEleve(code));
+      } catch (e) {
+        document.getElementById("messageConnexion").textContent = e.message;
+      }
+    }
+
+    async function connecterPersonnel() {
+      document.getElementById("messageConnexion").textContent = "Connexion…";
+      try {
+        ouvrirSession(await Donnees.connexionPersonnel(document.getElementById("emailPersonnel").value, document.getElementById("mdpPersonnel").value));
+      } catch (e) {
+        document.getElementById("messageConnexion").textContent = e.message;
+      }
+    }
+
+    async function ouvrirSession(s) {
+      session = s;
+      apercu = s.role !== "eleve";
+      try { reglages = Object.assign({ essais: 3, exercicesParSerie: 3 }, await Donnees.lireReglages()); } catch (e) {}
+      MAX_ESSAIS = Number(reglages.essais);
+      if (s.role === "eleve") {
+        try { maitrise = await Donnees.lireMaitrise(); } catch (e) { maitrise = {}; }
+      }
+      document.getElementById("ecranConnexion").style.display = "none";
+      document.getElementById("application").style.display = "block";
+      document.getElementById("qui").textContent = s.role === "eleve" ? "Connecté(e) avec le code " + s.code + " (" + s.classe + ")." :
+        s.role === "prof" ? "Connectée : enseignante." : "Connecté(e) : administration.";
+      document.getElementById("btn-eleve").style.display = (s.role === "eleve" || s.role === "prof") ? "inline-block" : "none";
+      document.getElementById("btn-enseignant").style.display = s.role === "prof" ? "inline-block" : "none";
+      document.getElementById("btn-admin").style.display = (s.role === "prof" || s.role === "admin") ? "inline-block" : "none";
+      remplirClasses();
+      if (s.role !== "admin") {
+        changerClasse();
+      }
+      afficherEspace(s.role === "admin" ? "admin" : s.role === "prof" ? "enseignant" : "eleve");
+    }
+
+    async function deconnecter() {
+      await Donnees.deconnexion();
+      location.reload();
+    }
+
+    // Qui a le droit d'ouvrir quel espace.
+    function autorise(nom) {
+      if (!session) return false;
+      if (nom === "eleve") return session.role === "eleve" || session.role === "prof";
+      if (nom === "enseignant") return session.role === "prof";
+      if (nom === "admin") return session.role === "prof" || session.role === "admin";
+      return false;
+    }
 
     // ===================== Espaces =====================
     function afficherEspace(nom) {
+      if (!autorise(nom)) {
+        return;
+      }
       let espaces = ["eleve", "enseignant", "admin"];
       for (let e of espaces) {
         document.getElementById(e).style.display = "none";
@@ -217,13 +423,11 @@
       document.getElementById(nom).style.display = "block";
       document.getElementById("btn-" + nom).classList.add("actif");
       if (nom === "admin") {
-        majStats();
+        chargerAdministration();
       }
-    }
-
-    function changerEssais() {
-      MAX_ESSAIS = Number(document.getElementById("nbEssais").value);
-      document.getElementById("infoEssais").textContent = "C'est noté : la correction s'ouvrira après " + MAX_ESSAIS + " essai(s).";
+      if (nom === "enseignant") {
+        chargerEnseignant();
+      }
     }
 
     function montrer(id, visible) {
@@ -233,20 +437,39 @@
     // ===================== Classe et chapitres =====================
     function remplirClasses() {
       let listeClasses = document.getElementById("classe");
+      let listeCodes = document.getElementById("classeCodes");
+      listeClasses.innerHTML = "";
+      listeCodes.innerHTML = "";
       for (let classe in programme) {
+        if (session.role === "eleve" && classe !== session.classe) {
+          continue;
+        }
         let option = document.createElement("option");
         option.value = classe;
         option.textContent = classe;
         listeClasses.appendChild(option);
+        listeCodes.appendChild(option.cloneNode(true));
       }
+      listeClasses.disabled = session.role === "eleve";
+      document.getElementById("infoApercu").textContent = apercu ? "Aperçu enseignant : rien n'est enregistré." : "";
     }
 
     function classeActuelle() {
       return document.getElementById("classe").value;
     }
 
+    function chapitreActuel() {
+      return document.getElementById("chapitre").value;
+    }
+
     function changerClasse() {
       ouvrirChapitres();
+    }
+
+    // Notions travaillées dans un chapitre, pour lesquelles l'outil sait fabriquer des questions.
+    function notionsChapitre(classe, chapitre) {
+      let t = (typeof notionsExercices !== "undefined") && notionsExercices[classe] && notionsExercices[classe][chapitre];
+      return (t || []).filter(function (n, i) { return t.indexOf(n) === i && Gen.peut(n); });
     }
 
     function ouvrirChapitres() {
@@ -257,11 +480,11 @@
       listeChapitres.innerHTML = "";
       let premierAvecExercices = null;
       for (let nom in programme[classe]) {
-        let nombre = programme[classe][nom].length;
         let option = document.createElement("option");
         option.value = nom;
-        if (nombre > 0) {
-          option.textContent = "📘 " + nom + " (" + nombre + " exercice" + (nombre > 1 ? "s" : "") + ")";
+        let contenu = programme[classe][nom].length > 0 || notionsChapitre(classe, nom).length > 0 || Gen.aExercices(nom);
+        if (contenu) {
+          option.textContent = "📘 " + nom;
           if (premierAvecExercices === null) {
             premierAvecExercices = nom;
           }
@@ -319,7 +542,7 @@
       p.innerHTML = "<b>Autrement dit :</b> ";
       p.appendChild(document.createTextNode(texte));
       boite.appendChild(p);
-      let mots = motsDifficiles(q.enonce);
+      let mots = motsDifficiles((q.contexte ? q.contexte + " " : "") + q.enonce);
       if (mots.length > 0) {
         let titre = document.createElement("p");
         titre.innerHTML = "<b>Les mots à connaître :</b>";
@@ -339,69 +562,246 @@
       bouton.textContent = "Masquer l'explication";
     }
 
+    // ===================== Apprentissage : maîtrise des notions =====================
+    // Après chaque réponse (au premier essai), l'outil met à jour la probabilité
+    // que l'élève maîtrise la notion (modèle BKT, « Bayesian Knowledge Tracing »).
+    // Il choisit ensuite la notion la moins maîtrisée et règle la difficulté.
+    // Il faut environ 3 bonnes réponses de suite pour qu'une notion soit « maîtrisée ».
+    // Les 4 paramètres seront ajustés avec les données de la base.
+    const BKT = { depart: 0.2, apprend: 0.1, glisse: 0.1, devine: 0.15 };
 
-    // ===================== Travail par chapitre =====================
-    let exercice;
-    let numeroExercice = 0;
+    function majMaitrise(notion, juste, binaire) {
+      if (!notion) {
+        return;
+      }
+      let p = maitrise[notion] !== undefined ? maitrise[notion] : BKT.depart;
+      let g = BKT.glisse, d = binaire ? 0.5 : BKT.devine;
+      let apres = juste ? p * (1 - g) / (p * (1 - g) + (1 - p) * d) : p * g / (p * g + (1 - p) * (1 - d));
+      maitrise[notion] = Math.round((apres + (1 - apres) * BKT.apprend) * 1000) / 1000;
+      if (!apercu) {
+        Donnees.sauverMaitrise(maitrise);
+      }
+      afficherMaitrise();
+    }
+
+    function niveauPour(notion) {
+      let p = maitrise[notion] !== undefined ? maitrise[notion] : BKT.depart;
+      return p < 0.45 ? 1 : p < 0.8 ? 2 : 3;
+    }
+
+    // La notion la moins maîtrisée du chapitre (parfois une autre, pour varier).
+    function choisirNotion() {
+      let liste = notionsChapitre(classeActuelle(), chapitreActuel());
+      if (liste.length === 0) {
+        return null;
+      }
+      let p = function (n) { return maitrise[n] !== undefined ? maitrise[n] : BKT.depart; };
+      let aTravailler = liste.filter(function (n) { return p(n) < SEUIL_MAITRISE; }).sort(function (a, b) { return p(a) - p(b); });
+      if (aTravailler.length === 0 || Math.random() < 0.25) {
+        return liste[Math.floor(Math.random() * liste.length)];
+      }
+      return aTravailler[0];
+    }
+
+    function afficherMaitrise() {
+      let zone = document.getElementById("maitrise");
+      zone.innerHTML = "";
+      let liste = notionsChapitre(classeActuelle(), chapitreActuel());
+      if (liste.length === 0) {
+        return;
+      }
+      let titre = document.createElement("p");
+      titre.textContent = "Ma maîtrise des notions du chapitre :";
+      zone.appendChild(titre);
+      liste.forEach(function (n) {
+        let p = maitrise[n] !== undefined ? maitrise[n] : 0;
+        let ligne = document.createElement("div");
+        ligne.appendChild(document.createTextNode(NOTIONS[n].nom));
+        let barre = document.createElement("span");
+        barre.className = "barre";
+        let rempli = document.createElement("span");
+        rempli.style.width = Math.round(p * 100) + "%";
+        barre.appendChild(rempli);
+        ligne.appendChild(barre);
+        ligne.appendChild(document.createTextNode(p >= SEUIL_MAITRISE ? "✅ maîtrisée" : Math.round(p * 100) + " %"));
+        zone.appendChild(ligne);
+      });
+    }
+
+    // ===================== Questions et exercices =====================
+    let mode = "questions";
+    let exercice = null;       // la question affichée
+    let numeroFixe = 0;        // questions du programme déjà posées
+    let compteur = 0;          // numéro de la question affichée
+    let serie = null;          // série d'exercices en cours
     let essais = 0;
     let numeroIndice = 0;
+    let debutItem = 0;
+    let premierEssai = true;
+
+    function choisirMode(m) {
+      mode = m;
+      document.getElementById("btnModeQuestions").className = m === "questions" ? "" : "secondaire";
+      document.getElementById("btnModeExercices").className = m === "exercices" ? "" : "secondaire";
+      demarrerMode();
+    }
 
     function changerChapitre() {
-      numeroExercice = 0;
-      afficherExercice();
+      afficherMaitrise();
+      demarrerMode();
     }
 
-    function exerciceSuivant() {
-      numeroExercice = numeroExercice + 1;
-      afficherExercice();
+    function demarrerMode() {
+      numeroFixe = 0;
+      compteur = 0;
+      serie = null;
+      montrer("bilanSerie", false);
+      if (mode === "exercices") {
+        nouvelleSerie();
+      } else {
+        itemSuivant();
+      }
     }
 
-    function afficherExercice() {
-      let classe = classeActuelle();
-      let chapitre = document.getElementById("chapitre").value;
+    // Mode « Questions » : d'abord les questions du programme, puis des
+    // questions fabriquées sans fin, sur la notion la moins maîtrisée.
+    function itemSuivant() {
+      if (mode === "exercices") {
+        partieSuivante();
+        return;
+      }
+      let classe = classeActuelle(), chapitre = chapitreActuel();
       let liste = programme[classe][chapitre];
+      compteur = compteur + 1;
+      if (numeroFixe < liste.length) {
+        let ex = Object.assign({}, liste[numeroFixe]);
+        let t = notionsExercices[classe] && notionsExercices[classe][chapitre];
+        ex.notion = ex.notion || (t ? t[Math.min(numeroFixe, t.length - 1)] : null);
+        numeroFixe = numeroFixe + 1;
+        afficherItem(ex, classe + " – " + chapitre + " · question " + compteur);
+        return;
+      }
+      let notion = choisirNotion();
+      let item = notion ? Gen.question(notion, niveauPour(notion)) : null;
+      if (!item) {
+        afficherVide("Les questions de ce chapitre seront bientôt disponibles.");
+        return;
+      }
+      afficherItem(item, classe + " – " + chapitre + " · question " + compteur);
+    }
 
+    // Mode « Exercices » : une série d'exercices en plusieurs questions.
+    function nouvelleSerie() {
+      let chapitre = chapitreActuel();
+      if (!Gen.aExercices(chapitre)) {
+        afficherVide("Les exercices de ce chapitre seront bientôt disponibles.");
+        return;
+      }
+      serie = { exercices: [], num: 0, partie: -1, justes: 0, total: 0 };
+      for (let i = 0; i < Number(reglages.exercicesParSerie || 3); i++) {
+        let e = Gen.exercice(chapitre);
+        if (e) {
+          serie.exercices.push(e);
+        }
+      }
+      montrer("bilanSerie", false);
+      partieSuivante();
+    }
+
+    function partieSuivante() {
+      if (!serie) {
+        nouvelleSerie();
+        return;
+      }
+      serie.partie = serie.partie + 1;
+      if (serie.partie >= serie.exercices[serie.num].parties.length) {
+        serie.num = serie.num + 1;
+        serie.partie = 0;
+      }
+      if (serie.num >= serie.exercices.length) {
+        bilanSerie();
+        return;
+      }
+      let ex = serie.exercices[serie.num];
+      let item = ex.parties[serie.partie];
+      item.titreExercice = ex.titre;
+      afficherItem(item, "Exercice " + (serie.num + 1) + " sur " + serie.exercices.length + " : " + ex.titre + " · question " + item.partie + ")");
+    }
+
+    function bilanSerie() {
+      afficherVide("");
+      let zone = document.getElementById("bilanSerie");
+      zone.innerHTML = "";
+      let p = document.createElement("p");
+      p.innerHTML = "<strong>Série terminée !</strong>";
+      let p2 = document.createElement("p");
+      p2.textContent = "Questions réussies du premier coup : " + serie.justes + " sur " + serie.total + ".";
+      let b = document.createElement("button");
+      b.textContent = "Nouvelle série";
+      b.onclick = nouvelleSerie;
+      zone.appendChild(p);
+      zone.appendChild(p2);
+      zone.appendChild(b);
+      montrer("bilanSerie", true);
+      document.getElementById("titre").textContent = "Bilan de la série";
+    }
+
+    function afficherVide(texte) {
+      exercice = null;
+      effacerDiagnostic();
+      fermerRecherche();
+      cacherReformulation("exercice");
+      document.getElementById("titre").textContent = classeActuelle() + " – " + chapitreActuel();
+      montrer("contexte", false);
+      document.getElementById("enonce").textContent = texte;
+      document.getElementById("aide").textContent = "";
+      document.getElementById("message").textContent = "";
+      document.getElementById("zoneIndice").textContent = "";
+      document.getElementById("zoneVerification").style.display = "none";
+      ["reponse", "boutonVerifier", "boutonIndice", "boutonCorrection"].forEach(function (id) { document.getElementById(id).disabled = true; });
+      document.getElementById("boutonComprendre").style.display = "none";
+      document.getElementById("boutonSuivant").style.display = "none";
+      document.getElementById("essais").textContent = "";
+    }
+
+    function afficherItem(item, titre) {
+      exercice = item;
       essais = 0;
       numeroIndice = 0;
+      premierEssai = true;
+      debutItem = Date.now();
+      verificationDemandee = false;
+      derniereErreur = null;
+      derniereNotion = null;
+      effacerDiagnostic();
+      cacherReformulation("exercice");
+      fermerRecherche();
+      document.getElementById("titre").textContent = titre;
+      let contexte = document.getElementById("contexte");
+      if (item.contexte) {
+        contexte.innerHTML = "";
+        let b = document.createElement("b");
+        b.textContent = (item.titreExercice || "Situation") + " — ";
+        contexte.appendChild(b);
+        contexte.appendChild(document.createTextNode(item.contexte));
+        contexte.style.display = "block";
+      } else {
+        contexte.style.display = "none";
+      }
+      document.getElementById("enonce").textContent = (item.partie ? item.partie + ") " : "") + item.enonce;
+      document.getElementById("aide").textContent = item.aide || "";
       document.getElementById("reponse").value = "";
       document.getElementById("message").textContent = "";
       document.getElementById("zoneIndice").textContent = "";
       document.getElementById("essais").textContent = "Essais : 0";
-      document.getElementById("boutonCorrection").disabled = true;
-      effacerDiagnostic();
-      cacherReformulation("exercice");
-      verificationDemandee = false;
-      derniereErreur = null;
-      derniereNotion = null;
-      fermerRecherche();
       document.getElementById("zoneVerification").style.display = "none";
-
-      if (liste.length === 0) {
-        exercice = null;
-        document.getElementById("titre").textContent = classe + " – " + chapitre;
-        document.getElementById("enonce").textContent = "Les exercices de ce chapitre seront bientôt disponibles.";
-        document.getElementById("aide").textContent = "";
-        document.getElementById("reponse").disabled = true;
-        document.getElementById("boutonVerifier").disabled = true;
-        document.getElementById("boutonIndice").disabled = true;
-        document.getElementById("boutonComprendre").style.display = "none";
-        document.getElementById("boutonSuivant").style.display = "none";
-        return;
-      }
-
-      if (numeroExercice >= liste.length) {
-        numeroExercice = 0;
-      }
-      exercice = liste[numeroExercice];
-
-      document.getElementById("titre").textContent = classe + " – " + chapitre + " (exercice " + (numeroExercice + 1) + " sur " + liste.length + ")";
-      document.getElementById("enonce").textContent = exercice.enonce;
-      document.getElementById("aide").textContent = exercice.aide || "";
       document.getElementById("reponse").disabled = false;
       document.getElementById("boutonVerifier").disabled = false;
-      document.getElementById("boutonIndice").disabled = false;
+      document.getElementById("boutonIndice").disabled = !(item.indices && item.indices.length);
+      document.getElementById("boutonCorrection").disabled = true;
       document.getElementById("boutonComprendre").style.display = "inline-block";
-      document.getElementById("boutonSuivant").style.display = liste.length > 1 ? "inline-block" : "none";
+      document.getElementById("boutonSuivant").style.display = "inline-block";
+      document.getElementById("boutonSuivant").textContent = mode === "exercices" ? "Question suivante" : "Autre question";
     }
 
     // Met une réponse sous une forme standard : minuscules, sans accents,
@@ -498,20 +898,22 @@
     }
 
     // Cherche une explication à une réponse fausse absente du catalogue.
+    // Les nombres viennent de la question et, pour un exercice, de sa situation.
     function expliquerErreur(question, saisie) {
       let v = lireNombre(saisie);
       let b = lireNombre(nettoyer(question.reponses[0]));
       if (v === null || b === null) {
         return null;
       }
+      let texte = (question.contexte ? question.contexte + " " : "") + question.enonce;
       let egal = function (x, y) {
         return Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(y));
       };
-      let moins = /[−-]\s*\d|\(\s*[−-]/.test(question.enonce);
+      let moins = /[−-]\s*\d|\(\s*[−-]/.test(texte);
       if (egal(v, -b)) {
         return moins ? "signe" : "inattention";
       }
-      let N = nombresEnonce(question.enonce);
+      let N = nombresEnonce(texte);
       for (let i = 0; i < N.length; i++) {
         for (let j = 0; j < N.length; j++) {
           if (i === j) {
@@ -592,6 +994,39 @@
       zone.className = "";
     }
 
+    // ---------- Enregistrer chaque réponse (la base de données de l'outil) ----------
+    function noter(juste, type, saisie, autres) {
+      let d = Object.assign({
+        classe: classeActuelle(),
+        chapitre: chapitreActuel(),
+        mode: mode,
+        source: "exercice",
+        notion: exercice.notion || null,
+        enonce: (exercice.contexte ? exercice.contexte + " | " : "") + exercice.enonce,
+        reponseDonnee: saisie,
+        bonneReponse: exercice.reponses[0],
+        juste: juste,
+        typeErreur: type || null,
+        essai: essais,
+        dureeMs: Date.now() - debutItem,
+        genere: !!exercice.genere
+      }, autres || {});
+      if (!apercu) {
+        Donnees.enregistrerReponse(d);
+      }
+      // La maîtrise et la série se règlent sur le premier vrai essai.
+      if (premierEssai && type !== "inattention_signalee") {
+        premierEssai = false;
+        majMaitrise(exercice.notion, juste, questionBinaire(exercice));
+        if (serie && mode === "exercices") {
+          serie.total = serie.total + 1;
+          if (juste) {
+            serie.justes = serie.justes + 1;
+          }
+        }
+      }
+    }
+
     // ---------- Vérifier une réponse ----------
     // Règle de l'enseignante : quand l'erreur porte sur les chiffres ou le signe,
     // on demande d'abord à l'élève de vérifier. S'il corrige et trouve, c'était
@@ -602,7 +1037,11 @@
     let derniereNotion = null;   // notion précisée dans l'exercice pour cette erreur (si elle existe)
 
     function verifier() {
-      let saisie = nettoyer(document.getElementById("reponse").value);
+      if (!exercice) {
+        return;
+      }
+      let brute = document.getElementById("reponse").value;
+      let saisie = nettoyer(brute);
       let message = document.getElementById("message");
 
       if (saisie === "") {
@@ -614,16 +1053,14 @@
 
       if (estJuste(exercice, saisie)) {
         essais = essais + 1;
-        stats.reponses = stats.reponses + 1;
-        stats.bonnes = stats.bonnes + 1;
         document.getElementById("essais").textContent = "Essais : " + essais;
+        noter(true, null, brute, verificationDemandee ? { apresVerification: true } : {});
         effacerDiagnostic();
         fermerRecherche();
         if (verificationDemandee) {
-          stats.inattentionsCorrigees = stats.inattentionsCorrigees + 1;
-          message.textContent = "Bravo, tu as bien fait de vérifier : c'est juste ! " + exercice.correction;
+          message.textContent = "Bravo, tu as bien fait de vérifier : c'est juste ! " + (exercice.correction || "");
         } else {
-          message.textContent = "Bravo, c'est juste ! " + exercice.correction;
+          message.textContent = "Bravo, c'est juste ! " + (exercice.correction || "");
         }
         message.style.color = "#2f7a4f";
         return;
@@ -633,9 +1070,10 @@
       derniereErreur = erreurTrouvee ? erreurTrouvee.type : null;
       derniereNotion = (erreurTrouvee && erreurTrouvee.notion) || null;
 
-      // Erreur sur les chiffres : on demande de vérifier, une seule fois par exercice.
+      // Erreur sur les chiffres : on demande de vérifier, une seule fois par question.
       if (erreurTrouvee && erreurTrouvee.type === "inattention" && !verificationDemandee) {
         verificationDemandee = true;
+        noter(false, "inattention_signalee", brute);
         effacerDiagnostic();
         message.textContent = "";
         document.getElementById("zoneVerification").style.display = "block";
@@ -643,11 +1081,11 @@
       }
 
       essais = essais + 1;
-      stats.reponses = stats.reponses + 1;
       document.getElementById("essais").textContent = "Essais : " + essais;
 
       if (erreurTrouvee && erreurTrouvee.type === "inattention") {
         // L'élève a confirmé (ou garde une erreur de chiffres) : ce n'est plus une inattention.
+        noter(false, "confirmee_apres_verification", brute);
         effacerDiagnostic();
         message.textContent = "Ta réponse n'est pas juste. Cherchons ensemble d'où vient l'erreur.";
         message.style.color = "#a33b3b";
@@ -655,10 +1093,9 @@
         return;
       }
 
+      noter(false, erreurTrouvee ? erreurTrouvee.type : "non_prevue", brute);
       if (erreurTrouvee) {
-        let type = erreurTrouvee.type;
-        stats.erreurs[type] = (stats.erreurs[type] || 0) + 1;
-        afficherDiagnostic(type);
+        afficherDiagnostic(erreurTrouvee.type);
       } else {
         effacerDiagnostic();
       }
@@ -707,23 +1144,12 @@
     // Une notion est maîtrisée si la 1re réponse est juste ; après une
     // réponse fausse, une 2e question tranche. La notion de l'exercice est
     // toujours vérifiée par une question avant de renvoyer à l'exercice.
+    // Quand les 3 questions écrites d'une notion sont épuisées, l'outil en
+    // fabrique de nouvelles.
     let recherche = null;
 
     function notionExercice(ex) {
-      if (!ex) {
-        return null;
-      }
-      if (ex.notion && NOTIONS[ex.notion]) {
-        return ex.notion;
-      }
-      let classe = classeActuelle();
-      let chapitre = document.getElementById("chapitre").value;
-      let table = (typeof notionsExercices !== "undefined") && notionsExercices[classe] && notionsExercices[classe][chapitre];
-      if (!table || table.length === 0) {
-        return null;
-      }
-      let cle = table[Math.min(numeroExercice, table.length - 1)];
-      return NOTIONS[cle] ? cle : null;
+      return ex && ex.notion && NOTIONS[ex.notion] ? ex.notion : null;
     }
 
     function lancerRecherche() {
@@ -738,12 +1164,12 @@
         chemin: [depart],   // de la notion de l'exercice jusqu'à la notion en cours
         acquis: {},         // notion → true (maîtrisée) ou false (non maîtrisée)
         bloquante: null,    // la première notion bloquante trouvée
-        etat: "",           // "test", "aide" ou "fin"
+        etat: "",           // "test", "depart", "aide" ou "fin"
         cle: null,          // notion de la question posée
-        question: 0,
+        q: null,            // la question posée
         fausses: 0,
         essaisAide: 0,
-        vues: {},           // questions déjà posées, par notion
+        vues: {},           // questions écrites déjà posées, par notion
         posees: 0,
         cibles: [],         // notion mise en cause par l'erreur, si elle est sous l'exercice
         extras: []          // notion mise en cause par l'erreur, si elle n'est pas sous l'exercice
@@ -769,22 +1195,6 @@
     function montrerBoutonsRecherche(visible) {
       document.querySelectorAll("#zoneRecherche button").forEach(function (b) { b.style.display = visible ? "inline-block" : "none"; });
       document.getElementById("rechercheReponse").style.display = visible ? "inline-block" : "none";
-    }
-
-    // Choisit la prochaine question d'une notion, en évitant celles déjà posées.
-    function choisirQuestion(cle) {
-      let notion = NOTIONS[cle];
-      let vues = recherche.vues[cle] || [];
-      for (let i = 0; i < notion.questions.length; i++) {
-        if (!vues.includes(i)) {
-          return i;
-        }
-      }
-      return (vues.length) % notion.questions.length;
-    }
-
-    function texteChemin() {
-      return recherche.chemin.map(function (c) { return NOTIONS[c].nom; }).join(" → ");
     }
 
     // Vrai si la notion b se trouve sous la notion a (en suivant les flèches).
@@ -826,8 +1236,7 @@
       // Tous les prérequis de « haut » sont acquis : c'est ici qu'on aide.
       if (!recherche.bloquante) {
         recherche.bloquante = haut;
-        enregistrerLacune(haut, recherche.chemin.slice());
-        stats.erreurs["lacune:" + haut] = (stats.erreurs["lacune:" + haut] || 0) + 1;
+        enregistrerLacune(haut, recherche.chemin.slice(), "bloquante");
       }
       if (haut === recherche.depart) {
         verifierDepart();
@@ -849,13 +1258,30 @@
       poserRecherche("Revenons à la notion de l'exercice : " + NOTIONS[cle].nom);
     }
 
+    // Pose une question sur la notion en cours : d'abord les 3 questions
+    // écrites, puis des questions fabriquées.
     function poserRecherche(titre) {
       let cle = recherche.cle;
-      recherche.question = choisirQuestion(cle);
-      recherche.vues[cle] = (recherche.vues[cle] || []).concat([recherche.question]);
+      let vues = recherche.vues[cle] || [];
+      let libre = -1;
+      for (let i = 0; i < NOTIONS[cle].questions.length; i++) {
+        if (!vues.includes(i)) {
+          libre = i;
+          break;
+        }
+      }
+      let q = null;
+      if (libre >= 0) {
+        q = NOTIONS[cle].questions[libre];
+        recherche.vues[cle] = vues.concat([libre]);
+      } else {
+        q = Gen.question(cle, 1) || NOTIONS[cle].questions[vues.length % NOTIONS[cle].questions.length];
+        recherche.vues[cle] = vues.concat([-1]);
+      }
+      recherche.q = q;
       recherche.posees = recherche.posees + 1;
       document.getElementById("rechercheProgression").textContent = "Question " + recherche.posees + " · " + titre;
-      document.getElementById("rechercheQuestion").textContent = NOTIONS[cle].questions[recherche.question].enonce;
+      document.getElementById("rechercheQuestion").textContent = q.enonce;
       let champ = document.getElementById("rechercheReponse");
       champ.value = "";
       champ.focus();
@@ -883,13 +1309,23 @@
         return;
       }
       let cle = recherche.cle;
-      let q = NOTIONS[cle].questions[recherche.question];
-      let saisie = nettoyer(document.getElementById("rechercheReponse").value);
+      let q = recherche.q;
+      let brute = document.getElementById("rechercheReponse").value;
+      let saisie = nettoyer(brute);
       if (!neSaitPas && saisie === "") {
         document.getElementById("rechercheMessage").textContent = "Écris ta réponse, ou clique sur « Je ne sais pas ».";
         return;
       }
       let juste = !neSaitPas && reponseJuste(q, saisie);
+      // Chaque réponse du diagnostic est aussi enregistrée, et fait évoluer la maîtrise.
+      if (!apercu) {
+        Donnees.enregistrerReponse({
+          classe: classeActuelle(), chapitre: chapitreActuel(), mode: mode, source: "diagnostic", etape: recherche.etat,
+          notion: cle, enonce: q.enonce, reponseDonnee: neSaitPas ? "(je ne sais pas)" : brute, bonneReponse: q.reponses[0],
+          juste: juste, typeErreur: juste ? null : (neSaitPas ? "ne_sait_pas" : "diagnostic"), exerciceDeDepart: exercice.enonce, genere: !!q.genere
+        });
+      }
+      majMaitrise(cle, juste, questionBinaire(q));
 
       if (recherche.etat === "test") {
         if (!document.getElementById("rechercheMessage").textContent.startsWith("✅")) {
@@ -980,91 +1416,228 @@
       document.getElementById("rechercheQuestion").textContent = "« " + NOTIONS[cle].nom + " » n'est pas encore acquis.";
       document.getElementById("rechercheMessage").textContent = "📏 Rappel : " + NOTIONS[cle].rappel + " Demande à ton enseignant de revoir cette notion avec toi avant de reprendre l'exercice.";
       rouvrirExercice();
-      let liste = lireLacunes();
-      if (liste.length) {
-        liste[liste.length - 1].enseignant = cle;
-        sauverLacunes(liste);
+      enregistrerLacune(cle, recherche.chemin.slice(), "enseignant");
+    }
+
+    function enregistrerLacune(cle, chemin, type) {
+      if (apercu) {
+        return;
       }
-    }
-
-    // Les lacunes trouvées sont gardées sur l'appareil pour l'espace administration.
-    let memoireSecours = {};
-
-    function lireLacunes() {
-      try {
-        return JSON.parse(localStorage.getItem("mathsuivi-lacunes") || "[]");
-      } catch (e) {
-        return memoireSecours.lacunes || [];
-      }
-    }
-
-    function sauverLacunes(liste) {
-      memoireSecours.lacunes = liste;
-      try {
-        localStorage.setItem("mathsuivi-lacunes", JSON.stringify(liste));
-      } catch (e) {}
-    }
-
-    function enregistrerLacune(cle, chemin) {
-      let liste = lireLacunes();
-      liste.push({ notion: cle, chemin: chemin, classe: classeActuelle(), exercice: exercice.enonce, date: new Date().toLocaleDateString("fr-FR") });
-      sauverLacunes(liste);
+      Donnees.enregistrerLacune({ notion: cle, chemin: chemin, type: type, classe: classeActuelle(), chapitre: chapitreActuel(), exercice: exercice.enonce });
     }
 
     function indice() {
-      if (numeroIndice < exercice.indices.length) {
-        document.getElementById("zoneIndice").textContent = "Indice " + (numeroIndice + 1) + " : " + exercice.indices[numeroIndice];
+      let liste = exercice.indices || [];
+      if (numeroIndice < liste.length) {
+        document.getElementById("zoneIndice").textContent = "Indice " + (numeroIndice + 1) + " : " + liste[numeroIndice];
         numeroIndice = numeroIndice + 1;
-        stats.indices = stats.indices + 1;
+        if (!apercu) {
+          Donnees.enregistrerReponse({ classe: classeActuelle(), chapitre: chapitreActuel(), mode: mode, source: "indice", notion: exercice.notion || null, enonce: exercice.enonce, numeroIndice: numeroIndice });
+        }
       } else {
         document.getElementById("zoneIndice").textContent = "Tu as vu tous les indices. Essaie encore !";
       }
     }
 
     function correction() {
-      stats.corrections = stats.corrections + 1;
-      document.getElementById("message").textContent = "Correction : " + exercice.correction;
+      document.getElementById("message").textContent = "Correction : " + (exercice.correction || exercice.reponses[0]);
       document.getElementById("message").style.color = "#5e4f7e";
+      if (!apercu) {
+        Donnees.enregistrerReponse({ classe: classeActuelle(), chapitre: chapitreActuel(), mode: mode, source: "correction", notion: exercice.notion || null, enonce: exercice.enonce });
+      }
     }
 
-    // ===================== Administration =====================
-    function majStats() {
-      document.getElementById("statReponses").textContent = stats.reponses;
-      document.getElementById("statBonnes").textContent = stats.bonnes;
-      document.getElementById("statIndices").textContent = stats.indices;
-      document.getElementById("statCorrections").textContent = stats.corrections;
-
-
-      document.getElementById("statInattention").textContent = stats.inattentionsCorrigees;
-      let listeL = document.getElementById("listeLacunes");
-      listeL.innerHTML = "";
-      let compte = {};
-      lireLacunes().forEach(function (l) { compte[l.notion] = (compte[l.notion] || 0) + 1; });
-      Object.keys(compte).forEach(function (cle) {
-        let li = document.createElement("li");
-        li.textContent = (NOTIONS[cle] ? NOTIONS[cle].nom : cle) + " : " + compte[cle] + " fois";
-        listeL.appendChild(li);
-      });
-      if (listeL.children.length === 0) {
-        let li = document.createElement("li");
-        li.textContent = "Aucune lacune confirmée pour l'instant.";
-        listeL.appendChild(li);
+    // ===================== Espace enseignant =====================
+    async function enregistrerReglages() {
+      reglages = { essais: Number(document.getElementById("nbEssais").value), exercicesParSerie: Number(document.getElementById("nbExercices").value) };
+      MAX_ESSAIS = reglages.essais;
+      try {
+        await Donnees.sauverReglages(reglages);
+        document.getElementById("infoReglages").textContent = "C'est enregistré : " + reglages.essais + " essai(s) avant la correction, " + reglages.exercicesParSerie + " exercices par série.";
+      } catch (e) {
+        document.getElementById("infoReglages").textContent = "Enregistrement impossible : " + e.message;
       }
+    }
 
-      let liste = document.getElementById("listeErreurs");
-      liste.innerHTML = "";
-      let types = Object.keys(stats.erreurs);
-      if (types.length === 0) {
-        let li = document.createElement("li");
-        li.textContent = "Aucune erreur typique repérée pendant cette séance.";
-        liste.appendChild(li);
+    async function creerCodes() {
+      let classe = document.getElementById("classeCodes").value;
+      let nombre = Math.max(1, Math.min(60, Number(document.getElementById("nombreCodes").value) || 1));
+      let zone = document.getElementById("nouveauxCodes");
+      zone.textContent = "Création des codes…";
+      try {
+        let liste = await Donnees.creerCodes(classe, nombre);
+        zone.innerHTML = "";
+        let titre = document.createElement("p");
+        titre.innerHTML = "<strong>Nouveaux codes pour la classe " + classe + "</strong> (écrivez le nom de l'élève à côté, sur papier) :";
+        zone.appendChild(titre);
+        let table = document.createElement("table");
+        liste.forEach(function (code, i) {
+          let tr = document.createElement("tr");
+          let td1 = document.createElement("td");
+          td1.textContent = (i + 1) + ".";
+          let td2 = document.createElement("td");
+          td2.className = "codes";
+          td2.textContent = code;
+          let td3 = document.createElement("td");
+          td3.textContent = "Nom : ……………………………………";
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tr.appendChild(td3);
+          table.appendChild(tr);
+        });
+        zone.appendChild(table);
+        let b = document.createElement("button");
+        b.className = "secondaire";
+        b.textContent = "🖨️ Imprimer cette liste";
+        b.onclick = function () {
+          document.body.classList.add("imprimer");
+          window.print();
+          document.body.classList.remove("imprimer");
+        };
+        zone.appendChild(b);
+        chargerEnseignant();
+      } catch (e) {
+        zone.textContent = e.message;
       }
-      for (let type of types) {
-        if (type.startsWith("lacune:")) {
-          continue;
+    }
+
+    function ligneTableau(table, cellules, entete) {
+      let tr = document.createElement("tr");
+      cellules.forEach(function (c) {
+        let td = document.createElement(entete ? "th" : "td");
+        if (c instanceof HTMLElement) {
+          td.appendChild(c);
+        } else {
+          td.textContent = c;
         }
+        tr.appendChild(td);
+      });
+      table.appendChild(tr);
+    }
+
+    async function chargerEnseignant() {
+      document.getElementById("nbEssais").value = String(reglages.essais || 3);
+      document.getElementById("nbExercices").value = String(reglages.exercicesParSerie || 3);
+      let zoneCodes = document.getElementById("listeCodes");
+      let zoneSuivi = document.getElementById("suiviEleves");
+      zoneSuivi.textContent = "Chargement…";
+      try {
+        let codes = await Donnees.listerCodes();
+        let reponses = await Donnees.toutesReponses();
+        let maitrises = await Donnees.toutesMaitrises();
+        let lacunes = await Donnees.toutesLacunes();
+        codes.sort(function (a, b) { return (a.classe + a.code).localeCompare(b.classe + b.code); });
+
+        // Liste des codes, avec activation / désactivation
+        zoneCodes.innerHTML = "";
+        let t1 = document.createElement("table");
+        ligneTableau(t1, ["Code", "Classe", "État", ""], true);
+        codes.forEach(function (c) {
+          let b = document.createElement("button");
+          b.className = "secondaire";
+          b.textContent = c.actif === false ? "Réactiver" : "Désactiver";
+          b.onclick = async function () { await Donnees.changerCode(c.code, c.actif === false); chargerEnseignant(); };
+          let code = document.createElement("span");
+          code.className = "codes";
+          code.textContent = c.code;
+          ligneTableau(t1, [code, c.classe, c.actif === false ? "désactivé" : "actif", b]);
+        });
+        zoneCodes.appendChild(t1);
+
+        // Suivi : une ligne par élève
+        zoneSuivi.innerHTML = "";
+        let t2 = document.createElement("table");
+        ligneTableau(t2, ["Code", "Classe", "Réponses", "Réussite", "Notions maîtrisées", "Dernière notion bloquante", "À voir"], true);
+        codes.forEach(function (c) {
+          let sesReponses = reponses.filter(function (r) { return (r.code || "").toUpperCase() === c.code && r.juste !== undefined && r.typeErreur !== "inattention_signalee"; });
+          let justes = sesReponses.filter(function (r) { return r.juste; }).length;
+          let m = maitrises.find(function (x) { return (x.code || "").toUpperCase() === c.code; });
+          let notions = m && m.notions ? Object.keys(m.notions) : [];
+          let maitrisees = notions.filter(function (n) { return m.notions[n] >= SEUIL_MAITRISE; }).length;
+          let sesLacunes = lacunes.filter(function (l) { return (l.code || "").toUpperCase() === c.code; }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+          let derniere = sesLacunes.filter(function (l) { return l.type === "bloquante"; }).pop();
+          let enseignant = sesLacunes.filter(function (l) { return l.type === "enseignant"; }).pop();
+          ligneTableau(t2, [c.code, c.classe, String(sesReponses.length),
+            sesReponses.length ? Math.round(100 * justes / sesReponses.length) + " %" : "—",
+            notions.length ? maitrisees + " / " + notions.length : "—",
+            derniere ? (NOTIONS[derniere.notion] ? NOTIONS[derniere.notion].nom : derniere.notion) : "—",
+            enseignant ? "⚠️ " + (NOTIONS[enseignant.notion] ? NOTIONS[enseignant.notion].nom : enseignant.notion) : ""]);
+        });
+        zoneSuivi.appendChild(t2);
+      } catch (e) {
+        zoneSuivi.textContent = "Chargement impossible : " + e.message;
+      }
+    }
+
+    // Toutes les réponses, en CSV (pour Excel et pour l'entraînement du modèle).
+    async function exporterReponses() {
+      let reponses = await Donnees.toutesReponses();
+      let colonnes = ["date", "code", "classe", "chapitre", "mode", "source", "etape", "notion", "enonce", "reponseDonnee", "bonneReponse", "juste", "typeErreur", "essai", "dureeMs", "genere", "apresVerification", "exerciceDeDepart"];
+      let echapper = function (v) {
+        if (v === undefined || v === null) return "";
+        let s = String(v);
+        return /[";\n]/.test(s) ? "\"" + s.replace(/"/g, "\"\"") + "\"" : s;
+      };
+      let lignes = [colonnes.join(";")].concat(reponses.map(function (r) { return colonnes.map(function (c) { return echapper(r[c]); }).join(";"); }));
+      let fichier = new Blob(["\ufeff" + lignes.join("\n")], { type: "text/csv;charset=utf-8" });
+      let lien = document.createElement("a");
+      lien.href = URL.createObjectURL(fichier);
+      lien.download = "mathsuivi-reponses.csv";
+      document.body.appendChild(lien);
+      lien.click();
+      lien.remove();
+    }
+
+    // ===================== Espace administration =====================
+    async function chargerAdministration() {
+      let zone = document.getElementById("statsClasses");
+      zone.textContent = "Chargement…";
+      try {
+        let reponses = (await Donnees.toutesReponses()).filter(function (r) { return r.juste !== undefined && r.typeErreur !== "inattention_signalee"; });
+        let lacunes = await Donnees.toutesLacunes();
+
+        // Par classe
+        zone.innerHTML = "";
+        let table = document.createElement("table");
+        ligneTableau(table, ["Classe", "Élèves actifs", "Réponses", "Réussite"], true);
+        Object.keys(programme).forEach(function (classe) {
+          let r = reponses.filter(function (x) { return x.classe === classe; });
+          let eleves = r.map(function (x) { return x.code; }).filter(function (c, i, l) { return l.indexOf(c) === i; }).length;
+          let justes = r.filter(function (x) { return x.juste; }).length;
+          ligneTableau(table, [classe, String(eleves), String(r.length), r.length ? Math.round(100 * justes / r.length) + " %" : "—"]);
+        });
+        zone.appendChild(table);
+
+        // Notions bloquantes
+        let compte = {};
+        lacunes.filter(function (l) { return l.type === "bloquante"; }).forEach(function (l) { compte[l.notion] = (compte[l.notion] || 0) + 1; });
+        remplirListe("listeLacunes", compte, function (cle) { return NOTIONS[cle] ? NOTIONS[cle].nom : cle; }, "Aucune notion bloquante trouvée pour l'instant.");
+
+        // Erreurs
+        let erreurs = {};
+        reponses.forEach(function (r) {
+          if (r.typeErreur && typesErreurs[r.typeErreur]) erreurs[r.typeErreur] = (erreurs[r.typeErreur] || 0) + 1;
+        });
+        remplirListe("listeErreurs", erreurs, function (t) { return typesErreurs[t].nom; }, "Aucune erreur enregistrée pour l'instant.");
+
+        document.getElementById("statInattention").textContent = reponses.filter(function (r) { return r.apresVerification; }).length;
+      } catch (e) {
+        zone.textContent = "Chargement impossible : " + e.message;
+      }
+    }
+
+    function remplirListe(id, compte, nom, vide) {
+      let liste = document.getElementById(id);
+      liste.innerHTML = "";
+      let cles = Object.keys(compte).sort(function (a, b) { return compte[b] - compte[a]; }).slice(0, 10);
+      cles.forEach(function (cle) {
         let li = document.createElement("li");
-        li.textContent = typesErreurs[type].nom + " : " + stats.erreurs[type] + " fois";
+        li.textContent = nom(cle) + " : " + compte[cle] + " fois";
+        liste.appendChild(li);
+      });
+      if (cles.length === 0) {
+        let li = document.createElement("li");
+        li.textContent = vide;
         liste.appendChild(li);
       }
     }
@@ -1151,6 +1724,12 @@
           if (!NOTIONS[n]) alertes.push("notionsErreurs : notion inconnue « " + n + " » pour « " + type + " ».");
         });
       }
+      // Les fabriques de questions doivent porter sur des notions de la carte.
+      if (typeof Gen !== "undefined") {
+        Gen.notionsAvecFabrique().forEach(function (n) {
+          if (!NOTIONS[n]) alertes.push("generateurs.js : fabrique pour une notion inconnue « " + n + " ».");
+        });
+      }
       alertes = alertes.filter(function (a, i) { return alertes.indexOf(a) === i; });
       alertes.forEach(function (a) { console.warn("MathSuivi : " + a); });
       return alertes;
@@ -1167,11 +1746,18 @@
         verifier();
       }
     });
+    document.getElementById("codeEleve").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        connecterEleve();
+      }
+    });
+    document.getElementById("mdpPersonnel").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        connecterPersonnel();
+      }
+    });
 
-    verifierCarte();
-    remplirClasses();
-    changerClasse();
-    afficherEspace("eleve");
+    demarrer();
   </script>
 </body>
 </html>
