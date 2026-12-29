@@ -114,6 +114,26 @@ const typesErreurs = {
     regle: "∈ (appartient) relie un point à un ensemble : A ∈ (d). ⊂ (est inclus) relie deux ensembles de points : [AB] ⊂ (d).",
     astuce: "Un point est un « élément » : on utilise ∈. Un segment, une droite ou une demi-droite sont des « ensembles de points » : on utilise ⊂."
   },
+  "notation_figure": {
+    nom: "Notation des figures mal lue",
+    regle: "[AB] est le segment, (AB) la droite, [AB) la demi-droite d'origine A passant par B, et AB la longueur. Dans l'angle ABC (chapeau sur B), la lettre du milieu est le sommet.",
+    astuce: "Le crochet ferme du côté où la figure s'arrête ; la parenthèse montre qu'elle continue. Pour un angle, regarde toujours la lettre du milieu."
+  },
+  "division_euclidienne": {
+    nom: "Division décimale au lieu de la division euclidienne",
+    regle: "Dans une division euclidienne, on s'arrête à la partie entière : le quotient est un nombre entier, et il reste un reste plus petit que le diviseur.",
+    astuce: "Pose la division sans aller après la virgule : a = b × q + r, avec r < b."
+  },
+  "inattention": {
+    nom: "Faute d'inattention",
+    regle: "Ta méthode est peut-être juste, mais une faute s'est glissée en écrivant la réponse : un chiffre changé ou un signe ajouté.",
+    astuce: "Concentre-toi : relis ta réponse avant de valider et compare-la à ton brouillon."
+  },
+  "calcul": {
+    nom: "Erreur de calcul",
+    regle: "La démarche est bonne, mais le résultat du calcul est faux.",
+    astuce: "Refais le calcul en posant l'opération, puis vérifie-le avec l'opération inverse."
+  },
   "geometrie": {
     nom: "Réponse incohérente avec la figure",
     regle: "Une réponse doit toujours être possible sur la figure : une partie d'un segment est plus courte que le segment ; une droite et une demi-droite sont illimitées, on ne peut pas les mesurer.",
@@ -1310,211 +1330,6 @@ const programme = {
 };
 
 // =====================================================
-// TESTS DIAGNOSTIQUES (première connexion)
-// Une seule tentative par question, sans indice.
-// « notion » sert à dire à l'élève ce qu'il maîtrise ou non.
-// Une classe sans test passe directement au travail par chapitre.
-// =====================================================
-
-const testsDiagnostiques = {
-  "6e": [
-    {
-      notion: "Tables de multiplication",
-      enonce: "Calcule : 6 × 8",
-      reformulation: "Combien font 6 fois 8 ?",
-      reponses: ["48"],
-      erreurs: [
-        { reponse: "42", type: "table" },
-        { reponse: "54", type: "table" },
-        { reponse: "56", type: "table" },
-        { reponse: "14", type: "operation" }
-      ]
-    },
-    {
-      notion: "Tables de multiplication",
-      enonce: "Calcule : 9 × 7",
-      reformulation: "Combien font 9 fois 7 ?",
-      reponses: ["63"],
-      erreurs: [
-        { reponse: "56", type: "table" },
-        { reponse: "72", type: "table" },
-        { reponse: "54", type: "table" },
-        { reponse: "16", type: "operation" }
-      ]
-    },
-    {
-      notion: "Addition posée",
-      enonce: "Calcule : 345 + 278",
-      reformulation: "Additionne 345 et 278. Tu peux poser l'addition en colonnes.",
-      reponses: ["623"],
-      erreurs: [
-        { reponse: "513", type: "retenue" },
-        { reponse: "67", type: "operation" }
-      ]
-    },
-    {
-      notion: "Soustraction posée",
-      enonce: "Calcule : 503 − 128",
-      reformulation: "Enlève 128 à 503. Tu peux poser la soustraction en colonnes.",
-      reponses: ["375"],
-      erreurs: [
-        { reponse: "425", type: "soustraction" },
-        { reponse: "631", type: "operation" }
-      ]
-    },
-    {
-      notion: "Multiplication posée",
-      enonce: "Calcule : 23 × 5",
-      reformulation: "Combien font 23 fois 5 ?",
-      reponses: ["115"],
-      erreurs: [
-        { reponse: "105", type: "retenue" },
-        { reponse: "28", type: "operation" }
-      ]
-    },
-    {
-      notion: "Division",
-      enonce: "Calcule : 84 ÷ 4",
-      reformulation: "On partage 84 en 4 parts égales. Combien y a-t-il dans chaque part ?",
-      reponses: ["21"],
-      erreurs: [
-        { reponse: "336", type: "operation" },
-        { reponse: "88", type: "operation" },
-        { reponse: "80", type: "operation" }
-      ]
-    },
-    {
-      notion: "Nombres décimaux",
-      enonce: "Calcule : 2,5 + 1,35",
-      reformulation: "Additionne 2,5 et 1,35. Aligne bien les virgules.",
-      reponses: ["3.85"],
-      erreurs: [
-        { reponse: "1.6", type: "virgule" },
-        { reponse: "3.4", type: "virgule" },
-        { reponse: "3.40", type: "virgule" }
-      ]
-    },
-    {
-      notion: "Fractions simples",
-      enonce: "Quelle est la moitié de 18 ?",
-      reformulation: "On partage 18 en 2 parts égales. Combien y a-t-il dans chaque part ?",
-      reponses: ["9"],
-      erreurs: [
-        { reponse: "36", type: "operation" }
-      ]
-    }
-  ],
-
-  "3e": [
-    {
-      notion: "Nombres relatifs",
-      enonce: "Calcule : (−3) × (−4)",
-      reformulation: "Multiplie 3 par 4. Puis trouve le signe : moins fois moins donne plus.",
-      reponses: ["12"],
-      erreurs: [
-        { reponse: "-12", type: "signe" },
-        { reponse: "-7", type: "operation" },
-        { reponse: "7", type: "operation" }
-      ]
-    },
-    {
-      notion: "Fractions",
-      enonce: "Calcule : 2/3 + 1/6",
-      reformulation: "Mets les deux fractions sur le même bas (6), puis additionne les hauts.",
-      reponses: ["5/6", "10/12"],
-      erreurs: [
-        { reponse: "3/9", type: "fraction" },
-        { reponse: "1/3", type: "fraction" }
-      ]
-    },
-    {
-      notion: "Équations",
-      enonce: "Résous : 2x + 3 = 11. Que vaut x ?",
-      reformulation: "Trouve le nombre x. Si on le multiplie par 2 et qu'on ajoute 3, on doit trouver 11.",
-      reponses: ["4"],
-      erreurs: [
-        { reponse: "7", type: "equation" },
-        { reponse: "5.5", type: "equation" },
-        { reponse: "8", type: "equation" }
-      ]
-    },
-    {
-      notion: "Puissances",
-      enonce: "Calcule : 3² + 4²",
-      reformulation: "3² veut dire 3 × 3, et 4² veut dire 4 × 4. Calcule les deux, puis additionne.",
-      reponses: ["25"],
-      erreurs: [
-        { reponse: "14", type: "puissance" },
-        { reponse: "49", type: "puissance" }
-      ]
-    },
-    {
-      notion: "Priorités des opérations",
-      enonce: "Calcule : 7 + 3 × 5",
-      reformulation: "Calcule 7 + 3 × 5. Attention : la multiplication se fait avant l'addition.",
-      reponses: ["22"],
-      erreurs: [
-        { reponse: "50", type: "priorite" }
-      ]
-    },
-    {
-      notion: "Nombres décimaux",
-      enonce: "Calcule : 0,4 × 0,5",
-      reformulation: "Multiplie d'abord 4 par 5. Puis compte combien de chiffres il y a après la virgule dans les deux nombres de départ.",
-      reponses: ["0.2", "0.20"],
-      erreurs: [
-        { reponse: "2", type: "virgule" },
-        { reponse: "0.02", type: "virgule" },
-        { reponse: "0.9", type: "operation" }
-      ]
-    }
-  ]
-};
-
-// Les deux séries de terminale ont le même test de prérequis.
-testsDiagnostiques["Tle A"] = [
-  {
-    notion: "Équations",
-    enonce: "Résous : 2x − 6 = 0. Que vaut x ?",
-    reformulation: "Trouve le nombre x. Si on le multiplie par 2 et qu'on enlève 6, on doit trouver 0.",
-    reponses: ["3"],
-    erreurs: [
-      { reponse: "-3", type: "equation" },
-      { reponse: "12", type: "equation" }
-    ]
-  },
-  {
-    notion: "Calcul avec une fonction",
-    enonce: "f(x) = x² − 3x. Calcule f(4).",
-    reformulation: "Remplace x par 4 dans x² − 3x, puis calcule.",
-    reponses: ["4"],
-    erreurs: [
-      { reponse: "-4", type: "puissance" }
-    ]
-  },
-  {
-    notion: "Fractions",
-    enonce: "Calcule les 3/4 de 20.",
-    reformulation: "Divise 20 en 4 parts égales, puis prends 3 de ces parts.",
-    reponses: ["15"],
-    erreurs: [
-      { reponse: "5", type: "fraction" }
-    ]
-  },
-  {
-    notion: "Pourcentages",
-    enonce: "Un prix de 50 F augmente de 20 %. Quel est le nouveau prix, en F ?",
-    reformulation: "Calcule d'abord 20 % de 50 F. Puis ajoute ce montant au prix de départ.",
-    reponses: ["60"],
-    erreurs: [
-      { reponse: "70", type: "pourcentage" },
-      { reponse: "10", type: "pourcentage" }
-    ]
-  }
-];
-testsDiagnostiques["Tle D"] = testsDiagnostiques["Tle A"];
-
-// =====================================================
 // LEXIQUE : mots expliqués sous la question quand l'élève
 // clique sur « Je ne comprends pas la question ».
 // Pour ajouter un mot : copiez une ligne et changez-la.
@@ -1590,3 +1405,495 @@ const lexique = [
   { mot: "intégrale", sens: "aire sous la courbe, calculée avec une primitive" },
   { mot: "intérêts composés", sens: "chaque année les intérêts s'ajoutent au capital et rapportent à leur tour" },
 ];
+
+// =====================================================
+// CARTE DES NOTIONS (6e, 3e, terminale)
+// Chaque notion indique ses prérequis : ce sont les flèches de la carte.
+// Quand un élève confirme une mauvaise réponse, l'assistant part de la
+// notion de l'exercice et vérifie ses prérequis. Si un prérequis n'est pas
+// maîtrisé, il descend d'un cran et vérifie les prérequis de ce prérequis.
+// Il s'arrête à la première notion non maîtrisée dont tous les prérequis
+// sont acquis : c'est la notion bloquante. Il aide l'élève à cet endroit,
+// puis le fait remonter jusqu'à l'exercice de départ.
+// Une notion est maîtrisée si la 1re réponse est juste ; après une réponse
+// fausse, une autre question confirme : deux fausses = non maîtrisée.
+// Pour relier un exercice à sa notion : notion: "tables" dans l'exercice.
+// =====================================================
+const carteNotions = {
+
+  // ---------- Bases du primaire et de la 6e ----------
+  "numeration": {
+    nom: "Position des chiffres (unités, dizaines, centaines)",
+    niveau: "6e",
+    prerequis: [],
+    rappel: "Dans 3 527 : 7 est le chiffre des unités, 2 celui des dizaines, 5 celui des centaines, 3 celui des milliers. On compte les rangs depuis la droite.",
+    questions: [
+      { enonce: "Dans 3 527, quel est le chiffre des dizaines ?", reponses: ["2"] },
+      { enonce: "Dans 4 086, quel est le chiffre des centaines ?", reponses: ["0"] },
+      { enonce: "Dans 7 315, quel est le chiffre des unités ?", reponses: ["5"] }
+    ]
+  },
+  "addition": {
+    nom: "Addition posée avec retenue",
+    niveau: "6e",
+    prerequis: ["numeration"],
+    rappel: "On aligne les unités sous les unités. On commence par la droite ; si une colonne dépasse 9, on écrit les unités et on retient 1 dans la colonne suivante.",
+    questions: [
+      { enonce: "Calcule : 47 + 38", reponses: ["85"] },
+      { enonce: "Calcule : 256 + 178", reponses: ["434"] },
+      { enonce: "Calcule : 69 + 25", reponses: ["94"] }
+    ]
+  },
+  "soustraction": {
+    nom: "Soustraction posée avec retenue",
+    niveau: "6e",
+    prerequis: ["addition"],
+    rappel: "Si le chiffre du haut est plus petit, on ajoute 10 en haut et on ajoute 1 au chiffre du bas de la colonne suivante. On vérifie avec une addition.",
+    questions: [
+      { enonce: "Calcule : 52 − 27", reponses: ["25"] },
+      { enonce: "Calcule : 403 − 158", reponses: ["245"] },
+      { enonce: "Calcule : 81 − 46", reponses: ["35"] }
+    ]
+  },
+  "tables": {
+    nom: "Tables de multiplication",
+    niveau: "6e",
+    prerequis: ["addition"],
+    rappel: "Les tables de 1 à 10 se savent par cœur. 7 × 8, c'est 7 ajouté 8 fois : 56. Astuce : 5, 6, 7, 8 → 56 = 7 × 8.",
+    questions: [
+      { enonce: "Calcule : 7 × 8", reponses: ["56"] },
+      { enonce: "Calcule : 6 × 9", reponses: ["54"] },
+      { enonce: "Calcule : 8 × 4", reponses: ["32"] }
+    ]
+  },
+  "multiplication": {
+    nom: "Multiplication posée",
+    niveau: "6e",
+    prerequis: ["tables", "addition"],
+    rappel: "On multiplie chaque chiffre en commençant par les unités, et on ajoute les retenues : 27 × 4 = 7 × 4 (28, je pose 8, je retiens 2) puis 2 × 4 + 2 = 10. Résultat : 108.",
+    questions: [
+      { enonce: "Calcule : 23 × 4", reponses: ["92"] },
+      { enonce: "Calcule : 36 × 5", reponses: ["180"] },
+      { enonce: "Calcule : 125 × 3", reponses: ["375"] }
+    ]
+  },
+  "division": {
+    nom: "Division",
+    niveau: "6e",
+    prerequis: ["tables", "soustraction"],
+    rappel: "Diviser 84 par 4, c'est chercher le nombre qui, multiplié par 4, donne 84 : c'est 21. On s'aide des tables.",
+    questions: [
+      { enonce: "Calcule : 84 ÷ 4", reponses: ["21"] },
+      { enonce: "Calcule : 96 ÷ 8", reponses: ["12"] },
+      { enonce: "Calcule : 75 ÷ 5", reponses: ["15"] }
+    ]
+  },
+  "division_euclidienne": {
+    nom: "Division euclidienne (quotient et reste)",
+    niveau: "6e",
+    prerequis: ["division", "multiplication", "soustraction"],
+    rappel: "a = b × q + r, avec r plus petit que b. On s'arrête à la partie entière : 17 ÷ 5 donne q = 3 et r = 2, car 17 = 5 × 3 + 2.",
+    questions: [
+      { enonce: "Dans la division euclidienne de 17 par 5, quel est le quotient ?", reponses: ["3"] },
+      { enonce: "Dans la division euclidienne de 29 par 4, quel est le reste ?", reponses: ["1"] },
+      { enonce: "Dans la division euclidienne de 50 par 7, quel est le quotient ?", reponses: ["7"] }
+    ]
+  },
+  "decimaux": {
+    nom: "Calcul avec des nombres décimaux",
+    niveau: "6e",
+    prerequis: ["numeration", "addition", "soustraction", "multiplication"],
+    rappel: "Pour additionner ou soustraire, on aligne les virgules. Pour multiplier, on calcule sans virgule puis on place autant de chiffres après la virgule qu'il y en a en tout : 0,3 × 0,2 = 0,06.",
+    questions: [
+      { enonce: "Calcule : 2,5 + 1,35", reponses: ["3,85"] },
+      { enonce: "Calcule : 0,4 × 0,2", reponses: ["0,08"] },
+      { enonce: "Calcule : 4,2 − 1,5", reponses: ["2,7"] }
+    ]
+  },
+  "priorites": {
+    nom: "Priorités des opérations",
+    niveau: "6e",
+    prerequis: ["addition", "soustraction", "multiplication", "division"],
+    rappel: "On calcule d'abord les parenthèses, puis les multiplications et divisions, enfin les additions et soustractions, de gauche à droite.",
+    questions: [
+      { enonce: "Calcule : 2 + 3 × 4", reponses: ["14"] },
+      { enonce: "Calcule : 20 − 2 × 5", reponses: ["10"] },
+      { enonce: "Calcule : (2 + 3) × 4", reponses: ["20"] }
+    ]
+  },
+  "operations_inverses": {
+    nom: "Opérations inverses (égalités à trou)",
+    niveau: "6e",
+    prerequis: ["multiplication", "division", "addition", "soustraction"],
+    rappel: "Pour trouver le nombre caché, on fait l'opération inverse : … + 4 = 9, donc … = 9 − 4 ; … × 3 = 12, donc … = 12 ÷ 3.",
+    questions: [
+      { enonce: "Complète : … + 4 = 9", reponses: ["5"] },
+      { enonce: "Complète : … × 3 = 12", reponses: ["4"] },
+      { enonce: "Complète : 20 ÷ … = 5", reponses: ["4"] }
+    ]
+  },
+  "probleme_operations": {
+    nom: "Choisir les opérations dans un problème",
+    niveau: "6e",
+    prerequis: ["multiplication", "addition", "soustraction", "division"],
+    rappel: "On repère ce qu'on cherche, puis les mots clés : « en tout » → addition, « chaque » ou « le kilo » → multiplication, « reste » ou « rendre » → soustraction, « partager » → division.",
+    questions: [
+      { enonce: "Un cahier coûte 250 F. Combien coûtent 3 cahiers, en F ?", reponses: ["750"] },
+      { enonce: "Awa a 1 000 F et dépense 650 F. Combien lui reste-t-il, en F ?", reponses: ["350"] },
+      { enonce: "On partage 60 bonbons entre 4 enfants. Combien chacun en reçoit-il ?", reponses: ["15"] }
+    ]
+  },
+  "geometrie_vocabulaire": {
+    nom: "Points, droites, segments et leurs notations",
+    niveau: "6e",
+    prerequis: [],
+    rappel: "[AB] est le segment, (AB) la droite, [AB) la demi-droite d'origine A. Un point appartient (∈) à une droite ; un segment est inclus (⊂) dans une droite. Par deux points distincts passe une seule droite.",
+    questions: [
+      { enonce: "Vrai ou faux : la droite (AB) a une longueur qu'on peut mesurer.", reponses: ["faux"] },
+      { enonce: "Combien de droites passent par deux points distincts A et B ?", reponses: ["1", "une"] },
+      { enonce: "Quel symbole écrit-on entre A et (d) si A est sur la droite (d) : ∈ ou ⊂ ?", reponses: ["∈", "appartient"] }
+    ]
+  },
+  "longueurs": {
+    nom: "Longueurs sur une droite",
+    niveau: "6e",
+    prerequis: ["addition", "soustraction", "decimaux"],
+    rappel: "Si A, B, C sont alignés dans cet ordre, AC = AB + BC, et donc BC = AC − AB. Un milieu partage un segment en deux longueurs égales.",
+    questions: [
+      { enonce: "A, B, C sont alignés dans cet ordre, AB = 4 cm et BC = 3 cm. Combien mesure AC, en cm ?", reponses: ["7"] },
+      { enonce: "AC = 10 cm et AB = 6 cm (A, B, C dans cet ordre). Combien mesure BC, en cm ?", reponses: ["4"] },
+      { enonce: "[EF] mesure 8 cm et M est son milieu. Combien mesure EM, en cm ?", reponses: ["4"] }
+    ]
+  },
+  "perimetre": {
+    nom: "Périmètre",
+    niveau: "6e",
+    prerequis: ["addition", "multiplication"],
+    rappel: "Le périmètre, c'est le tour de la figure : on additionne les longueurs de tous les côtés.",
+    questions: [
+      { enonce: "Quel est le périmètre d'un carré de côté 5 cm, en cm ?", reponses: ["20"] },
+      { enonce: "Quel est le périmètre d'un rectangle de 6 cm sur 2 cm, en cm ?", reponses: ["16"] },
+      { enonce: "Quel est le périmètre d'un triangle de côtés 3, 4 et 5 cm, en cm ?", reponses: ["12"] }
+    ]
+  },
+  "fractions_simples": {
+    nom: "Fractions de même dénominateur",
+    niveau: "6e",
+    prerequis: ["addition", "multiplication"],
+    rappel: "Quand les dénominateurs sont égaux, on additionne les numérateurs et on garde le dénominateur : 1/5 + 2/5 = 3/5.",
+    questions: [
+      { enonce: "Calcule : 1/5 + 2/5", reponses: ["3/5"] },
+      { enonce: "Calcule : 3/7 + 2/7", reponses: ["5/7"] },
+      { enonce: "Calcule : 4/9 + 1/9", reponses: ["5/9"] }
+    ]
+  },
+  "relatifs_addition": {
+    nom: "Addition de nombres relatifs",
+    niveau: "6e",
+    prerequis: ["addition", "soustraction"],
+    rappel: "Deux nombres de signes contraires : on soustrait leurs distances à zéro et on garde le signe du plus éloigné de zéro : (−7) + 3 = −4.",
+    questions: [
+      { enonce: "Calcule : (−5) + 3", reponses: ["-2"] },
+      { enonce: "Calcule : (−2) + (−6)", reponses: ["-8"] },
+      { enonce: "Calcule : 4 + (−9)", reponses: ["-5"] }
+    ]
+  },
+
+  // ---------- 3e ----------
+  "relatifs": {
+    nom: "Calcul avec les nombres relatifs (règle des signes)",
+    niveau: "3e",
+    prerequis: ["relatifs_addition", "tables"],
+    rappel: "Produit ou quotient : deux signes pareils donnent +, deux signes contraires donnent −. Soustraire un nombre, c'est ajouter son opposé.",
+    questions: [
+      { enonce: "Calcule : (−4) × 3", reponses: ["-12"] },
+      { enonce: "Calcule : (−6) × (−5)", reponses: ["30"] },
+      { enonce: "Calcule : 5 − (−3)", reponses: ["8"] }
+    ]
+  },
+  "fractions": {
+    nom: "Calcul avec des fractions (dénominateurs différents, produit, quotient)",
+    niveau: "3e",
+    prerequis: ["fractions_simples", "multiplication", "division"],
+    rappel: "Pour additionner, on met au même dénominateur. Pour multiplier, numérateur × numérateur et dénominateur × dénominateur. Diviser, c'est multiplier par l'inverse. On simplifie à la fin.",
+    questions: [
+      { enonce: "Calcule : 1/2 + 1/3", reponses: ["5/6"] },
+      { enonce: "Calcule : 2/3 × 3/4", reponses: ["1/2", "6/12"] },
+      { enonce: "Calcule : (1/2) ÷ (1/4)", reponses: ["2"] }
+    ]
+  },
+  "fractions_relatives": {
+    nom: "Fractions avec des nombres négatifs",
+    niveau: "3e",
+    prerequis: ["fractions", "relatifs"],
+    rappel: "On applique la règle des signes, puis les règles des fractions : (−2/3) × (−9/10) = + 18/30 = 3/5.",
+    questions: [
+      { enonce: "Calcule : −1/2 + 1/4", reponses: ["-1/4"] },
+      { enonce: "Calcule : (−2/5) × 5/4", reponses: ["-1/2", "-10/20"] },
+      { enonce: "Calcule : (−3/4) × (−4/3)", reponses: ["1"] }
+    ]
+  },
+  "fraction_quantite": {
+    nom: "Fraction d'une quantité",
+    niveau: "3e",
+    prerequis: ["fractions"],
+    rappel: "Prendre les 2/3 d'une quantité, c'est la multiplier par 2/3. « Le quart de ce qui reste » : on calcule d'abord ce qui reste, puis on le multiplie par 1/4.",
+    questions: [
+      { enonce: "Combien font les 3/4 de 20 ?", reponses: ["15"] },
+      { enonce: "Quelle fraction reste-t-il si on mange 1/3 d'un gâteau ?", reponses: ["2/3"] },
+      { enonce: "Combien vaut la moitié de 1/3 ?", reponses: ["1/6"] }
+    ]
+  },
+  "puissances": {
+    nom: "Puissances",
+    niveau: "3e",
+    prerequis: ["multiplication", "relatifs"],
+    rappel: "aⁿ = a × a × … × a (n fois). aᵐ × aⁿ = aᵐ⁺ⁿ ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ ; (aᵐ)ⁿ = aᵐˣⁿ ; a⁻ⁿ = 1/aⁿ.",
+    questions: [
+      { enonce: "Calcule : 2³", reponses: ["8"] },
+      { enonce: "Calcule : (−3)²", reponses: ["9"] },
+      { enonce: "Calcule : 2⁻¹ (écris une fraction)", reponses: ["1/2", "0,5"] }
+    ]
+  },
+  "puissances_de_10": {
+    nom: "Puissances de 10",
+    niveau: "3e",
+    prerequis: ["puissances"],
+    rappel: "10ᵐ × 10ⁿ = 10ᵐ⁺ⁿ, 10ᵐ ÷ 10ⁿ = 10ᵐ⁻ⁿ, (10ᵐ)ⁿ = 10ᵐˣⁿ. Mais 10³ + 10² n'est pas une puissance de 10 : 1 000 + 100 = 1 100.",
+    questions: [
+      { enonce: "Écris sous la forme 10^n : 10² × 10³", reponses: ["10^5"] },
+      { enonce: "Écris sous la forme 10^n : 10⁴ ÷ 10", reponses: ["10^3"] },
+      { enonce: "Écris sous la forme 10^n : (10³)²", reponses: ["10^6"] }
+    ]
+  },
+  "valeur_absolue": {
+    nom: "Valeur absolue",
+    niveau: "3e",
+    prerequis: ["relatifs_addition"],
+    rappel: "La valeur absolue d'un nombre est sa distance à zéro : |−7| = 7 et |3| = 3. Elle n'est jamais négative.",
+    questions: [
+      { enonce: "Calcule : |−9|", reponses: ["9"] },
+      { enonce: "Calcule : |2 − 6|", reponses: ["4"] },
+      { enonce: "Combien de nombres ont une valeur absolue égale à 3 ?", reponses: ["2", "deux"] }
+    ]
+  },
+  "carres": {
+    nom: "Carrés parfaits",
+    niveau: "3e",
+    prerequis: ["tables"],
+    rappel: "Le carré d'un nombre, c'est ce nombre multiplié par lui-même : 6² = 36, 8² = 64, 10² = 100. Les carrés de 1 à 15 sont à connaître.",
+    questions: [
+      { enonce: "Calcule : 7²", reponses: ["49"] },
+      { enonce: "Calcule : 9²", reponses: ["81"] },
+      { enonce: "Quel nombre positif a pour carré 144 ?", reponses: ["12"] }
+    ]
+  },
+  "racines_carrees": {
+    nom: "Racines carrées",
+    niveau: "3e",
+    prerequis: ["carres", "multiplication"],
+    rappel: "√a est le nombre positif dont le carré vaut a : √36 = 6. √(a × b) = √a × √b, donc √50 = √25 × √2 = 5√2. Attention : √(9 + 16) n'est pas √9 + √16.",
+    questions: [
+      { enonce: "Calcule : √49", reponses: ["7"] },
+      { enonce: "Simplifie : √12 (forme a√b)", reponses: ["2√3"] },
+      { enonce: "Calcule : √(16 + 9)", reponses: ["5"] }
+    ]
+  },
+  "equations_1er_degre": {
+    nom: "Équations du premier degré",
+    niveau: "3e",
+    prerequis: ["relatifs", "operations_inverses"],
+    rappel: "On regroupe les x d'un côté et les nombres de l'autre, en changeant le signe d'un terme qui change de côté, puis on divise par le nombre devant x.",
+    questions: [
+      { enonce: "Résous : x + 5 = 12", reponses: ["7"] },
+      { enonce: "Résous : 3x = 21", reponses: ["7"] },
+      { enonce: "Résous : 2x − 4 = 10", reponses: ["7"] }
+    ]
+  },
+  "signe_affine": {
+    nom: "Signe d'une expression ax + b",
+    niveau: "3e",
+    prerequis: ["equations_1er_degre", "relatifs"],
+    rappel: "ax + b s'annule pour x = −b/a. Si a est positif, l'expression est négative avant cette valeur et positive après ; si a est négatif, c'est l'inverse.",
+    questions: [
+      { enonce: "Pour quelle valeur de x l'expression 2x − 6 vaut-elle 0 ?", reponses: ["3"] },
+      { enonce: "Quel est le signe de −x + 4 quand x = 10 : positif ou négatif ?", reponses: ["negatif"] },
+      { enonce: "Quel est le signe de 3x − 3 quand x = 5 : positif ou négatif ?", reponses: ["positif"] }
+    ]
+  },
+  "pythagore": {
+    nom: "Théorème de Pythagore",
+    niveau: "3e",
+    prerequis: ["carres", "racines_carrees", "addition"],
+    rappel: "Dans un triangle rectangle, le carré de l'hypoténuse (le côté en face de l'angle droit) est égal à la somme des carrés des deux autres côtés : BC² = AB² + AC².",
+    questions: [
+      { enonce: "Triangle rectangle de côtés de l'angle droit 3 et 4. Combien mesure l'hypoténuse ?", reponses: ["5"] },
+      { enonce: "Triangle rectangle de côtés de l'angle droit 5 et 12. Combien mesure l'hypoténuse ?", reponses: ["13"] },
+      { enonce: "Hypoténuse 10 et un côté 6. Combien mesure l'autre côté ?", reponses: ["8"] }
+    ]
+  },
+  "proportionnalite": {
+    nom: "Proportionnalité et produit en croix",
+    niveau: "3e",
+    prerequis: ["multiplication", "division", "fractions_simples"],
+    rappel: "Si a/b = c/d, alors a × d = b × c. Pour trouver un nombre manquant : x = (b × c) ÷ a.",
+    questions: [
+      { enonce: "Trouve x : 2/5 = x/10", reponses: ["4"] },
+      { enonce: "3 cahiers coûtent 600 F. Combien coûtent 5 cahiers, en F ?", reponses: ["1000"] },
+      { enonce: "Trouve x : 4/x = 8/6", reponses: ["3"] }
+    ]
+  },
+  "thales": {
+    nom: "Théorème de Thalès",
+    niveau: "3e",
+    prerequis: ["proportionnalite"],
+    rappel: "Si (MN) // (BC), avec M sur [AB] et N sur [AC], alors AM/AB = AN/AC = MN/BC. On écrit l'égalité, puis on fait un produit en croix.",
+    questions: [
+      { enonce: "(MN) // (BC), AM = 3, AB = 6, AC = 8. Combien mesure AN ?", reponses: ["4"] },
+      { enonce: "(MN) // (BC), AM = 2, AB = 8, BC = 12. Combien mesure MN ?", reponses: ["3"] },
+      { enonce: "(MN) // (BC), AN = 5, AC = 10, AB = 7. Combien mesure AM ?", reponses: ["3,5"] }
+    ]
+  },
+  "coefficient_directeur": {
+    nom: "Coefficient directeur d'une droite",
+    niveau: "3e",
+    prerequis: ["relatifs", "fractions_simples"],
+    rappel: "Pour A(xA ; yA) et B(xB ; yB), le coefficient directeur est (yB − yA) ÷ (xB − xA) : la variation des y divisée par la variation des x.",
+    questions: [
+      { enonce: "Coefficient directeur de la droite passant par A(0 ; 1) et B(2 ; 5) ?", reponses: ["2"] },
+      { enonce: "Coefficient directeur de la droite passant par A(1 ; 4) et B(3 ; 0) ?", reponses: ["-2"] },
+      { enonce: "Coefficient directeur de la droite passant par A(2 ; 3) et B(4 ; 4) ?", reponses: ["1/2", "0,5"] }
+    ]
+  },
+  "angles_inscrits": {
+    nom: "Angle inscrit et angle au centre",
+    niveau: "3e",
+    prerequis: ["division"],
+    rappel: "Un angle inscrit mesure la moitié de l'angle au centre qui intercepte le même arc.",
+    questions: [
+      { enonce: "L'angle au centre mesure 100°. Combien mesure l'angle inscrit qui intercepte le même arc ?", reponses: ["50"] },
+      { enonce: "L'angle inscrit mesure 35°. Combien mesure l'angle au centre associé ?", reponses: ["70"] },
+      { enonce: "L'angle au centre mesure 64°. Combien mesure l'angle inscrit associé ?", reponses: ["32"] }
+    ]
+  },
+
+  // ---------- Terminale ----------
+  "suites_arithmetiques": {
+    nom: "Suites arithmétiques",
+    niveau: "Tle",
+    prerequis: ["multiplication", "relatifs"],
+    rappel: "Une suite arithmétique ajoute toujours la même raison r : uₙ = u₀ + n × r. Pour u₁₀ avec u₀ = 3 et r = 4 : 3 + 10 × 4 = 43.",
+    questions: [
+      { enonce: "u₀ = 2 et r = 5. Calcule u₁.", reponses: ["7"] },
+      { enonce: "u₀ = 1 et r = 3. Calcule u₄.", reponses: ["13"] },
+      { enonce: "u₀ = 10 et r = −2. Calcule u₃.", reponses: ["4"] }
+    ]
+  },
+  "derivees_usuelles": {
+    nom: "Dérivées usuelles",
+    niveau: "Tle",
+    prerequis: ["puissances"],
+    rappel: "La dérivée de xⁿ est n xⁿ⁻¹ ; celle de ax est a ; celle d'une constante est 0 ; on dérive une somme terme par terme. Exemple : (3x²)′ = 6x.",
+    questions: [
+      { enonce: "Quelle est la dérivée de x² ? (écris en fonction de x)", reponses: ["2x"] },
+      { enonce: "Quelle est la dérivée de 5x ?", reponses: ["5"] },
+      { enonce: "Quelle est la dérivée de 4x² ?", reponses: ["8x"] }
+    ]
+  },
+  "derivation": {
+    nom: "Calculer f′(a)",
+    niveau: "Tle",
+    prerequis: ["derivees_usuelles", "priorites", "relatifs"],
+    rappel: "On calcule d'abord la fonction dérivée f′(x), puis on remplace x par a : si f′(x) = 6x − 5, alors f′(2) = 6 × 2 − 5 = 7.",
+    questions: [
+      { enonce: "f(x) = x². Calcule f′(3).", reponses: ["6"] },
+      { enonce: "f(x) = 2x² + x. Calcule f′(1).", reponses: ["5"] },
+      { enonce: "f(x) = x² − 4x. Calcule f′(0).", reponses: ["-4"] }
+    ]
+  },
+  "ln_exp": {
+    nom: "Logarithme et exponentielle",
+    niveau: "Tle",
+    prerequis: ["puissances"],
+    rappel: "ln et exp s'annulent : ln(eˣ) = x et e^(ln x) = x. ln(1) = 0, ln(e) = 1, ln(a × b) = ln a + ln b.",
+    questions: [
+      { enonce: "Calcule : ln(e)", reponses: ["1"] },
+      { enonce: "Calcule : ln(1)", reponses: ["0"] },
+      { enonce: "Calcule : ln(e⁵)", reponses: ["5"] }
+    ]
+  },
+  "probabilites": {
+    nom: "Probabilités simples",
+    niveau: "Tle",
+    prerequis: ["fractions"],
+    rappel: "Si toutes les issues ont la même chance, la probabilité d'un événement = nombre d'issues favorables ÷ nombre total d'issues.",
+    questions: [
+      { enonce: "On lance un dé à 6 faces. Probabilité d'obtenir 6 ?", reponses: ["1/6"] },
+      { enonce: "Une urne a 2 boules rouges et 3 noires. Probabilité de tirer une noire ?", reponses: ["3/5"] },
+      { enonce: "Probabilité d'obtenir pile avec une pièce ?", reponses: ["1/2", "0,5"] }
+    ]
+  },
+  "denombrement": {
+    nom: "Dénombrement (combinaisons)",
+    niveau: "Tle",
+    prerequis: ["multiplication", "division"],
+    rappel: "Choisir 2 éléments parmi n, sans ordre : n × (n − 1) ÷ 2. Pour 2 parmi 5 : 5 × 4 ÷ 2 = 10.",
+    questions: [
+      { enonce: "De combien de façons choisir 2 élèves parmi 4 ?", reponses: ["6"] },
+      { enonce: "De combien de façons choisir 2 élèves parmi 6 ?", reponses: ["15"] },
+      { enonce: "De combien de façons ranger 3 livres sur une étagère ?", reponses: ["6"] }
+    ]
+  },
+  "complexes_module": {
+    nom: "Module d'un nombre complexe",
+    niveau: "Tle",
+    prerequis: ["carres", "racines_carrees"],
+    rappel: "Le module de z = a + bi est √(a² + b²) : pour 3 + 4i, √(9 + 16) = √25 = 5.",
+    questions: [
+      { enonce: "Module de z = 6 + 8i ?", reponses: ["10"] },
+      { enonce: "Module de z = 5i ?", reponses: ["5"] },
+      { enonce: "Module de z = 1 + i ? (forme √a)", reponses: ["√2"] }
+    ]
+  }
+};
+
+// =====================================================
+// NOTION DE CHAQUE EXERCICE
+// Pour chaque chapitre, la notion de chaque exercice, dans l'ordre des
+// exercices. C'est le point de départ de la descente dans la carte.
+// On peut aussi l'écrire dans l'exercice lui-même : notion: "tables".
+// Si un chapitre a plus d'exercices que de notions, la dernière sert.
+// =====================================================
+const notionsExercices = {
+  "6e": {
+    "Éléments de géométrie": ["geometrie_vocabulaire", "geometrie_vocabulaire", "geometrie_vocabulaire", "geometrie_vocabulaire", "longueurs", "longueurs", "longueurs"],
+    "Opérations": ["tables", "multiplication", "decimaux", "multiplication", "priorites", "priorites", "priorites", "priorites", "priorites", "priorites", "multiplication", "division_euclidienne", "operations_inverses", "operations_inverses", "probleme_operations", "probleme_operations", "probleme_operations", "division_euclidienne", "probleme_operations"],
+    "Parallélogramme": ["perimetre"],
+    "Fractions": ["fractions_simples"],
+    "Nombres relatifs": ["relatifs_addition"]
+  },
+  "3e": {
+    "Révisions : puissances et fractions": ["puissances_de_10", "puissances_de_10", "puissances_de_10", "puissances_de_10", "fractions_relatives", "fractions_relatives", "fractions_relatives", "puissances", "puissances", "proportionnalite", "fraction_quantite"],
+    "Nombres réels": ["valeur_absolue", "valeur_absolue"],
+    "Racines carrées": ["racines_carrees", "racines_carrees", "racines_carrees"],
+    "Équations et inéquations": ["equations_1er_degre", "equations_1er_degre", "signe_affine"],
+    "Théorème de Pythagore": ["pythagore"],
+    "Théorème de Thalès": ["thales"],
+    "Droites": ["coefficient_directeur"],
+    "Angles inscrits": ["angles_inscrits"]
+  },
+  "Tle A": {
+    "Suites numériques": ["suites_arithmetiques"],
+    "Dérivation": ["derivation"],
+    "Logarithme népérien": ["ln_exp"],
+    "Équations et systèmes": ["equations_1er_degre"],
+    "Dénombrement et probabilités": ["probabilites", "denombrement"]
+  },
+  "Tle D": {
+    "Suites numériques": ["suites_arithmetiques"],
+    "Étude de fonctions": ["derivation"],
+    "Logarithme, puissance et exponentielle": ["ln_exp"],
+    "Dénombrement et probabilités": ["probabilites", "denombrement"],
+    "Nombres complexes": ["complexes_module"]
+  }
+};
