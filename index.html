@@ -371,6 +371,8 @@
       effacerDiagnostic();
       cacherReformulation("exercice");
       verificationDemandee = false;
+      derniereErreur = null;
+      derniereNotion = null;
       fermerRecherche();
       document.getElementById("zoneVerification").style.display = "none";
 
@@ -557,6 +559,12 @@
       return null;
     }
 
+    // Question à deux réponses possibles (vrai/faux, oui/non) : après une
+    // erreur, il ne reste qu'une réponse. Montrer la règle donnerait la réponse.
+    function questionBinaire(ex) {
+      return ex.reponses.every(function (r) { return ["vrai", "faux", "oui", "non"].includes(nettoyer(r)); });
+    }
+
     function afficherDiagnostic(type) {
       let erreur = typesErreurs[type];
       let zone = document.getElementById("zoneDiagnostic");
@@ -565,12 +573,15 @@
 
       let titre = document.createElement("p");
       titre.innerHTML = "<strong>🔍 " + erreur.nom + "</strong>";
+      zone.appendChild(titre);
+      if (questionBinaire(exercice)) {
+        // Pas de règle ici : elle contiendrait la réponse. On cherche plutôt ensemble.
+        return;
+      }
       let regle = document.createElement("p");
       regle.textContent = "📏 Règle : " + erreur.regle;
       let astuce = document.createElement("p");
       astuce.textContent = "💡 Astuce : " + erreur.astuce;
-
-      zone.appendChild(titre);
       zone.appendChild(regle);
       zone.appendChild(astuce);
     }
@@ -587,6 +598,8 @@
     // une faute d'inattention. S'il confirme, c'est une mauvaise réponse : on
     // cherche alors, par des questions, la base qui lui manque.
     let verificationDemandee = false;
+    let derniereErreur = null;   // type de l'erreur reconnue, pour orienter la descente
+    let derniereNotion = null;   // notion précisée dans l'exercice pour cette erreur (si elle existe)
 
     function verifier() {
       let saisie = nettoyer(document.getElementById("reponse").value);
@@ -617,6 +630,8 @@
       }
 
       let erreurTrouvee = chercherErreur(exercice, saisie);
+      derniereErreur = erreurTrouvee ? erreurTrouvee.type : null;
+      derniereNotion = (erreurTrouvee && erreurTrouvee.notion) || null;
 
       // Erreur sur les chiffres : on demande de vérifier, une seule fois par exercice.
       if (erreurTrouvee && erreurTrouvee.type === "inattention" && !verificationDemandee) {
@@ -649,6 +664,17 @@
       }
       document.getElementById("boutonChercher").style.display = notionExercice(exercice) ? "inline-block" : "none";
 
+      // Vrai/faux : changer de réponse serait jouer à pile ou face.
+      // On cherche d'abord à comprendre, avant tout nouvel essai.
+      if (questionBinaire(exercice) && notionExercice(exercice)) {
+        message.textContent = "Ta réponse n'est pas juste. Avant de répondre à nouveau, cherchons ensemble pourquoi.";
+        message.style.color = "#a33b3b";
+        document.getElementById("reponse").disabled = true;
+        document.getElementById("boutonVerifier").disabled = true;
+        lancerRecherche();
+        return;
+      }
+
       if (essais >= MAX_ESSAIS) {
         message.textContent = "Pas encore. Tu peux maintenant voir la correction.";
         message.style.color = "#a33b3b";
@@ -679,7 +705,8 @@
     // (la notion bloquante), aide l'élève à cet endroit, puis le fait
     // remonter, notion par notion, jusqu'à l'exercice de départ.
     // Une notion est maîtrisée si la 1re réponse est juste ; après une
-    // réponse fausse, une 2e question tranche.
+    // réponse fausse, une 2e question tranche. La notion de l'exercice est
+    // toujours vérifiée par une question avant de renvoyer à l'exercice.
     let recherche = null;
 
     function notionExercice(ex) {
@@ -717,8 +744,16 @@
         fausses: 0,
         essaisAide: 0,
         vues: {},           // questions déjà posées, par notion
-        posees: 0
+        posees: 0,
+        cibles: [],         // notion mise en cause par l'erreur, si elle est sous l'exercice
+        extras: []          // notion mise en cause par l'erreur, si elle n'est pas sous l'exercice
       };
+      let visee = notionVisee(depart);
+      if (visee && mene(depart, visee)) {
+        recherche.cibles = [visee];
+      } else if (visee) {
+        recherche.extras = [visee];
+      }
       document.getElementById("zoneRecherche").style.display = "block";
       montrerBoutonsRecherche(true);
       document.getElementById("rechercheMessage").textContent = "";
@@ -752,13 +787,35 @@
       return recherche.chemin.map(function (c) { return NOTIONS[c].nom; }).join(" → ");
     }
 
+    // Vrai si la notion b se trouve sous la notion a (en suivant les flèches).
+    function mene(a, b) {
+      return a === b || (NOTIONS[a] ? NOTIONS[a].prerequis.some(function (p) { return mene(p, b); }) : false);
+    }
+
+    // Notion mise en cause par l'erreur reconnue : celle précisée dans l'exercice,
+    // sinon celle du type d'erreur (de préférence une notion sous l'exercice).
+    function notionVisee(depart) {
+      let liste = derniereNotion ? [derniereNotion] :
+        ((typeof notionsErreurs !== "undefined" && derniereErreur && notionsErreurs[derniereErreur]) || []);
+      liste = liste.filter(function (n) { return NOTIONS[n] && n !== depart; });
+      return liste.find(function (n) { return mene(depart, n); }) || liste[0] || null;
+    }
+
     // Avance d'un pas : tester le prochain prérequis non vérifié de la notion
     // du bas du chemin, ou, si tous sont acquis, aider sur cette notion.
+    // Les prérequis qui mènent à la notion mise en cause par l'erreur passent en premier.
     function etapeSuivante() {
       let haut = recherche.chemin[recherche.chemin.length - 1];
-      let suivant = NOTIONS[haut].prerequis.find(function (p) {
+      // Au niveau de l'exercice, la notion mise en cause par l'erreur est vérifiée
+      // en premier, même si elle n'est pas un prérequis direct (ex. la virgule
+      // dans un calcul de priorités).
+      let aVoir = (haut === recherche.depart ? recherche.extras : []).concat(NOTIONS[haut].prerequis);
+      let restants = aVoir.filter(function (p) {
         return NOTIONS[p] && recherche.acquis[p] === undefined;
       });
+      let suivant = restants.find(function (p) {
+        return recherche.cibles.some(function (c) { return mene(p, c); });
+      }) || restants[0];
       if (suivant) {
         recherche.etat = "test";
         recherche.cle = suivant;
@@ -773,10 +830,23 @@
         stats.erreurs["lacune:" + haut] = (stats.erreurs["lacune:" + haut] || 0) + 1;
       }
       if (haut === recherche.depart) {
-        retourExercice();
+        verifierDepart();
         return;
       }
       aider(haut);
+    }
+
+    // Notion de l'exercice : on pose d'abord une question, sans rappel (le
+    // rappel pourrait donner la réponse de l'exercice). Le rappel ne vient
+    // qu'après une réponse fausse.
+    function verifierDepart() {
+      let cle = recherche.depart;
+      recherche.etat = "depart";
+      recherche.cle = cle;
+      recherche.essaisAide = 0;
+      let annonce = document.getElementById("rechercheMessage").textContent;
+      document.getElementById("rechercheMessage").textContent = annonce.startsWith("✅") ? annonce : "";
+      poserRecherche("Revenons à la notion de l'exercice : " + NOTIONS[cle].nom);
     }
 
     function poserRecherche(titre) {
@@ -840,6 +910,22 @@
         return;
       }
 
+      // État « depart » : question sur la notion de l'exercice lui-même.
+      if (recherche.etat === "depart") {
+        if (juste) {
+          retourExercice();
+          return;
+        }
+        recherche.essaisAide = recherche.essaisAide + 1;
+        if (recherche.essaisAide >= 3) {
+          enseignantNecessaire(cle);
+          return;
+        }
+        document.getElementById("rechercheMessage").textContent = "Pas tout à fait : la réponse était " + q.reponses[0] + ". 📏 Rappel : " + NOTIONS[cle].rappel + " Essaie celle-ci.";
+        poserRecherche("Encore une sur : " + NOTIONS[cle].nom);
+        return;
+      }
+
       // État « aide » : l'élève s'entraîne sur la notion bloquante.
       if (juste) {
         recherche.acquis[cle] = true;
@@ -860,19 +946,29 @@
     }
 
     // De retour à l'exercice : tous ses prérequis sont acquis.
+    // On ne redit pas le rappel de la notion de l'exercice : il donnerait la réponse.
     function retourExercice() {
       let depart = recherche.depart;
       let bloquante = recherche.bloquante;
+      let prerequisVerifies = Object.keys(recherche.acquis).length > 0;
       recherche.etat = "fin";
       montrerBoutonsRecherche(false);
       document.getElementById("rechercheProgression").textContent = "";
-      if (bloquante === depart) {
-        document.getElementById("rechercheQuestion").textContent = "Les bases de cet exercice sont acquises : la difficulté vient de « " + NOTIONS[depart].nom + " ».";
-      } else {
+      if (bloquante !== depart) {
         document.getElementById("rechercheQuestion").textContent = "Tu as revu « " + NOTIONS[bloquante].nom + " » et tu es remonté(e) jusqu'à l'exercice.";
+      } else if (prerequisVerifies) {
+        document.getElementById("rechercheQuestion").textContent = "Tes bases sont solides et tu as réussi la question sur « " + NOTIONS[depart].nom + " ».";
+      } else {
+        document.getElementById("rechercheQuestion").textContent = "Tu as réussi la question sur « " + NOTIONS[depart].nom + " ».";
       }
-      document.getElementById("rechercheMessage").textContent = "📏 Rappel : " + NOTIONS[depart].rappel + " Maintenant, reprends l'exercice.";
+      document.getElementById("rechercheMessage").textContent = "Maintenant, relis l'énoncé et reprends l'exercice.";
+      rouvrirExercice();
+    }
+
+    function rouvrirExercice() {
       let champ = document.getElementById("reponse");
+      champ.disabled = false;
+      document.getElementById("boutonVerifier").disabled = false;
       champ.value = "";
       champ.focus();
     }
@@ -883,6 +979,7 @@
       document.getElementById("rechercheProgression").textContent = "";
       document.getElementById("rechercheQuestion").textContent = "« " + NOTIONS[cle].nom + " » n'est pas encore acquis.";
       document.getElementById("rechercheMessage").textContent = "📏 Rappel : " + NOTIONS[cle].rappel + " Demande à ton enseignant de revoir cette notion avec toi avant de reprendre l'exercice.";
+      rouvrirExercice();
       let liste = lireLacunes();
       if (liste.length) {
         liste[liste.length - 1].enseignant = cle;
@@ -972,6 +1069,93 @@
       }
     }
 
+    // ===================== Contrôle de la carte =====================
+    // À chaque ouverture, vérifie programme.js et signale les oublis dans la
+    // console du navigateur (touche F12, onglet « Console »).
+    function verifierCarte() {
+      let alertes = [];
+      for (let cle in NOTIONS) {
+        let n = NOTIONS[cle];
+        if (!n.questions || n.questions.length < 3) alertes.push("La notion « " + cle + " » a moins de 3 questions.");
+        if (!n.rappel) alertes.push("La notion « " + cle + " » n'a pas de rappel.");
+        (n.prerequis || []).forEach(function (p) {
+          if (!NOTIONS[p]) alertes.push("La notion « " + cle + " » a un prérequis inconnu : « " + p + " ».");
+        });
+      }
+      // Une flèche ne doit jamais revenir sur elle-même (A → B → A).
+      let etat = {};
+      function parcourir(cle, chemin) {
+        if (etat[cle] === 2 || !NOTIONS[cle]) return;
+        if (etat[cle] === 1) { alertes.push("Boucle dans la carte : " + chemin.join(" → ")); return; }
+        etat[cle] = 1;
+        NOTIONS[cle].prerequis.forEach(function (p) { parcourir(p, chemin.concat(p)); });
+        etat[cle] = 2;
+      }
+      Object.keys(NOTIONS).forEach(function (cle) { parcourir(cle, [cle]); });
+      // Chaque exercice doit avoir une notion de départ.
+      let tables = (typeof notionsExercices !== "undefined") ? notionsExercices : {};
+      for (let classe in programme) {
+        for (let chapitre in programme[classe]) {
+          programme[classe][chapitre].forEach(function (ex, i) {
+            let t = tables[classe] && tables[classe][chapitre];
+            let cle = ex.notion || (t && t[Math.min(i, t.length - 1)]);
+            if (!cle || !NOTIONS[cle]) alertes.push("Pas de notion pour : " + classe + " · " + chapitre + " · exercice " + (i + 1) + ".");
+            (ex.erreurs || []).forEach(function (e) {
+              if (!typesErreurs[e.type]) alertes.push("Type d'erreur inconnu « " + e.type + " » : " + classe + " · " + chapitre + " · exercice " + (i + 1) + ".");
+            });
+          });
+        }
+      }
+      // Un rappel ne doit pas reprendre l'exemple d'un exercice ou d'une de ses
+      // questions (mêmes nombres et même réponse) : il donnerait la réponse.
+      // Le rappel donne la réponse s'il contient les nombres de l'énoncé à la
+      // suite (dans le même ordre ou à l'envers) et aussi ceux de la réponse.
+      let nombresDe = function (t) {
+        return (String(t).replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, "$1").match(/\d+(?:[.,]\d+)?/g) || []).map(function (x) { return x.replace(",", "."); });
+      };
+      let reprend = function (rappel, enonce, reponse) {
+        let n = nombresDe(enonce), a = nombresDe(reponse), r = nombresDe(rappel);
+        if (n.length < 2 || a.length === 0 || !a.every(function (x) { return r.includes(x); })) return false;
+        let aLaSuite = function (liste) {
+          for (let i = 0; i + liste.length <= r.length; i++) {
+            if (liste.every(function (x, j) { return r[i + j] === x; })) return true;
+          }
+          return false;
+        };
+        return aLaSuite(n) || aLaSuite(n.slice().reverse());
+      };
+      for (let cle in NOTIONS) {
+        NOTIONS[cle].questions.forEach(function (q) {
+          if (reprend(NOTIONS[cle].rappel, q.enonce, q.reponses[0])) alertes.push("Le rappel de « " + cle + " » donne la réponse de sa question : " + q.enonce);
+        });
+      }
+      for (let classe in programme) {
+        for (let chapitre in programme[classe]) {
+          programme[classe][chapitre].forEach(function (ex, i) {
+            let t = tables[classe] && tables[classe][chapitre];
+            let depart = ex.notion || (t && t[Math.min(i, t.length - 1)]);
+            if (!NOTIONS[depart]) return;
+            Object.keys(NOTIONS).filter(function (n) { return mene(depart, n); }).forEach(function (n) {
+              if (reprend(NOTIONS[n].rappel, ex.enonce, ex.reponses[0])) alertes.push("Le rappel de « " + n + " » donne la réponse de : " + classe + " · " + chapitre + " · exercice " + (i + 1) + ".");
+            });
+            (ex.erreurs || []).forEach(function (e) {
+              if (typeof notionsErreurs !== "undefined" && !notionsErreurs[e.type] && !e.notion) alertes.push("Le type d'erreur « " + e.type + " » n'est relié à aucune notion (notionsErreurs).");
+            });
+          });
+        }
+      }
+      let liens = (typeof notionsErreurs !== "undefined") ? notionsErreurs : {};
+      for (let type in liens) {
+        if (!typesErreurs[type]) alertes.push("notionsErreurs : type d'erreur inconnu « " + type + " ».");
+        liens[type].forEach(function (n) {
+          if (!NOTIONS[n]) alertes.push("notionsErreurs : notion inconnue « " + n + " » pour « " + type + " ».");
+        });
+      }
+      alertes = alertes.filter(function (a, i) { return alertes.indexOf(a) === i; });
+      alertes.forEach(function (a) { console.warn("MathSuivi : " + a); });
+      return alertes;
+    }
+
     // ===================== Démarrage =====================
     document.getElementById("rechercheReponse").addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
@@ -984,6 +1168,7 @@
       }
     });
 
+    verifierCarte();
     remplirClasses();
     changerClasse();
     afficherEspace("eleve");

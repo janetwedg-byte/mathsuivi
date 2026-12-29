@@ -623,8 +623,8 @@ const programme = {
         reformulation: "Il manque un nombre. Quand on lui enlève 3, puis qu'on multiplie par 25, on trouve 100. Commence par chercher combien de fois 25 donne 100.",
         reponses: ["7"],
         erreurs: [
-          { reponse: "1", type: "operation" },
-          { reponse: "4", type: "operation" }
+          { reponse: "1", type: "operation", notion: "operations_inverses" },
+          { reponse: "4", type: "operation", notion: "operations_inverses" }
         ],
         indices: [
           "Rappel : on « remonte » le calcul avec les opérations inverses.",
@@ -1431,11 +1431,33 @@ const carteNotions = {
     nom: "Position des chiffres (unités, dizaines, centaines)",
     niveau: "6e",
     prerequis: [],
-    rappel: "Dans 3 527 : 7 est le chiffre des unités, 2 celui des dizaines, 5 celui des centaines, 3 celui des milliers. On compte les rangs depuis la droite.",
+    rappel: "Dans 6 481 : 1 est le chiffre des unités, 8 celui des dizaines, 4 celui des centaines, 6 celui des milliers. On compte les rangs depuis la droite.",
     questions: [
       { enonce: "Dans 3 527, quel est le chiffre des dizaines ?", reponses: ["2"] },
       { enonce: "Dans 4 086, quel est le chiffre des centaines ?", reponses: ["0"] },
       { enonce: "Dans 7 315, quel est le chiffre des unités ?", reponses: ["5"] }
+    ]
+  },
+  "symboles_operations": {
+    nom: "Reconnaître le signe de l'opération",
+    niveau: "6e",
+    prerequis: [],
+    rappel: "+ veut dire ajouter, − enlever, × multiplier (faire « fois »), ÷ partager. Avant de calculer, on regarde bien le signe écrit entre les nombres.",
+    questions: [
+      { enonce: "Quelle opération demande le signe × : addition, soustraction, multiplication ou division ?", reponses: ["multiplication", "multiplier"] },
+      { enonce: "Quelle opération demande le signe ÷ : addition, soustraction, multiplication ou division ?", reponses: ["division", "diviser", "partager"] },
+      { enonce: "Dans 6 × 3, faut-il calculer 6 + 3 ou 6 fois 3 ?", reponses: ["6 fois 3", "fois"] }
+    ]
+  },
+  "lire_enonce": {
+    nom: "Lire un énoncé : ce qu'on cherche et les données utiles",
+    niveau: "6e",
+    prerequis: [],
+    rappel: "Avant de calculer : 1) je souligne la question (ce qu'on cherche) ; 2) j'entoure les nombres utiles et je vérifie que je n'en oublie aucun ; 3) je regarde si la réponse doit être un nombre entier (des cartons, des personnes).",
+    questions: [
+      { enonce: "« Ali a 12 billes. Il en gagne 5. Combien en a-t-il ? » Que cherche-t-on : les billes gagnées ou les billes qu'Ali a à la fin ?", reponses: ["les billes a la fin", "a la fin", "les billes qu'ali a a la fin", "la fin"] },
+      { enonce: "« 3 stylos à 100 F et 2 cahiers à 250 F. » Combien d'objets a-t-on achetés en tout ?", reponses: ["5"] },
+      { enonce: "On range 50 œufs par boîtes de 12. Peut-on remplir 4,16 boîtes ? Réponds oui ou non.", reponses: ["non"] }
     ]
   },
   "addition": {
@@ -1463,10 +1485,10 @@ const carteNotions = {
   "tables": {
     nom: "Tables de multiplication",
     niveau: "6e",
-    prerequis: ["addition"],
-    rappel: "Les tables de 1 à 10 se savent par cœur. 7 × 8, c'est 7 ajouté 8 fois : 56. Astuce : 5, 6, 7, 8 → 56 = 7 × 8.",
+    prerequis: ["symboles_operations", "addition"],
+    rappel: "Les tables de 1 à 10 se savent par cœur. 3 × 7, c'est 7 + 7 + 7 = 21. Astuce pour la table de 9 : 9 × 4 = 10 × 4 − 4 = 36.",
     questions: [
-      { enonce: "Calcule : 7 × 8", reponses: ["56"] },
+      { enonce: "Calcule : 7 × 6", reponses: ["42"] },
       { enonce: "Calcule : 6 × 9", reponses: ["54"] },
       { enonce: "Calcule : 8 × 4", reponses: ["32"] }
     ]
@@ -1475,7 +1497,7 @@ const carteNotions = {
     nom: "Multiplication posée",
     niveau: "6e",
     prerequis: ["tables", "addition"],
-    rappel: "On multiplie chaque chiffre en commençant par les unités, et on ajoute les retenues : 27 × 4 = 7 × 4 (28, je pose 8, je retiens 2) puis 2 × 4 + 2 = 10. Résultat : 108.",
+    rappel: "On multiplie chaque chiffre en commençant par les unités, et on ajoute les retenues : pour 46 × 3, 6 × 3 = 18 (je pose 8, je retiens 1), puis 4 × 3 + 1 = 13. Résultat : 138.",
     questions: [
       { enonce: "Calcule : 23 × 4", reponses: ["92"] },
       { enonce: "Calcule : 36 × 5", reponses: ["180"] },
@@ -1486,7 +1508,7 @@ const carteNotions = {
     nom: "Division",
     niveau: "6e",
     prerequis: ["tables", "soustraction"],
-    rappel: "Diviser 84 par 4, c'est chercher le nombre qui, multiplié par 4, donne 84 : c'est 21. On s'aide des tables.",
+    rappel: "Diviser 63 par 3, c'est chercher le nombre qui, multiplié par 3, donne 63 : c'est 21. On s'aide des tables.",
     questions: [
       { enonce: "Calcule : 84 ÷ 4", reponses: ["21"] },
       { enonce: "Calcule : 96 ÷ 8", reponses: ["12"] },
@@ -1497,7 +1519,7 @@ const carteNotions = {
     nom: "Division euclidienne (quotient et reste)",
     niveau: "6e",
     prerequis: ["division", "multiplication", "soustraction"],
-    rappel: "a = b × q + r, avec r plus petit que b. On s'arrête à la partie entière : 17 ÷ 5 donne q = 3 et r = 2, car 17 = 5 × 3 + 2.",
+    rappel: "a = b × q + r, avec r plus petit que b. On s'arrête à la partie entière : 23 ÷ 4 donne q = 5 et r = 3, car 23 = 4 × 5 + 3.",
     questions: [
       { enonce: "Dans la division euclidienne de 17 par 5, quel est le quotient ?", reponses: ["3"] },
       { enonce: "Dans la division euclidienne de 29 par 4, quel est le reste ?", reponses: ["1"] },
@@ -1508,7 +1530,7 @@ const carteNotions = {
     nom: "Calcul avec des nombres décimaux",
     niveau: "6e",
     prerequis: ["numeration", "addition", "soustraction", "multiplication"],
-    rappel: "Pour additionner ou soustraire, on aligne les virgules. Pour multiplier, on calcule sans virgule puis on place autant de chiffres après la virgule qu'il y en a en tout : 0,3 × 0,2 = 0,06.",
+    rappel: "Pour additionner ou soustraire, on aligne les virgules. Pour multiplier, on calcule sans virgule puis on place autant de chiffres après la virgule qu'il y en a en tout : 0,5 × 0,3 = 0,15.",
     questions: [
       { enonce: "Calcule : 2,5 + 1,35", reponses: ["3,85"] },
       { enonce: "Calcule : 0,4 × 0,2", reponses: ["0,08"] },
@@ -1530,7 +1552,7 @@ const carteNotions = {
     nom: "Opérations inverses (égalités à trou)",
     niveau: "6e",
     prerequis: ["multiplication", "division", "addition", "soustraction"],
-    rappel: "Pour trouver le nombre caché, on fait l'opération inverse : … + 4 = 9, donc … = 9 − 4 ; … × 3 = 12, donc … = 12 ÷ 3.",
+    rappel: "Pour trouver le nombre caché, on fait l'opération inverse : … + 6 = 10, donc … = 10 − 6 ; … × 5 = 35, donc … = 35 ÷ 5.",
     questions: [
       { enonce: "Complète : … + 4 = 9", reponses: ["5"] },
       { enonce: "Complète : … × 3 = 12", reponses: ["4"] },
@@ -1540,7 +1562,7 @@ const carteNotions = {
   "probleme_operations": {
     nom: "Choisir les opérations dans un problème",
     niveau: "6e",
-    prerequis: ["multiplication", "addition", "soustraction", "division"],
+    prerequis: ["lire_enonce", "multiplication", "addition", "soustraction", "division"],
     rappel: "On repère ce qu'on cherche, puis les mots clés : « en tout » → addition, « chaque » ou « le kilo » → multiplication, « reste » ou « rendre » → soustraction, « partager » → division.",
     questions: [
       { enonce: "Un cahier coûte 250 F. Combien coûtent 3 cahiers, en F ?", reponses: ["750"] },
@@ -1581,10 +1603,32 @@ const carteNotions = {
       { enonce: "Laquelle a une longueur : [MN], (MN) ou [MN) ?", reponses: ["[mn]", "mn", "le segment"] }
     ]
   },
+  "element_ensemble": {
+    nom: "Élément ou ensemble de points ?",
+    niveau: "6e",
+    prerequis: [],
+    rappel: "Un point est un élément : c'est un seul point. Une droite, un segment ou une demi-droite sont des ensembles : ils sont faits de beaucoup de points.",
+    questions: [
+      { enonce: "Le point A est-il un élément ou un ensemble de points ?", reponses: ["element", "un element"] },
+      { enonce: "La droite (d) est-elle un élément ou un ensemble de points ?", reponses: ["ensemble", "un ensemble", "ensemble de points", "un ensemble de points"] },
+      { enonce: "Le segment [AB] est-il un élément ou un ensemble de points ?", reponses: ["ensemble", "un ensemble", "ensemble de points", "un ensemble de points"] }
+    ]
+  },
+  "symboles_ensemble": {
+    nom: "Les symboles ∈ (appartient à) et ⊂ (est inclus dans)",
+    niveau: "6e",
+    prerequis: ["element_ensemble"],
+    rappel: "∈ se lit « appartient à » : il va d'un élément vers un ensemble (M ∈ (xy)). ⊂ se lit « est inclus dans » : il va d'un ensemble vers un autre ensemble ([EF] ⊂ (xy)).",
+    questions: [
+      { enonce: "Comment se lit le symbole ∈ ?", reponses: ["appartient a", "appartient", "appartenir a"] },
+      { enonce: "Comment se lit le symbole ⊂ ?", reponses: ["est inclus dans", "inclus dans", "est inclus", "inclus"] },
+      { enonce: "Le symbole ⊂ relie-t-il un élément et un ensemble, ou deux ensembles ?", reponses: ["deux ensembles", "2 ensembles"] }
+    ]
+  },
   "appartenance": {
     nom: "Appartenance et inclusion (∈ et ⊂)",
     niveau: "6e",
-    prerequis: ["notations_geo"],
+    prerequis: ["symboles_ensemble", "notations_geo"],
     rappel: "Un point appartient à une droite : A ∈ (d). Un segment ou une demi-droite est inclus dans une droite : [AB] ⊂ (d).",
     questions: [
       { enonce: "Quel symbole entre le point M et la droite (d) : ∈ ou ⊂ ?", reponses: ["∈", "appartient"] },
@@ -1629,7 +1673,7 @@ const carteNotions = {
     nom: "Fractions de même dénominateur",
     niveau: "6e",
     prerequis: ["addition", "multiplication"],
-    rappel: "Quand les dénominateurs sont égaux, on additionne les numérateurs et on garde le dénominateur : 1/5 + 2/5 = 3/5.",
+    rappel: "Quand les dénominateurs sont égaux, on additionne les numérateurs et on garde le dénominateur : 2/9 + 5/9 = 7/9.",
     questions: [
       { enonce: "Calcule : 1/5 + 2/5", reponses: ["3/5"] },
       { enonce: "Calcule : 3/7 + 2/7", reponses: ["5/7"] },
@@ -1640,7 +1684,7 @@ const carteNotions = {
     nom: "Addition de nombres relatifs",
     niveau: "6e",
     prerequis: ["addition", "soustraction"],
-    rappel: "Deux nombres de signes contraires : on soustrait leurs distances à zéro et on garde le signe du plus éloigné de zéro : (−7) + 3 = −4.",
+    rappel: "Deux nombres de signes contraires : on soustrait leurs distances à zéro et on garde le signe du plus éloigné de zéro : (−11) + 4 = −7.",
     questions: [
       { enonce: "Calcule : (−5) + 3", reponses: ["-2"] },
       { enonce: "Calcule : (−2) + (−6)", reponses: ["-8"] },
@@ -1660,10 +1704,21 @@ const carteNotions = {
       { enonce: "Calcule : 5 − (−3)", reponses: ["8"] }
     ]
   },
+  "simplifier_fraction": {
+    nom: "Simplifier une fraction",
+    niveau: "3e",
+    prerequis: ["tables", "division"],
+    rappel: "On divise le numérateur et le dénominateur par un même nombre, jusqu'à ce qu'il n'y ait plus de diviseur commun : 14/21 = 2/3 (on divise par 7).",
+    questions: [
+      { enonce: "Simplifie : 6/9", reponses: ["2/3"] },
+      { enonce: "Simplifie : 10/25", reponses: ["2/5"] },
+      { enonce: "Simplifie : 12/16", reponses: ["3/4"] }
+    ]
+  },
   "fractions": {
     nom: "Calcul avec des fractions (dénominateurs différents, produit, quotient)",
     niveau: "3e",
-    prerequis: ["fractions_simples", "multiplication", "division"],
+    prerequis: ["fractions_simples", "simplifier_fraction", "multiplication", "division"],
     rappel: "Pour additionner, on met au même dénominateur. Pour multiplier, numérateur × numérateur et dénominateur × dénominateur. Diviser, c'est multiplier par l'inverse. On simplifie à la fin.",
     questions: [
       { enonce: "Calcule : 1/2 + 1/3", reponses: ["5/6"] },
@@ -1675,7 +1730,7 @@ const carteNotions = {
     nom: "Fractions avec des nombres négatifs",
     niveau: "3e",
     prerequis: ["fractions", "relatifs"],
-    rappel: "On applique la règle des signes, puis les règles des fractions : (−2/3) × (−9/10) = + 18/30 = 3/5.",
+    rappel: "On applique la règle des signes, puis les règles des fractions : (−1/3) × (−6/7) = + 6/21 = 2/7.",
     questions: [
       { enonce: "Calcule : −1/2 + 1/4", reponses: ["-1/4"] },
       { enonce: "Calcule : (−2/5) × 5/4", reponses: ["-1/2", "-10/20"] },
@@ -1685,8 +1740,8 @@ const carteNotions = {
   "fraction_quantite": {
     nom: "Fraction d'une quantité",
     niveau: "3e",
-    prerequis: ["fractions"],
-    rappel: "Prendre les 2/3 d'une quantité, c'est la multiplier par 2/3. « Le quart de ce qui reste » : on calcule d'abord ce qui reste, puis on le multiplie par 1/4.",
+    prerequis: ["lire_enonce", "fractions"],
+    rappel: "Prendre les 3/5 d'une quantité, c'est la multiplier par 3/5. « Le quart de ce qui reste » : on calcule d'abord ce qui reste, puis on le multiplie par 1/4.",
     questions: [
       { enonce: "Combien font les 3/4 de 20 ?", reponses: ["15"] },
       { enonce: "Quelle fraction reste-t-il si on mange 1/3 d'un gâteau ?", reponses: ["2/3"] },
@@ -1708,7 +1763,7 @@ const carteNotions = {
     nom: "Puissances de 10",
     niveau: "3e",
     prerequis: ["puissances"],
-    rappel: "10ᵐ × 10ⁿ = 10ᵐ⁺ⁿ, 10ᵐ ÷ 10ⁿ = 10ᵐ⁻ⁿ, (10ᵐ)ⁿ = 10ᵐˣⁿ. Mais 10³ + 10² n'est pas une puissance de 10 : 1 000 + 100 = 1 100.",
+    rappel: "10ᵐ × 10ⁿ = 10ᵐ⁺ⁿ, 10ᵐ ÷ 10ⁿ = 10ᵐ⁻ⁿ, (10ᵐ)ⁿ = 10ᵐˣⁿ. Mais une somme comme 10⁴ + 10¹ n'est pas une puissance de 10 : 10 000 + 10 = 10 010.",
     questions: [
       { enonce: "Écris sous la forme 10^n : 10² × 10³", reponses: ["10^5"] },
       { enonce: "Écris sous la forme 10^n : 10⁴ ÷ 10", reponses: ["10^3"] },
@@ -1730,7 +1785,7 @@ const carteNotions = {
     nom: "Carrés parfaits",
     niveau: "3e",
     prerequis: ["tables"],
-    rappel: "Le carré d'un nombre, c'est ce nombre multiplié par lui-même : 6² = 36, 8² = 64, 10² = 100. Les carrés de 1 à 15 sont à connaître.",
+    rappel: "Le carré d'un nombre, c'est ce nombre multiplié par lui-même : 5² = 25, 11² = 121, 13² = 169. Les carrés de 1 à 15 sont à connaître.",
     questions: [
       { enonce: "Calcule : 7²", reponses: ["49"] },
       { enonce: "Calcule : 9²", reponses: ["81"] },
@@ -1741,7 +1796,7 @@ const carteNotions = {
     nom: "Racines carrées",
     niveau: "3e",
     prerequis: ["carres", "multiplication"],
-    rappel: "√a est le nombre positif dont le carré vaut a : √36 = 6. √(a × b) = √a × √b, donc √50 = √25 × √2 = 5√2. Attention : √(9 + 16) n'est pas √9 + √16.",
+    rappel: "√a est le nombre positif dont le carré vaut a : √81 = 9. √(a × b) = √a × √b, donc √18 = √9 × √2 = 3√2. Attention : √(1 + 3) = √4 = 2, ce n'est pas √1 + √3.",
     questions: [
       { enonce: "Calcule : √49", reponses: ["7"] },
       { enonce: "Simplifie : √12 (forme a√b)", reponses: ["2√3"] },
@@ -1831,7 +1886,7 @@ const carteNotions = {
     nom: "Suites arithmétiques",
     niveau: "Tle",
     prerequis: ["multiplication", "relatifs"],
-    rappel: "Une suite arithmétique ajoute toujours la même raison r : uₙ = u₀ + n × r. Pour u₁₀ avec u₀ = 3 et r = 4 : 3 + 10 × 4 = 43.",
+    rappel: "Une suite arithmétique ajoute toujours la même raison r : uₙ = u₀ + n × r. Par exemple, avec u₀ = 4 et r = 3 : u₆ = 4 + 6 × 3 = 22.",
     questions: [
       { enonce: "u₀ = 2 et r = 5. Calcule u₁.", reponses: ["7"] },
       { enonce: "u₀ = 1 et r = 3. Calcule u₄.", reponses: ["13"] },
@@ -1842,7 +1897,7 @@ const carteNotions = {
     nom: "Dérivées usuelles",
     niveau: "Tle",
     prerequis: ["puissances"],
-    rappel: "La dérivée de xⁿ est n xⁿ⁻¹ ; celle de ax est a ; celle d'une constante est 0 ; on dérive une somme terme par terme. Exemple : (3x²)′ = 6x.",
+    rappel: "La dérivée de xⁿ est n xⁿ⁻¹ ; celle de ax est a ; celle d'une constante est 0 ; on dérive une somme terme par terme. Exemple : (5x³)′ = 15x².",
     questions: [
       { enonce: "Quelle est la dérivée de x² ? (écris en fonction de x)", reponses: ["2x"] },
       { enonce: "Quelle est la dérivée de 5x ?", reponses: ["5"] },
@@ -1853,7 +1908,7 @@ const carteNotions = {
     nom: "Calculer f′(a)",
     niveau: "Tle",
     prerequis: ["derivees_usuelles", "priorites", "relatifs"],
-    rappel: "On calcule d'abord la fonction dérivée f′(x), puis on remplace x par a : si f′(x) = 6x − 5, alors f′(2) = 6 × 2 − 5 = 7.",
+    rappel: "On calcule d'abord la fonction dérivée f′(x), puis on remplace x par a : si f′(x) = 4x + 1, alors f′(3) = 4 × 3 + 1 = 13.",
     questions: [
       { enonce: "f(x) = x². Calcule f′(3).", reponses: ["6"] },
       { enonce: "f(x) = 2x² + x. Calcule f′(1).", reponses: ["5"] },
@@ -1886,7 +1941,7 @@ const carteNotions = {
     nom: "Dénombrement (combinaisons)",
     niveau: "Tle",
     prerequis: ["multiplication", "division"],
-    rappel: "Choisir 2 éléments parmi n, sans ordre : n × (n − 1) ÷ 2. Pour 2 parmi 5 : 5 × 4 ÷ 2 = 10.",
+    rappel: "Choisir 2 éléments parmi n, sans ordre : n × (n − 1) ÷ 2. Pour 2 parmi 7 : 7 × 6 ÷ 2 = 21.",
     questions: [
       { enonce: "De combien de façons choisir 2 élèves parmi 4 ?", reponses: ["6"] },
       { enonce: "De combien de façons choisir 2 élèves parmi 6 ?", reponses: ["15"] },
@@ -1897,7 +1952,7 @@ const carteNotions = {
     nom: "Module d'un nombre complexe",
     niveau: "Tle",
     prerequis: ["carres", "racines_carrees"],
-    rappel: "Le module de z = a + bi est √(a² + b²) : pour 3 + 4i, √(9 + 16) = √25 = 5.",
+    rappel: "Le module de z = a + bi est √(a² + b²) : pour 5 + 12i, √(25 + 144) = √169 = 13.",
     questions: [
       { enonce: "Module de z = 6 + 8i ?", reponses: ["10"] },
       { enonce: "Module de z = 5i ?", reponses: ["5"] },
@@ -1945,4 +2000,52 @@ const notionsExercices = {
     "Dénombrement et probabilités": ["probabilites", "denombrement"],
     "Nombres complexes": ["complexes_module"]
   }
+};
+
+// =====================================================
+// NOTION MISE EN CAUSE PAR CHAQUE TYPE D'ERREUR
+// Quand l'erreur de l'élève est reconnue, la descente commence par la
+// branche de la carte qui mène à cette notion, au lieu de suivre l'ordre
+// des prérequis. Plusieurs notions possibles : la première qui se trouve
+// sous l'exercice est prise (par ex. relatifs en 3e, relatifs_addition en 6e).
+// =====================================================
+const notionsErreurs = {
+  table: ["tables"],
+  retenue: ["addition"],
+  soustraction: ["soustraction"],
+  virgule: ["decimaux"],
+  division_decimale: ["decimaux"],
+  zero: ["multiplication"],
+  zero_quotient: ["division"],
+  division_euclidienne: ["division_euclidienne"],
+  priorite: ["priorites"],
+  priorite_gauche: ["priorites"],
+  signe: ["relatifs", "relatifs_addition"],
+  rang: ["numeration"],
+  chiffre_nombre: ["numeration"],
+  fraction: ["fractions", "fractions_simples"],
+  fraction_division: ["fractions"],
+  fraction_quantite: ["fraction_quantite"],
+  puissance: ["carres", "puissances"],
+  puissance_exposant: ["puissances"],
+  racine: ["racines_carrees"],
+  valeur_absolue: ["valeur_absolue"],
+  equation: ["equations_1er_degre"],
+  signe_tableau: ["signe_affine"],
+  droite: ["coefficient_directeur"],
+  angle_inscrit: ["angles_inscrits"],
+  notation: ["symboles_ensemble"],
+  notation_figure: ["notations_geo"],
+  objets_illimites: ["limite_illimite"],
+  complexe: ["complexes_module"],
+  denombrement: ["denombrement"],
+  suite_formule: ["suites_arithmetiques"],
+  derivee: ["derivees_usuelles"],
+  operation: ["symboles_operations"],
+  lecture: ["lire_enonce"],
+  distributivite: ["lire_enonce"],
+  simplification: ["simplifier_fraction", "racines_carrees"],
+  geometrie: ["longueurs"],
+  // « cours » : la difficulté est dans la notion de l'exercice elle-même.
+  cours: []
 };
