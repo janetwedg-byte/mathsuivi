@@ -3,172 +3,277 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MathSuivi</title>
+  <title>SAKAL+ · Suivi individuel en mathématiques</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --violet: #5e4f7e;
+      --violet-moyen: #8a7bab;
+      --violet-clair: #efeaf6;
+      --orange: #e07b39;
+      --vert: #2f8a57;
+      --encre: #2f2a3a;
+      --doux: #6b6478;
+      --fond-carte: rgba(255, 253, 248, 0.95);
+      --ombre: 0 10px 30px rgba(55, 40, 85, 0.14);
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: Arial, sans-serif;
-      background-color: #faf7f0;
-      background-image: linear-gradient(rgba(250, 247, 240, 0.78), rgba(250, 247, 240, 0.78)), url("Assitant_image.jpeg");
+      font-family: "Nunito", Arial, sans-serif;
+      background-color: #f6f1e7;
+      background-image: linear-gradient(rgba(246, 241, 231, 0.86), rgba(246, 241, 231, 0.86)), url("Assitant_image.jpeg");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
-      color: #3a3344;
-      max-width: 800px;
+      color: var(--encre);
+      max-width: 980px;
       margin: auto;
-      padding: 20px;
+      padding: 16px 18px 40px;
+      line-height: 1.5;
     }
-    h1 {
-      color: #000000;
+    /* ----- En-tête et logo SAKAL+ ----- */
+    .entete {
+      text-align: center;
+      padding: 18px 10px 6px;
     }
-    p {
-      color: #4f475c;
+    .logo, .logo-petit {
+      font-family: "Bungee Shade", "Nunito", Impact, sans-serif;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: var(--violet);
     }
+    .logo {
+      font-size: clamp(46px, 9vw, 84px);
+      margin: 0;
+      line-height: 1;
+      text-shadow: 3px 3px 0 #f2d675;
+    }
+    .logo .plus, .logo-petit .plus {
+      color: var(--orange);
+      text-shadow: 3px 3px 0 #ffe6a6;
+    }
+    .devise {
+      margin: 8px 0 0;
+      font-weight: 700;
+      color: var(--violet);
+      letter-spacing: 0.5px;
+    }
+    h2, h3 { color: var(--violet); }
+    p { color: #4a4257; }
+    /* ----- Boutons et champs ----- */
     button {
-      background-color: #8a7bab;
+      font-family: inherit;
+      background-color: var(--violet-moyen);
       color: #fffdf7;
       border: none;
-      border-radius: 8px;
-      padding: 12px 18px;
+      border-radius: 999px;
+      padding: 11px 20px;
       font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
-      margin: 2px 0;
+      margin: 3px 2px;
+      box-shadow: 0 3px 0 rgba(60, 45, 90, 0.25);
+      transition: transform 0.1s, background-color 0.15s;
     }
-    button:hover {
-      background-color: #74679a;
-    }
-    button:disabled {
-      opacity: 0.5;
-      cursor: default;
-    }
+    button:hover { background-color: var(--violet); }
+    button:active { transform: translateY(2px); box-shadow: none; }
+    button:disabled { opacity: 0.45; cursor: default; transform: none; }
     .secondaire {
-      background-color: transparent;
-      color: #5e4f7e;
-      border: 1px solid #8a7bab;
+      background-color: #fff;
+      color: var(--violet);
+      border: 2px solid var(--violet-moyen);
+      box-shadow: none;
     }
-    .secondaire:hover {
-      background-color: #efeaf6;
+    .secondaire:hover { background-color: var(--violet-clair); }
+    .actif { background-color: var(--violet); outline: 3px solid #f2d675; }
+    input, select {
+      font-family: inherit;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 2px solid #d3c9e4;
+      border-radius: 10px;
+      background: #fff;
     }
+    input:focus, select:focus { outline: none; border-color: var(--violet-moyen); box-shadow: 0 0 0 3px #e3dbf2; }
+    /* ----- Cartes et zones ----- */
     .carte {
-      background-color: rgba(255, 253, 247, 0.92);
-      border-radius: 12px;
-      padding: 20px;
-      margin-top: 24px;
+      background-color: var(--fond-carte);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-top: 22px;
+      box-shadow: var(--ombre);
+      border-top: 6px solid var(--violet-moyen);
     }
-    .actif {
-      background-color: #5e4f7e;
-      outline: 3px solid #c9bfdc;
-    }
-    .chiffre {
-      font-size: 28px;
-      font-weight: bold;
-      color: #5e4f7e;
-    }
+    .chiffre { font-size: 28px; font-weight: 800; color: var(--violet); }
     .diagnostic {
-      background-color: #efeaf6;
-      border-left: 5px solid #8a7bab;
-      border-radius: 8px;
-      padding: 12px 14px;
+      background-color: var(--violet-clair);
+      border-left: 6px solid var(--violet-moyen);
+      border-radius: 12px;
+      padding: 12px 16px;
       margin-top: 10px;
     }
-    .diagnostic p {
-      margin: 6px 0;
-    }
+    .diagnostic p { margin: 6px 0; }
     .alerte {
-      background-color: #fbeee6;
-      border-left: 5px solid #c0723f;
-      border-radius: 8px;
-      padding: 12px 14px;
+      background-color: #fdf0e6;
+      border-left: 6px solid var(--orange);
+      border-radius: 12px;
+      padding: 12px 16px;
       margin-top: 10px;
     }
-    .aide {
-      font-style: italic;
-      color: #6b6478;
-      margin-top: -6px;
-    }
-    .enonce {
-      font-size: 20px;
-      font-weight: bold;
-      color: #3a3344;
-    }
+    .aide { font-style: italic; color: var(--doux); margin-top: -4px; }
+    .enonce { font-size: 21px; font-weight: 800; color: var(--encre); }
     .reformulation {
       display: none;
       background-color: #f3eefc;
-      border-left: 5px solid #8a7bab;
-      border-radius: 8px;
-      padding: 12px 14px;
+      border-left: 6px solid var(--violet-moyen);
+      border-radius: 12px;
+      padding: 12px 16px;
       margin: 8px 0 12px;
       font-size: 17px;
     }
-    .reformulation p {
-      margin: 4px 0;
-    }
-    .reformulation ul {
-      margin: 6px 0 0;
-      padding-left: 20px;
-      font-size: 15px;
-    }
-    input, select {
-      padding: 10px;
-      font-size: 16px;
-      border: 1px solid #b9aed0;
-      border-radius: 8px;
-    }
+    .reformulation p { margin: 4px 0; }
+    .reformulation ul { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
     .contexte {
       background-color: #fffaf0;
-      border: 1px solid #e2d6bd;
-      border-radius: 8px;
-      padding: 12px 14px;
+      border: 2px dashed #e2c98f;
+      border-radius: 12px;
+      padding: 12px 16px;
       margin: 10px 0;
       font-size: 17px;
     }
-    .colonnes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .colonnes > div {
-      flex: 1 1 280px;
-    }
-    .colonnes input {
-      width: 100%;
-      box-sizing: border-box;
-      margin-bottom: 8px;
-    }
+    .colonnes { display: flex; flex-wrap: wrap; gap: 22px; }
+    .colonnes > div { flex: 1 1 280px; }
+    .colonnes input { width: 100%; margin-bottom: 8px; }
     .barre {
       display: inline-block;
       width: 120px;
-      height: 10px;
+      height: 12px;
       background-color: #e7e0f1;
-      border-radius: 5px;
+      border-radius: 6px;
       vertical-align: middle;
       margin: 0 8px;
+      overflow: hidden;
     }
-    .barre span {
-      display: block;
-      height: 100%;
-      background-color: #8a7bab;
-      border-radius: 5px;
+    .barre span { display: block; height: 100%; background: linear-gradient(90deg, var(--violet-moyen), var(--vert)); border-radius: 6px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 15px; background: #fff; border-radius: 10px; overflow: hidden; }
+    th, td { border-bottom: 1px solid #e8e2f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { color: #fff; background: var(--violet-moyen); }
+    tr:nth-child(even) td { background: #faf8fd; }
+    .codes { font-family: "Courier New", monospace; font-size: 18px; }
+    #bandeauEssai { display: none; }
+    /* ----- Diaporama d'accueil ----- */
+    .diaporama {
+      position: relative;
+      height: clamp(300px, 52vw, 500px);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--ombre);
+      margin-top: 14px;
+      background: #2f2a3a;
     }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      margin-top: 8px;
-      font-size: 15px;
+    .diapo {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.9s ease;
     }
-    th, td {
-      border-bottom: 1px solid #e2dcea;
-      padding: 6px 8px;
-      text-align: left;
+    .diapo.active { opacity: 1; }
+    .legende {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 60px 28px 58px;
+      background: linear-gradient(transparent, rgba(30, 22, 45, 0.82));
     }
-    th {
-      color: #5e4f7e;
+    .legende h2 { color: #fff; margin: 0 0 6px; font-size: clamp(22px, 4vw, 34px); }
+    .legende p { color: #f3eefc; margin: 0; font-size: clamp(15px, 2.2vw, 19px); max-width: 640px; font-weight: 700; }
+    .logo-petit { color: #fff; font-size: 1.1em; }
+    .fleche {
+      position: absolute;
+      top: 45%;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      font-size: 30px;
+      line-height: 1;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--violet);
+      box-shadow: none;
     }
-    .codes {
-      font-family: "Courier New", monospace;
-      font-size: 18px;
+    .fleche:hover { background: #fff; }
+    .fleche.gauche { left: 12px; }
+    .fleche.droite { right: 12px; }
+    .points { position: absolute; left: 28px; bottom: 20px; display: flex; gap: 8px; }
+    .points button { width: 13px; height: 13px; padding: 0; margin: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.5); box-shadow: none; }
+    .points button.allume { background: #f2d675; width: 30px; border-radius: 7px; }
+    .commencer { position: absolute; right: 20px; bottom: 14px; background: var(--orange); }
+    .commencer:hover { background: #c9652a; }
+    /* ----- Résumé du cours ----- */
+    .resume {
+      background: #fffbea;
+      border: 2px solid #f2d675;
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin: 10px 0 14px;
     }
-    #bandeauEssai {
-      display: none;
+    .resume summary { cursor: pointer; font-weight: 800; color: var(--violet); font-size: 18px; }
+    .resume ul { margin: 8px 0 4px; padding-left: 22px; }
+    .resume li { margin: 6px 0; }
+    /* ----- Espace de construction (repris du cahier) ----- */
+    #geo {
+      --bg: #fffdf7; --bleu: #3f5f9e; --sur: #fff; --ink: #2f2a3a; --rouge: #c0392b;
+      --car: #dfe8f5; --car2: #b9cbe6; --trait: #b9cbe6; --doux: #6b6478;
+      position: relative; margin: 14px 0 6px; background: var(--bg); border: 2px solid var(--bleu); border-radius: 12px; padding: 10px;
+    }
+    #geoOut { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
+    #geoOut .grp { display: flex; flex-wrap: wrap; gap: 5px; }
+    #geoOut button { min-height: 36px; padding: 4px 11px; font-size: 13px; margin: 0; background: #fff; color: var(--bleu); border: 1px solid var(--bleu); box-shadow: none; border-radius: 8px; }
+    #geoOut button[aria-pressed=true] { background: var(--bleu); color: var(--sur); }
+    #geoAide { font-size: 14px; margin: 0 0 6px; }
+    #geoAide summary { cursor: pointer; color: var(--bleu); font-weight: 700; }
+    #geoAide ul { margin: 6px 0; padding-left: 20px; }
+    #geoAide li { margin: 3px 0; }
+    #geoSvg { display: block; width: 100%; height: 420px; touch-action: none; background: var(--bg); border: 1px solid var(--trait); cursor: crosshair; user-select: none; border-radius: 6px; }
+    #geoSvg .g1 { stroke: var(--car); stroke-width: 1; pointer-events: none; }
+    #geoSvg .g2 { stroke: var(--car2); stroke-width: 1; pointer-events: none; }
+    #geoSvg .o { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+    #geoSvg .tmp { stroke: var(--rouge); stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+    #geoSvg .pt { fill: var(--rouge); }
+    #geoSvg .croix { stroke: var(--ink); stroke-width: 1.6; }
+    #geoSvg .nom { fill: var(--ink); font: bold 15px "Trebuchet MS", sans-serif; }
+    #geoSvg .ins * { pointer-events: none; }
+    #geoSvg .corps { stroke-width: 1; }
+    #geoSvg .regle { fill: rgba(244, 226, 150, 0.55); stroke: #9c8530; }
+    #geoSvg .equerre { fill: rgba(160, 205, 240, 0.5); stroke: #4a7fa8; }
+    #geoSvg .rap { fill: rgba(200, 235, 200, 0.5); stroke: #4a8a4a; }
+    #geoSvg .grad { stroke: #333; stroke-width: 1; }
+    #geoSvg .num { fill: #333; font: 10px sans-serif; text-anchor: middle; dominant-baseline: central; }
+    #geoSvg .num.petit { font-size: 8px; fill: #666; }
+    #geoSvg .poi, #geoSvg .poi * { pointer-events: all; cursor: grab; }
+    #geoSvg .poi circle { fill: #fff; stroke: var(--bleu); stroke-width: 2; }
+    #geoSvg .poi text { fill: var(--bleu); font: bold 15px sans-serif; text-anchor: middle; dominant-baseline: central; }
+    #geoSvg .compas line { stroke: #555; stroke-width: 4; stroke-linecap: round; }
+    #geoSvg .compas circle { fill: #777; }
+    #geoSvg .compas .tete { stroke-width: 6; }
+    #geoSvg .compas .mine { fill: var(--rouge); }
+    #geoNomB { position: absolute; z-index: 5; background: #fff; border: 2px solid var(--bleu); border-radius: 8px; padding: 5px 7px; display: flex; gap: 5px; align-items: center; font-size: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+    #geoNomB[hidden] { display: none; }
+    #geoNomB input { width: 70px; font-size: 16px; padding: 3px 5px; min-height: 0; }
+    #geoNomB button { min-height: 30px; padding: 2px 8px; font-size: 14px; margin: 0; border-radius: 6px; box-shadow: none; }
+    #geoSt { margin: 6px 0 0; font-size: 15px; color: var(--doux); }
+    #geoV { margin-top: 8px; }
+    #geoOk { background: var(--vert); }
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .carte { padding: 16px; }
+      #geoSvg { height: 340px; }
+      .commencer { right: 10px; bottom: 10px; padding: 9px 14px; }
     }
     @media print {
       body.imprimer * { visibility: hidden; }
@@ -178,15 +283,48 @@
   </style>
 </head>
 <body>
-  <h1>MathSuivi</h1>
-  <p>Suivi individuel en mathématiques : 6e, 3e, terminale.</p>
+  <header class="entete">
+    <h1 class="logo">SAKAL<span class="plus">+</span></h1>
+    <p class="devise">Suivi individuel en mathématiques · 6e · 3e · Terminale</p>
+  </header>
   <div id="bandeauEssai" class="alerte">
     <p><strong>Mode essai</strong> : Firebase n'est pas encore configuré. Les données restent dans ce navigateur.</p>
     <p>Codes élèves d'essai : 6E-ESSAI, 3E-ESSAI, TA-ESSAI, TD-ESSAI. Enseignant : <b>prof</b> / <b>essai</b>. Administration : <b>admin</b> / <b>essai</b>.</p>
   </div>
 
   <!-- ===================== Connexion ===================== -->
-  <div id="ecranConnexion" class="carte" style="display: none;">
+  <div id="ecranConnexion" style="display: none;">
+    <section class="diaporama" id="diaporama" aria-roledescription="carrousel" aria-label="Présentation de SAKAL+">
+      <div class="diapo active" style="background-image: url('Assitant_image.jpeg');">
+        <div class="legende">
+          <h2>Bienvenue sur <span class="logo-petit">SAKAL<span class="plus">+</span></span></h2>
+          <p>Ton assistant de mathématiques : il trouve d'où viennent tes erreurs et t'aide à les corriger, pas à pas.</p>
+        </div>
+      </div>
+      <div class="diapo" style="background-image: url('slide-6e.svg');">
+        <div class="legende">
+          <h2>Classe de 6e</h2>
+          <p>Géométrie avec de vrais instruments, numération, opérations, angles, fractions…</p>
+        </div>
+      </div>
+      <div class="diapo" style="background-image: url('slide-3e.svg');">
+        <div class="legende">
+          <h2>Classe de 3e</h2>
+          <p>Nombres réels, vecteurs, racines carrées, Pythagore, Thalès… pour réussir le BEPC.</p>
+        </div>
+      </div>
+      <div class="diapo" style="background-image: url('slide-tle.svg');">
+        <div class="legende">
+          <h2>Terminale A et D</h2>
+          <p>Suites, limites, dérivation, logarithme, intégrales… pour préparer le BAC.</p>
+        </div>
+      </div>
+      <button class="fleche gauche" type="button" onclick="diapo(-1)" aria-label="Diapositive précédente">‹</button>
+      <button class="fleche droite" type="button" onclick="diapo(1)" aria-label="Diapositive suivante">›</button>
+      <div class="points" id="pointsDiapo"></div>
+      <button class="commencer" type="button" onclick="document.getElementById('carteConnexion').scrollIntoView({ behavior: 'smooth' })">Se connecter ↓</button>
+    </section>
+  <div id="carteConnexion" class="carte">
     <div class="colonnes">
       <div>
         <h2>🎒 Je suis élève</h2>
@@ -205,6 +343,7 @@
       </div>
     </div>
     <p id="messageConnexion" style="color: #a33b3b;"></p>
+  </div>
   </div>
 
   <!-- ===================== Application ===================== -->
@@ -228,8 +367,38 @@
         <p>
           <button id="btnModeQuestions" onclick="choisirMode('questions')">🧮 Questions</button>
           <button id="btnModeExercices" class="secondaire" onclick="choisirMode('exercices')">📝 Exercices</button>
+          <button id="btnModeConstructions" class="secondaire" onclick="choisirMode('constructions')" style="display: none;">📐 Constructions</button>
         </p>
+        <details id="resume" class="resume" open>
+          <summary>📘 Résumé du cours</summary>
+          <div id="resumeContenu"></div>
+        </details>
         <div id="maitrise" class="aide"></div>
+
+        <!-- ===== Constructions géométriques ===== -->
+        <div id="blocConstruction" style="display: none;">
+          <h2 id="consTitre"></h2>
+          <p id="consEnonce" class="enonce"></p>
+          <p class="aide">Utilise les instruments : règle, équerre, rapporteur, compas. Nomme les points et les droites demandés, puis clique sur « Enregistrer ma figure ».</p>
+          <p><button id="geoB" type="button" hidden>📐 Ouvrir l'espace de construction</button></p>
+          <div id="geo" hidden>
+            <div id="geoOut" role="toolbar" aria-label="Outils de géométrie"></div>
+            <details id="geoAide"><summary>ℹ️ À quoi sert chaque outil ?</summary><ul id="geoAideL"></ul></details>
+            <svg id="geoSvg" role="img" aria-label="Espace de construction, quadrillage de 1 cm"></svg>
+            <p id="geoSt" role="status"></p>
+            <div id="geoNomB" hidden><label for="geoNom" id="geoNomT">Nom :</label> <input id="geoNom" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" data-ins="(" tabindex="-1">(</button><button type="button" data-ins=")" tabindex="-1">)</button><button type="button" data-ins="[" tabindex="-1">[</button><button type="button" data-ins="]" tabindex="-1">]</button><button type="button" data-ins="Δ" tabindex="-1">Δ</button><button type="button" data-ins="′" tabindex="-1">′</button><button type="button" id="geoNomOk">OK</button></div>
+            <div id="geoV" hidden><button id="geoOk" type="button">✅ Enregistrer ma figure</button></div>
+          </div>
+          <p>
+            <button class="secondaire" id="consBoutonIndice" onclick="indiceConstruction()">💡 Un indice</button>
+          </p>
+          <p id="consIndice" class="aide"></p>
+          <p id="consMessage"></p>
+          <p id="consEssais"></p>
+          <button id="consSuivante" onclick="constructionSuivante()">Autre construction</button>
+        </div>
+
+        <div id="blocQuestion">
 
         <h2 id="titre"></h2>
         <div id="contexte" class="contexte" style="display: none;"></div>
@@ -263,6 +432,7 @@
         <p id="essais">Essais : 0</p>
         <button id="boutonSuivant" onclick="itemSuivant()">Question suivante</button>
         <div id="bilanSerie" class="diagnostic" style="display: none;"></div>
+        </div>
       </div>
     </div>
 
@@ -331,6 +501,9 @@
   <script src="programme.js"></script>
   <script src="generateurs.js"></script>
   <script src="donnees.js"></script>
+  <script src="resumes.js"></script>
+  <script src="constructions.js"></script>
+  <script src="geometrie.js"></script>
   <script>
     // ===================== Réglages =====================
     let MAX_ESSAIS = 3;
@@ -356,7 +529,39 @@
       .catch(function () { MODELE = null; });
 
     // ===================== Connexion =====================
+    // ===================== Diaporama d'accueil =====================
+    let diapoActuelle = 0;
+    let minuterieDiapo = null;
+
+    function diapo(pas) {
+      let diapos = document.querySelectorAll("#diaporama .diapo");
+      diapos[diapoActuelle].classList.remove("active");
+      diapoActuelle = (diapoActuelle + pas + diapos.length) % diapos.length;
+      diapos[diapoActuelle].classList.add("active");
+      document.querySelectorAll("#pointsDiapo button").forEach(function (b, i) { b.className = i === diapoActuelle ? "allume" : ""; });
+      relancerDiapo();
+    }
+
+    function relancerDiapo() {
+      clearInterval(minuterieDiapo);
+      minuterieDiapo = setInterval(function () { diapo(1); }, 6000);
+    }
+
+    function preparerDiaporama() {
+      let points = document.getElementById("pointsDiapo");
+      document.querySelectorAll("#diaporama .diapo").forEach(function (d, i) {
+        let b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "Diapositive " + (i + 1));
+        b.className = i === 0 ? "allume" : "";
+        b.onclick = function () { diapo(i - diapoActuelle); };
+        points.appendChild(b);
+      });
+      relancerDiapo();
+    }
+
     async function demarrer() {
+      preparerDiaporama();
       verifierCarte();
       document.getElementById("bandeauEssai").style.display = Donnees.modeEssai ? "block" : "none";
       let s = null;
@@ -501,7 +706,7 @@
       for (let nom in programme[classe]) {
         let option = document.createElement("option");
         option.value = nom;
-        let contenu = programme[classe][nom].length > 0 || notionsChapitre(classe, nom).length > 0 || Gen.aExercices(nom);
+        let contenu = programme[classe][nom].length > 0 || notionsChapitre(classe, nom).length > 0 || Gen.aExercices(nom) || Constructions.existe(classe, nom);
         if (contenu) {
           option.textContent = "📘 " + nom;
           if (premierAvecExercices === null) {
@@ -601,16 +806,20 @@
       return BKT;
     }
 
-    function majMaitrise(notion, juste, binaire) {
-      if (!notion) {
-        return;
-      }
-      // Historique des réponses (pour le modèle de réussite)
+    // Historique des réponses de l'élève (pour le modèle de réussite).
+    function compterReponse(juste) {
       let chap = chapitreActuel();
       historique.total = historique.total + 1;
       historique.justes = historique.justes + (juste ? 1 : 0);
       let c = historique.chapitres[chap] || { total: 0, justes: 0 };
       historique.chapitres[chap] = { total: c.total + 1, justes: c.justes + (juste ? 1 : 0) };
+    }
+
+    function majMaitrise(notion, juste, binaire) {
+      if (!notion) {
+        return;
+      }
+      compterReponse(juste);
       let P = parametresBKT(notion);
       let p = maitrise[notion] !== undefined ? maitrise[notion] : P.depart;
       let g = P.glisse, d = binaire ? 0.5 : P.devine;
@@ -709,12 +918,45 @@
       mode = m;
       document.getElementById("btnModeQuestions").className = m === "questions" ? "" : "secondaire";
       document.getElementById("btnModeExercices").className = m === "exercices" ? "" : "secondaire";
+      document.getElementById("btnModeConstructions").className = m === "constructions" ? "" : "secondaire";
       demarrerMode();
     }
 
     function changerChapitre() {
+      // Le bouton « Constructions » n'apparaît que pour les chapitres qui en ont.
+      let aDesConstructions = Constructions.existe(classeActuelle(), chapitreActuel());
+      document.getElementById("btnModeConstructions").style.display = aDesConstructions ? "inline-block" : "none";
+      if (mode === "constructions" && !aDesConstructions) {
+        choisirMode("questions");
+      }
+      afficherResume();
       afficherMaitrise();
       demarrerMode();
+    }
+
+    // ---------- Résumé du cours : les notions importantes du chapitre ----------
+    function afficherResume() {
+      let boite = document.getElementById("resume");
+      let zone = document.getElementById("resumeContenu");
+      let points = (typeof resumes !== "undefined") && resumes[classeActuelle()] && resumes[classeActuelle()][chapitreActuel()];
+      zone.innerHTML = "";
+      if (!points || points.length === 0) {
+        boite.style.display = "none";
+        return;
+      }
+      let titre = document.createElement("p");
+      titre.innerHTML = "<b></b>";
+      titre.firstChild.textContent = chapitreActuel() + " : ce qu'il faut retenir";
+      zone.appendChild(titre);
+      let liste = document.createElement("ul");
+      points.forEach(function (p) {
+        let li = document.createElement("li");
+        li.textContent = p;
+        liste.appendChild(li);
+      });
+      zone.appendChild(liste);
+      boite.style.display = "block";
+      boite.open = true;   // ouvert dès que l'élève choisit le chapitre
     }
 
     function demarrerMode() {
@@ -722,6 +964,15 @@
       compteur = 0;
       serie = null;
       montrer("bilanSerie", false);
+      let constructions = mode === "constructions";
+      montrer("blocConstruction", constructions);
+      montrer("blocQuestion", !constructions);
+      if (constructions) {
+        numeroConstruction = 0;
+        constructionSuivante();
+        return;
+      }
+      GEO.fermer();
       if (mode === "exercices") {
         nouvelleSerie();
       } else {
@@ -758,6 +1009,79 @@
         return;
       }
       afficherItem(item, classe + " – " + chapitre + " · question " + compteur);
+    }
+
+    // ===================== Constructions géométriques =====================
+    // L'élève construit la figure avec les instruments (geometrie.js). La figure
+    // est vérifiée automatiquement ; on lui dit ce qui manque, sans faire la figure à sa place.
+    let numeroConstruction = 0;
+    let construction = null;   // { enonce, spec, aide, correction, niveau }
+    let essaisConstruction = 0;
+    let debutConstruction = 0;
+
+    function constructionSuivante() {
+      construction = Constructions.numero(classeActuelle(), chapitreActuel(), numeroConstruction);
+      numeroConstruction = numeroConstruction + 1;
+      essaisConstruction = 0;
+      debutConstruction = Date.now();
+      document.getElementById("consIndice").textContent = "";
+      document.getElementById("consMessage").textContent = "";
+      document.getElementById("consEssais").textContent = "";
+      if (!construction) {
+        document.getElementById("consTitre").textContent = classeActuelle() + " – " + chapitreActuel();
+        document.getElementById("consEnonce").textContent = "Les constructions de ce chapitre seront bientôt disponibles.";
+        GEO.fermer();
+        return;
+      }
+      document.getElementById("consTitre").textContent = classeActuelle() + " – " + chapitreActuel() + " · construction " + numeroConstruction;
+      document.getElementById("consEnonce").textContent = construction.enonce;
+      document.getElementById("consBoutonIndice").disabled = !construction.aide;
+      GEO.preparer(questionGeo());
+    }
+
+    // La question sous la forme attendue par l'espace de construction.
+    function questionGeo() {
+      return { en: construction.enonce, r: construction.spec, rub: "Géométrie", kind: "construction" };
+    }
+
+    function indiceConstruction() {
+      if (construction && construction.aide) {
+        document.getElementById("consIndice").textContent = "💡 " + construction.aide;
+      }
+    }
+
+    // Appelé par le bouton « Enregistrer ma figure ».
+    function figureEnregistree() {
+      if (!construction) {
+        return;
+      }
+      let resultat = GEO.evaluer(questionGeo(), GEO.etat());
+      let juste = resultat.manque.length === 0;
+      essaisConstruction = essaisConstruction + 1;
+      let message = document.getElementById("consMessage");
+      if (juste) {
+        message.textContent = "✅ Bravo, ta figure est juste !";
+      } else if (essaisConstruction < MAX_ESSAIS) {
+        message.textContent = "Pas encore : il manque " + resultat.manque.join(", ") + ". Corrige ta figure, puis enregistre-la de nouveau.";
+      } else {
+        message.textContent = "Il manquait : " + resultat.manque.join(", ") + ". " + (construction.correction || "") + " Essaie une autre construction.";
+      }
+      document.getElementById("consEssais").textContent = "Essais : " + essaisConstruction;
+      if (!apercu) {
+        Donnees.enregistrerReponse({
+          classe: classeActuelle(), chapitre: chapitreActuel(), mode: "constructions", source: "construction",
+          notion: null, enonce: construction.enonce, reponseDonnee: resultat.resume, bonneReponse: construction.spec,
+          juste: juste, typeErreur: juste ? null : "geometrie", essai: essaisConstruction,
+          dureeMs: Date.now() - debutConstruction, niveau: construction.niveau || null, figure: resultat.fig
+        });
+      }
+      // Le premier essai compte pour l'historique de l'élève (modèle de réussite).
+      if (essaisConstruction === 1) {
+        compterReponse(juste);
+        if (!apercu) {
+          Donnees.sauverMaitrise(maitrise, historique);
+        }
+      }
     }
 
     // Mode « Exercices » : une série d'exercices en plusieurs questions.
@@ -1754,7 +2078,7 @@
     // Toutes les réponses, en CSV (pour Excel et pour l'entraînement du modèle).
     async function exporterReponses() {
       let reponses = await Donnees.toutesReponses();
-      let colonnes = ["date", "code", "classe", "chapitre", "mode", "source", "etape", "notion", "enonce", "reponseDonnee", "bonneReponse", "juste", "typeErreur", "essai", "dureeMs", "genere", "apresVerification", "exerciceDeDepart", "niveau"];
+      let colonnes = ["date", "code", "classe", "chapitre", "mode", "source", "etape", "notion", "enonce", "reponseDonnee", "bonneReponse", "juste", "typeErreur", "essai", "dureeMs", "genere", "apresVerification", "exerciceDeDepart", "niveau", "figure"];
       let echapper = function (v) {
         if (v === undefined || v === null) return "";
         let s = String(v);
@@ -1913,7 +2237,7 @@
         });
       }
       alertes = alertes.filter(function (a, i) { return alertes.indexOf(a) === i; });
-      alertes.forEach(function (a) { console.warn("MathSuivi : " + a); });
+      alertes.forEach(function (a) { console.warn("SAKAL+ : " + a); });
       return alertes;
     }
 
@@ -1939,6 +2263,7 @@
       }
     });
 
+    GEO.surEnregistrer(figureEnregistree);
     demarrer();
   </script>
 </body>
