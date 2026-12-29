@@ -134,8 +134,13 @@ const typesErreurs = {
     regle: "La démarche est bonne, mais le résultat du calcul est faux.",
     astuce: "Refais le calcul en posant l'opération, puis vérifie-le avec l'opération inverse."
   },
+  "objets_illimites": {
+    nom: "Confusion entre segment, demi-droite et droite",
+    regle: "Un segment [AB] a deux bouts : on peut le mesurer. Une demi-droite [AB) n'a qu'un bout et une droite (AB) n'en a aucun : elles sont illimitées.",
+    astuce: "Regarde les crochets : un crochet = un bout. Deux crochets [ ] = deux bouts = une longueur."
+  },
   "geometrie": {
-    nom: "Réponse incohérente avec la figure",
+    nom: "Réponse impossible sur la figure",
     regle: "Une réponse doit toujours être possible sur la figure : une partie d'un segment est plus courte que le segment ; une droite et une demi-droite sont illimitées, on ne peut pas les mesurer.",
     astuce: "Fais une figure à main levée avec les longueurs, puis vérifie que ta réponse « tient » sur le dessin."
   },
@@ -345,7 +350,7 @@ const programme = {
         aide: "Réponds par vrai ou faux.",
         reponses: ["faux"],
         erreurs: [
-          { reponse: "vrai", type: "geometrie" }
+          { reponse: "vrai", type: "objets_illimites" }
         ],
         indices: [
           "Rappel : une demi-droite a une origine mais pas de fin.",
@@ -1543,15 +1548,59 @@ const carteNotions = {
       { enonce: "On partage 60 bonbons entre 4 enfants. Combien chacun en reçoit-il ?", reponses: ["15"] }
     ]
   },
-  "geometrie_vocabulaire": {
-    nom: "Points, droites, segments et leurs notations",
+  "limite_illimite": {
+    nom: "Limité ou illimité : combien de bouts ?",
     niveau: "6e",
     prerequis: [],
-    rappel: "[AB] est le segment, (AB) la droite, [AB) la demi-droite d'origine A. Un point appartient (∈) à une droite ; un segment est inclus (⊂) dans une droite. Par deux points distincts passe une seule droite.",
+    rappel: "Un segment s'arrête des deux côtés (2 bouts). Une demi-droite part d'un point et ne s'arrête jamais de l'autre côté (1 bout). Une droite ne s'arrête d'aucun côté (0 bout).",
     questions: [
-      { enonce: "Vrai ou faux : la droite (AB) a une longueur qu'on peut mesurer.", reponses: ["faux"] },
-      { enonce: "Combien de droites passent par deux points distincts A et B ?", reponses: ["1", "une"] },
-      { enonce: "Quel symbole écrit-on entre A et (d) si A est sur la droite (d) : ∈ ou ⊂ ?", reponses: ["∈", "appartient"] }
+      { enonce: "Combien de bouts a un segment ?", reponses: ["2", "deux"] },
+      { enonce: "Combien de bouts a une droite ?", reponses: ["0", "zero", "aucun"] },
+      { enonce: "Combien de bouts a une demi-droite ?", reponses: ["1", "un"] }
+    ]
+  },
+  "notations_geo": {
+    nom: "Lire les notations [AB], (AB) et [AB)",
+    niveau: "6e",
+    prerequis: ["limite_illimite"],
+    rappel: "Le crochet montre un bout, la parenthèse montre que ça continue : [AB] est le segment, (AB) la droite, [AB) la demi-droite d'origine A.",
+    questions: [
+      { enonce: "Que désigne [AB) : un segment, une droite ou une demi-droite ?", reponses: ["demi-droite", "une demi-droite"] },
+      { enonce: "Que désigne (AB) : un segment, une droite ou une demi-droite ?", reponses: ["droite", "une droite"] },
+      { enonce: "Que désigne [AB] : un segment, une droite ou une demi-droite ?", reponses: ["segment", "un segment"] }
+    ]
+  },
+  "longueur_mesurable": {
+    nom: "Ce qui se mesure : la longueur d'un segment",
+    niveau: "6e",
+    prerequis: ["notations_geo"],
+    rappel: "On ne peut mesurer que ce qui a deux bouts : seul un segment a une longueur. On note AB la longueur du segment [AB].",
+    questions: [
+      { enonce: "Vrai ou faux : on peut mesurer la longueur de la droite (CD).", reponses: ["faux"] },
+      { enonce: "Vrai ou faux : on peut mesurer la longueur du segment [EF].", reponses: ["vrai"] },
+      { enonce: "Laquelle a une longueur : [MN], (MN) ou [MN) ?", reponses: ["[mn]", "mn", "le segment"] }
+    ]
+  },
+  "appartenance": {
+    nom: "Appartenance et inclusion (∈ et ⊂)",
+    niveau: "6e",
+    prerequis: ["notations_geo"],
+    rappel: "Un point appartient à une droite : A ∈ (d). Un segment ou une demi-droite est inclus dans une droite : [AB] ⊂ (d).",
+    questions: [
+      { enonce: "Quel symbole entre le point M et la droite (d) : ∈ ou ⊂ ?", reponses: ["∈", "appartient"] },
+      { enonce: "Quel symbole entre le segment [MN] et la droite (MN) : ∈ ou ⊂ ?", reponses: ["⊂", "inclus", "estinclus"] },
+      { enonce: "Vrai ou faux : on écrit B ∈ [AB].", reponses: ["vrai"] }
+    ]
+  },
+  "droites_points": {
+    nom: "Droites, points et intersections",
+    niveau: "6e",
+    prerequis: ["notations_geo"],
+    rappel: "Par deux points distincts, il passe une seule droite. Deux droites sécantes se coupent en un seul point. Deux droites parallèles ne se coupent pas.",
+    questions: [
+      { enonce: "Combien de droites passent par deux points distincts E et F ?", reponses: ["1", "une"] },
+      { enonce: "Combien de points communs ont deux droites parallèles distinctes ?", reponses: ["0", "aucun", "zero"] },
+      { enonce: "Combien de droites peut-on tracer passant par un seul point A ?", reponses: ["uneinfinite", "infinite", "plusieurs", "beaucoup"] }
     ]
   },
   "longueurs": {
@@ -1866,7 +1915,7 @@ const carteNotions = {
 // =====================================================
 const notionsExercices = {
   "6e": {
-    "Éléments de géométrie": ["geometrie_vocabulaire", "geometrie_vocabulaire", "geometrie_vocabulaire", "geometrie_vocabulaire", "longueurs", "longueurs", "longueurs"],
+    "Éléments de géométrie": ["droites_points", "droites_points", "longueur_mesurable", "appartenance", "longueurs", "longueurs", "longueurs"],
     "Opérations": ["tables", "multiplication", "decimaux", "multiplication", "priorites", "priorites", "priorites", "priorites", "priorites", "priorites", "multiplication", "division_euclidienne", "operations_inverses", "operations_inverses", "probleme_operations", "probleme_operations", "probleme_operations", "division_euclidienne", "probleme_operations"],
     "Parallélogramme": ["perimetre"],
     "Fractions": ["fractions_simples"],
