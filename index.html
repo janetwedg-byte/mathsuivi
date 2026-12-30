@@ -217,6 +217,11 @@
     /* ----- Menu du chapitre et fenêtres ----- */
     .sousTitreMenu { font-weight: 800; color: var(--violet); margin: 6px 0 12px; }
     .tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+    .zoneChoix { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+    .zoneChoix:empty { display: none; }
+    .zoneChoix button { background: #fff; color: #1d3557; border: 2px solid #1d3557; border-radius: 10px; padding: 8px 14px; font-size: 1rem; cursor: pointer; }
+    .zoneChoix button:hover { background: #eaf1fb; }
+    .zoneChoix button.choisi { background: #1d3557; color: #fff; }
     .tuile {
       display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
       text-align: left; border-radius: 18px; padding: 18px 16px; margin: 0; min-height: 132px;
@@ -495,6 +500,7 @@
         <div id="contexte" class="contexte" style="display: none;"></div>
         <p id="enonce" class="enonce"></p>
         <p id="aide" class="aide"></p>
+        <div id="zoneChoix" class="zoneChoix"></div>
         <button class="secondaire" id="boutonComprendre" onclick="expliquerQuestion('exercice')">🤔 Je ne comprends pas la question</button>
         <div id="reformulation" class="reformulation"></div>
         <input id="reponse" placeholder="Ta réponse">
@@ -596,6 +602,7 @@
   <script src="programme.js"></script>
   <script src="generateurs.js"></script>
   <script src="donnees.js"></script>
+  <script src="questions_cahier.js"></script>
   <script src="resumes.js"></script>
   <script src="constructions.js"></script>
   <script src="geometrie.js"></script>
@@ -791,30 +798,48 @@
       return (t || []).filter(function (n, i) { return t.indexOf(n) === i && Gen.peut(n); });
     }
 
+    // Les 4 chapitres retenus par classe (périmètre de l'étude : chapitres du 1er trimestre).
+    const CHAPITRES_RETENUS = {
+      "6e": ["Éléments de géométrie", "Numération", "Opérations", "Angles"],
+      "3e": ["Nombres réels", "Produit d'un vecteur par un réel", "Coordonnées d'un vecteur", "Racines carrées"],
+      "Tle A": ["Statistiques", "Suites numériques", "Limites", "Dérivation"],
+      "Tle D": ["Suites numériques", "Statistiques", "Étude de fonctions", "Primitives et intégrales"]
+    };
+
+    // Questions fixes d'un chapitre : celles de programme.js, puis celles du cahier
+    // d'exercices (questions_cahier.js), sans doublon. Chacune garde sa notion de départ.
+    function questionsFixes(classe, chapitre) {
+      let liste = [];
+      let vues = {};
+      let t = (typeof notionsExercices !== "undefined") && notionsExercices[classe] && notionsExercices[classe][chapitre];
+      ((programme[classe] && programme[classe][chapitre]) || []).forEach(function (ex, i) {
+        let q = Object.assign({}, ex);
+        q.notion = q.notion || (t ? t[Math.min(i, t.length - 1)] : null);
+        vues[nettoyer(q.enonce)] = true;
+        liste.push(q);
+      });
+      let cahier = (typeof questionsCahier !== "undefined") && questionsCahier[classe] && questionsCahier[classe][chapitre];
+      (cahier || []).forEach(function (ex) {
+        if (!vues[nettoyer(ex.enonce)]) {
+          vues[nettoyer(ex.enonce)] = true;
+          liste.push(Object.assign({}, ex));
+        }
+      });
+      return liste;
+    }
+
     function ouvrirChapitres() {
       let classe = classeActuelle();
       montrer("blocChapitres", true);
 
       let listeChapitres = document.getElementById("chapitre");
       listeChapitres.innerHTML = "";
-      let premierAvecExercices = null;
-      for (let nom in programme[classe]) {
+      (CHAPITRES_RETENUS[classe] || []).forEach(function (nom) {
         let option = document.createElement("option");
         option.value = nom;
-        let contenu = programme[classe][nom].length > 0 || notionsChapitre(classe, nom).length > 0 || Gen.aExercices(nom) || Constructions.existe(classe, nom);
-        if (contenu) {
-          option.textContent = "📘 " + nom;
-          if (premierAvecExercices === null) {
-            premierAvecExercices = nom;
-          }
-        } else {
-          option.textContent = "⏳ " + nom + " (bientôt)";
-        }
+        option.textContent = "📘 " + nom;
         listeChapitres.appendChild(option);
-      }
-      if (premierAvecExercices !== null) {
-        listeChapitres.value = premierAvecExercices;
-      }
+      });
       changerChapitre();
     }
 
@@ -1076,6 +1101,7 @@
       // La tuile « Constructions » n'apparaît que pour les chapitres qui en ont.
       let aDesConstructions = Constructions.existe(classeActuelle(), chapitreActuel());
       document.getElementById("btnModeConstructions").style.display = aDesConstructions ? "" : "none";
+      document.getElementById("btnModeExercices").style.display = Gen.aExercices(chapitreActuel()) ? "" : "none";
       document.getElementById("titreMenu").textContent = classeActuelle() + " · " + chapitreActuel() + " : que veux-tu faire ?";
       fermerRecherche();
       afficherMaitrise();
@@ -1236,7 +1262,7 @@
 
     function demarrerMode() {
       numeroFixe = 0;
-      let fixes = (programme[classeActuelle()] && programme[classeActuelle()][chapitreActuel()]) || [];
+      let fixes = questionsFixes(classeActuelle(), chapitreActuel());
       ordreFixe = melanger(fixes.map(function (x, i) { return i; }));
       compteur = 0;
       serie = null;
@@ -1265,7 +1291,7 @@
         return;
       }
       let classe = classeActuelle(), chapitre = chapitreActuel();
-      let liste = programme[classe][chapitre];
+      let liste = questionsFixes(classe, chapitre);
       compteur = compteur + 1;
       // Questions du programme dans un ordre tiré au hasard, mélangées avec des
       // questions fabriquées (d'autres nombres, d'autres situations) : deux élèves
@@ -1281,8 +1307,6 @@
       if (numeroFixe < liste.length && (!fabriquees || Math.random() < 0.6)) {
         let i = ordreFixe[numeroFixe];
         let ex = Object.assign({}, liste[i]);
-        let t = notionsExercices[classe] && notionsExercices[classe][chapitre];
-        ex.notion = ex.notion || (t ? t[Math.min(i, t.length - 1)] : null);
         numeroFixe = numeroFixe + 1;
         afficherItem(ex, classe + " – " + chapitre + " · question " + compteur);
         return;
@@ -1292,6 +1316,14 @@
       let item = notion ? Gen.question(notion, niveau) : null;
       if (item) {
         item.niveau = niveau;
+      }
+      if (!item && liste.length > 0) {
+        // Pas de questions fabriquées pour ce chapitre : on reprend les questions
+        // du chapitre dans un nouvel ordre.
+        ordreFixe = melanger(liste.map(function (x, k) { return k; }));
+        numeroFixe = 1;
+        afficherItem(Object.assign({}, liste[ordreFixe[0]]), classe + " – " + chapitre + " · question " + compteur);
+        return;
       }
       if (!item) {
         afficherVide("Les questions de ce chapitre seront bientôt disponibles.");
@@ -1546,6 +1578,21 @@
       }
       document.getElementById("enonce").textContent = (item.partie ? item.partie + ") " : "") + item.enonce;
       document.getElementById("aide").textContent = item.aide || "";
+      // Question à choix (venue du cahier) : l'élève touche sa réponse.
+      let zoneChoix = document.getElementById("zoneChoix");
+      zoneChoix.innerHTML = "";
+      (item.choix || []).forEach(function (texte) {
+        let bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.textContent = texte;
+        bouton.onclick = function () {
+          zoneChoix.querySelectorAll("button").forEach(function (x) { x.classList.remove("choisi"); });
+          bouton.classList.add("choisi");
+          document.getElementById("reponse").value = texte;
+          verifier();
+        };
+        zoneChoix.appendChild(bouton);
+      });
       document.getElementById("reponse").value = "";
       document.getElementById("message").textContent = "";
       document.getElementById("zoneIndice").textContent = "";
@@ -1820,13 +1867,20 @@
         document.getElementById("essais").textContent = "Essais : " + essais;
         noter(true, null, brute, verificationDemandee ? { apresVerification: true } : {});
         effacerDiagnostic();
-        fermerRecherche();
+        // Après une recherche d'erreur : 2 questions du même type pour être sûr que c'est compris.
+        let apresRecherche = recherche && recherche.etat === "fin" && recherche.bloquante;
+        if (!apresRecherche) {
+          fermerRecherche();
+        }
         if (verificationDemandee) {
           message.textContent = "Bravo, tu as bien fait de vérifier : c'est juste ! " + (exercice.correction || "");
         } else {
           message.textContent = "Bravo, c'est juste ! " + (exercice.correction || "");
         }
         message.style.color = "#2f7a4f";
+        if (apresRecherche) {
+          lancerVerification();
+        }
         return;
       }
 
@@ -1905,8 +1959,8 @@
     // première notion non maîtrisée dont tous les prérequis sont acquis
     // (la notion bloquante), aide l'élève à cet endroit, puis le fait
     // remonter, notion par notion, jusqu'à l'exercice de départ.
-    // Une notion est maîtrisée si la 1re réponse est juste ; après une
-    // réponse fausse, une 2e question tranche. La notion de l'exercice est
+    // Une notion est jugée maîtrisée si l'élève réussit 2 questions sur 2,
+    // ou 2 sur 3 quand les deux premières ne sont pas d'accord. La notion de l'exercice est
     // toujours vérifiée par une question avant de renvoyer à l'exercice.
     // Quand les 3 questions écrites d'une notion sont épuisées, l'outil en
     // fabrique de nouvelles.
@@ -1996,6 +2050,8 @@
         recherche.etat = "test";
         recherche.cle = suivant;
         recherche.fausses = 0;
+        recherche.testFaites = 0;
+        recherche.testJustes = 0;
         poserRecherche("On vérifie : " + NOTIONS[suivant].nom);
         return;
       }
@@ -2102,18 +2158,40 @@
         if (!document.getElementById("rechercheMessage").textContent.startsWith("✅")) {
           document.getElementById("rechercheMessage").textContent = "";
         }
-        if (!juste && recherche.fausses === 0) {
-          // Une réponse fausse : une autre question pour être sûr.
-          recherche.fausses = 1;
+        // Règle révisée après la simulation : deux questions ; si elles ne
+        // donnent pas le même résultat, une 3e tranche (2 justes sur 3).
+        // Une seule bonne réponse peut être devinée et cacher la vraie lacune.
+        recherche.testFaites = recherche.testFaites + 1;
+        if (juste) {
+          recherche.testJustes = recherche.testJustes + 1;
+        }
+        let tranche = (recherche.testFaites === 2 && recherche.testJustes !== 1) || recherche.testFaites === 3;
+        if (!tranche) {
           poserRecherche("On vérifie encore : " + NOTIONS[cle].nom);
           return;
         }
+        juste = recherche.testJustes >= 2;
         recherche.acquis[cle] = juste;
         if (!juste) {
           // Prérequis non maîtrisé : on descend d'un cran.
           recherche.chemin.push(cle);
         }
         etapeSuivante();
+        return;
+      }
+
+      // État « verif » : les 2 questions de vérification après l'exercice réussi.
+      if (recherche.etat === "verif") {
+        recherche.verifFaites = recherche.verifFaites + 1;
+        if (juste) {
+          recherche.verifJustes = recherche.verifJustes + 1;
+        }
+        if (recherche.verifFaites < NB_VERIFICATIONS) {
+          document.getElementById("rechercheMessage").textContent = juste ? "✅ Juste ! Encore une." : "Pas tout à fait : la réponse était " + q.reponses[0] + ". Essaie la suivante.";
+          poserVerification();
+          return;
+        }
+        finVerification();
         return;
       }
 
@@ -2144,12 +2222,74 @@
         return;
       }
       recherche.essaisAide = recherche.essaisAide + 1;
-      if (recherche.essaisAide >= 2) {
+      if (recherche.essaisAide >= 3) {
         enseignantNecessaire(cle);
         return;
       }
       document.getElementById("rechercheMessage").textContent = "La bonne réponse était : " + q.reponses[0] + ". 📏 Rappel : " + NOTIONS[cle].rappel + " Essaie celle-ci.";
       poserRecherche("Encore une sur : " + NOTIONS[cle].nom);
+    }
+
+    // ---------- Vérification : 2 questions du même type que l'exercice ----------
+    // Quand l'élève réussit l'exercice après la recherche, on s'assure qu'il a
+    // compris : 2 questions du même type (d'autres nombres). La notion n'est
+    // validée que si les deux sont justes.
+    const NB_VERIFICATIONS = 2;
+
+    function lancerVerification() {
+      recherche.etat = "verif";
+      recherche.cle = recherche.depart;
+      recherche.verifFaites = 0;
+      recherche.verifJustes = 0;
+      document.getElementById("zoneRecherche").style.display = "block";
+      montrerBoutonsRecherche(true);
+      document.getElementById("rechercheMessage").textContent = "✅ Bravo ! Pour être sûr que tu as compris, voici " + NB_VERIFICATIONS + " questions du même type.";
+      poserVerification();
+    }
+
+    function poserVerification() {
+      let cle = recherche.depart;
+      // Une question du même type, mais différente de l'exercice et des précédentes.
+      recherche.dejaVerif = recherche.dejaVerif || [exercice.enonce];
+      let q = null;
+      for (let essai = 0; essai < 15; essai++) {
+        let c = Gen.question(cle, exercice.niveau || 1);
+        if (c && recherche.dejaVerif.indexOf(c.enonce) < 0) {
+          q = c;
+          break;
+        }
+      }
+      if (q) {
+        recherche.dejaVerif.push(q.enonce);
+        q.niveau = exercice.niveau || 1;
+        recherche.q = q;
+        recherche.posees = recherche.posees + 1;
+        document.getElementById("rechercheProgression").textContent = "Vérification " + (recherche.verifFaites + 1) + " sur " + NB_VERIFICATIONS + " · " + NOTIONS[cle].nom;
+        document.getElementById("rechercheQuestion").textContent = q.enonce;
+        let champ = document.getElementById("rechercheReponse");
+        champ.value = "";
+        champ.focus();
+      } else {
+        poserRecherche("Vérification " + (recherche.verifFaites + 1) + " sur " + NB_VERIFICATIONS + " · " + NOTIONS[cle].nom);
+      }
+    }
+
+    function finVerification() {
+      let cle = recherche.depart;
+      recherche.etat = "fin";
+      montrerBoutonsRecherche(false);
+      document.getElementById("rechercheProgression").textContent = "";
+      if (recherche.verifJustes === NB_VERIFICATIONS) {
+        document.getElementById("rechercheQuestion").textContent = "🏅 Compris ! « " + NOTIONS[cle].nom + " » est validé.";
+        document.getElementById("rechercheMessage").textContent = "Tu as réussi les " + NB_VERIFICATIONS + " questions de vérification. Passe à la question suivante.";
+        toast("🏅 Compris : " + NOTIONS[cle].nom);
+        confettis();
+        enregistrerLacune(cle, recherche.chemin.slice(), "validee");
+      } else {
+        document.getElementById("rechercheQuestion").textContent = "« " + NOTIONS[cle].nom + " » n'est pas encore tout à fait solide.";
+        document.getElementById("rechercheMessage").textContent = "📏 Rappel : " + NOTIONS[cle].rappel + " Relis-le, puis entraîne-toi sur d'autres questions de ce chapitre.";
+        enregistrerLacune(cle, recherche.chemin.slice(), "a_revoir");
+      }
     }
 
     // De retour à l'exercice : tous ses prérequis sont acquis.
