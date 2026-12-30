@@ -107,6 +107,17 @@
       border-top: 6px solid var(--violet-moyen);
     }
     .chiffre { font-size: 28px; font-weight: 800; color: var(--violet); }
+    .fenetreEtape { position: fixed; inset: 0; z-index: 900; background: rgba(29, 20, 60, 0.55); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 4vh 12px; }
+    .fenetreEtape[hidden] { display: none; }
+    .carteEtape { background: #fffdf8; border-radius: 18px; max-width: 760px; width: 100%; padding: 18px 22px 22px; box-shadow: 0 18px 50px rgba(0,0,0,0.35); border-top: 8px solid var(--couleurEtape, #6b4fa0); animation: entrer 0.35s ease-out; }
+    .carteEtape.change { animation: pop 0.4s ease-out; }
+    .carteEtape h2 { margin: 6px 0 2px; color: var(--couleurEtape, #6b4fa0); }
+    .carteEtape .diagnostic { margin-top: 8px; }
+    .filEtapes { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 8px; flex-wrap: wrap; }
+    .filEtapes li { flex: 1; min-width: 110px; text-align: center; font-size: 0.85rem; padding: 6px 4px; border-radius: 999px; background: #eee9f5; color: #8a80a0; }
+    .filEtapes li.faite { background: #d8f0dc; color: #2d6a3e; }
+    .filEtapes li.active { background: var(--couleurEtape, #6b4fa0); color: #fff; font-weight: bold; transform: scale(1.04); }
+    #boutonFinEtape { margin-top: 10px; font-size: 1.05rem; }
     .diagnostic {
       background-color: var(--violet-clair);
       border-left: 6px solid var(--violet-moyen);
@@ -517,8 +528,14 @@
         </div>
         <div id="zoneDiagnostic"></div>
         <button class="secondaire" id="boutonChercher" onclick="lancerRecherche()" style="display: none;">🔎 Trouver d'où vient mon erreur</button>
+        <div id="fenetreEtape" class="fenetreEtape" hidden role="dialog" aria-modal="true" aria-labelledby="titreEtape">
+        <div class="carteEtape">
+          <ol class="filEtapes" id="filEtapes">
+            <li data-e="1">🔎 Chercher</li><li data-e="2">💡 Apprendre</li><li data-e="3">⬆️ Remonter</li><li data-e="4">✅ Vérifier</li>
+          </ol>
+          <h2 id="titreEtape"></h2>
+          <p id="sousTitreEtape" class="aide"></p>
         <div id="zoneRecherche" class="diagnostic" style="display: none;">
-          <p><strong>🔎 Cherchons ensemble d'où vient l'erreur</strong></p>
           <p id="rechercheProgression" class="aide"></p>
           <p id="rechercheQuestion" class="enonce"></p>
           <input id="rechercheReponse" placeholder="Ta réponse">
@@ -526,6 +543,9 @@
           <button class="secondaire" onclick="validerRecherche(true)">Je ne sais pas</button>
           <div id="clavierRecherche" class="clavier" data-champ="rechercheReponse" aria-label="Symboles mathématiques"></div>
           <p id="rechercheMessage"></p>
+        </div>
+          <button type="button" id="boutonFinEtape" onclick="fermerFenetreEtape()" hidden></button>
+        </div>
         </div>
         <p id="zoneIndice"></p>
         <p id="essais">Essais : 0</p>
@@ -1101,7 +1121,6 @@
       // La tuile « Constructions » n'apparaît que pour les chapitres qui en ont.
       let aDesConstructions = Constructions.existe(classeActuelle(), chapitreActuel());
       document.getElementById("btnModeConstructions").style.display = aDesConstructions ? "" : "none";
-      document.getElementById("btnModeExercices").style.display = Gen.aExercices(chapitreActuel()) ? "" : "none";
       document.getElementById("titreMenu").textContent = classeActuelle() + " · " + chapitreActuel() + " : que veux-tu faire ?";
       fermerRecherche();
       afficherMaitrise();
@@ -1481,19 +1500,41 @@
     // Mode « Exercices » : une série d'exercices en plusieurs questions.
     function nouvelleSerie() {
       let chapitre = chapitreActuel();
-      if (!Gen.aExercices(chapitre)) {
-        afficherVide("Les exercices de ce chapitre seront bientôt disponibles.");
-        return;
-      }
       serie = { exercices: [], num: 0, partie: -1, justes: 0, total: 0 };
-      for (let i = 0; i < Number(reglages.exercicesParSerie || 3); i++) {
-        let e = Gen.exercice(chapitre);
-        if (e) {
-          serie.exercices.push(e);
+      let combien = Number(reglages.exercicesParSerie || 3);
+      if (Gen.aExercices(chapitre)) {
+        for (let i = 0; i < combien; i++) {
+          let e = Gen.exercice(chapitre);
+          if (e) {
+            serie.exercices.push(e);
+          }
         }
+      } else {
+        serie.exercices = exercicesDuCahier(classeActuelle(), chapitre, combien);
+      }
+      if (serie.exercices.length === 0) {
+        afficherVide("Ce chapitre n'a pas encore d'exercices.");
+        return;
       }
       montrer("bilanSerie", false);
       partieSuivante();
+    }
+
+    // Chapitres sans exercices fabriqués : on compose des exercices de 3 questions
+    // (a, b, c) avec les questions du chapitre, les plus difficiles d'abord.
+    function exercicesDuCahier(classe, chapitre, combien) {
+      let liste = melanger(questionsFixes(classe, chapitre));
+      let difficiles = liste.filter(function (q) { return (q.niveau || 1) >= 2; });
+      let faciles = liste.filter(function (q) { return (q.niveau || 1) < 2; });
+      liste = difficiles.concat(faciles);
+      let exercices = [];
+      for (let i = 0; i < combien && liste.length >= 3 * (i + 1); i++) {
+        let parties = liste.slice(3 * i, 3 * i + 3).map(function (q, k) {
+          return Object.assign({}, q, { partie: "abc"[k] });
+        });
+        exercices.push({ titre: chapitre + " – exercice " + (i + 1), parties: parties });
+      }
+      return exercices;
     }
 
     function partieSuivante() {
@@ -2001,6 +2042,7 @@
       document.getElementById("zoneRecherche").style.display = "block";
       montrerBoutonsRecherche(true);
       document.getElementById("rechercheMessage").textContent = "";
+      ouvrirFenetreEtape();
       // Le message « Ta réponse n'est pas juste… » ne reste pas affiché pendant la recherche.
       document.getElementById("message").textContent = "";
       etapeSuivante();
@@ -2008,6 +2050,7 @@
 
     function fermerRecherche() {
       recherche = null;
+      fermerFenetreEtape();
       document.getElementById("zoneRecherche").style.display = "none";
       document.getElementById("boutonChercher").style.display = "none";
     }
@@ -2108,6 +2151,7 @@
       recherche.q = q;
       recherche.posees = recherche.posees + 1;
       document.getElementById("rechercheProgression").textContent = "Question " + recherche.posees + " · " + titre;
+      majEtape();
       document.getElementById("rechercheQuestion").textContent = q.enonce;
       let champ = document.getElementById("rechercheReponse");
       champ.value = "";
@@ -2230,6 +2274,77 @@
       poserRecherche("Encore une sur : " + NOTIONS[cle].nom);
     }
 
+    // ---------- Une fenêtre pour chaque étape du parcours ----------
+    // 1 Chercher (on vérifie les prérequis), 2 Apprendre (notion bloquante),
+    // 3 Remonter (vers l'exercice), 4 Vérifier (« Testons ta compréhension »).
+    const ETAPES = {
+      test: { n: 1, titre: "🔎 Cherchons d'où vient l'erreur", sous: "On vérifie tes bases, une notion à la fois. Réponds sans te presser.", couleur: "#6b4fa0" },
+      aide: { n: 2, titre: "💡 J'ai trouvé ce qui te bloque", sous: "Lis bien le rappel, puis réponds. Tu as trois essais.", couleur: "#d9822b" },
+      depart: { n: 3, titre: "⬆️ On remonte vers ton exercice", sous: "Ta base est réparée : on revient pas à pas vers l'exercice.", couleur: "#2a7ab8" },
+      verif: { n: 4, titre: "✅ Testons ta compréhension", sous: NB_VERIFICATIONS_TEXTE(), couleur: "#2d8a4e" }
+    };
+    function NB_VERIFICATIONS_TEXTE() { return "Deux questions du même type que ton exercice, avec d'autres nombres. Réussis les deux pour valider la notion."; }
+    let etapeAffichee = null;
+    // La fenêtre d'étape couvre tout l'écran : elle est rattachée directement à la page.
+    document.body.appendChild(document.getElementById("fenetreEtape"));
+
+    function ouvrirFenetreEtape() {
+      document.getElementById("fenetreEtape").hidden = false;
+      document.getElementById("boutonFinEtape").hidden = true;
+      etapeAffichee = null;
+    }
+
+    function fermerFenetreEtape() {
+      document.getElementById("fenetreEtape").hidden = true;
+      etapeAffichee = null;
+      let champ = document.getElementById("reponse");
+      if (champ && !champ.disabled) champ.focus();
+    }
+
+    function dessinerEtape(n, titre, sous, couleur) {
+      let carte = document.querySelector("#fenetreEtape .carteEtape");
+      carte.style.setProperty("--couleurEtape", couleur);
+      document.getElementById("titreEtape").textContent = titre;
+      document.getElementById("sousTitreEtape").textContent = sous;
+      document.querySelectorAll("#filEtapes li").forEach(function (li) {
+        let e = Number(li.dataset.e);
+        li.className = e === n ? "active" : (e < n ? "faite" : "");
+      });
+      carte.classList.remove("change");
+      void carte.offsetWidth;
+      carte.classList.add("change");
+    }
+
+    // Appelé à chaque question posée : change de fenêtre quand l'étape change.
+    function majEtape() {
+      if (!recherche) return;
+      let e = ETAPES[recherche.etat];
+      if (!e) return;
+      document.getElementById("fenetreEtape").hidden = false;
+      document.getElementById("boutonFinEtape").hidden = true;
+      let cle = recherche.etat + "|" + recherche.cle;
+      if (etapeAffichee === cle) return;
+      etapeAffichee = cle;
+      let titre = e.titre;
+      if (recherche.etat === "aide") {
+        titre = recherche.cle === recherche.bloquante ?
+          "💡 J'ai trouvé ce qui te bloque : " + NOTIONS[recherche.cle].nom :
+          "💡 On revoit aussi : " + NOTIONS[recherche.cle].nom;
+      }
+      dessinerEtape(e.n, titre, e.sous, e.couleur);
+    }
+
+    // Fin d'un passage : la fenêtre montre le résultat et un bouton pour continuer.
+    function finEtape(n, titre, sous, bouton, couleur) {
+      document.getElementById("fenetreEtape").hidden = false;
+      dessinerEtape(n, titre, sous, couleur);
+      etapeAffichee = "fin";
+      let b = document.getElementById("boutonFinEtape");
+      b.textContent = bouton;
+      b.hidden = false;
+      b.focus();
+    }
+
     // ---------- Vérification : 2 questions du même type que l'exercice ----------
     // Quand l'élève réussit l'exercice après la recherche, on s'assure qu'il a
     // compris : 2 questions du même type (d'autres nombres). La notion n'est
@@ -2243,7 +2358,8 @@
       recherche.verifJustes = 0;
       document.getElementById("zoneRecherche").style.display = "block";
       montrerBoutonsRecherche(true);
-      document.getElementById("rechercheMessage").textContent = "✅ Bravo ! Pour être sûr que tu as compris, voici " + NB_VERIFICATIONS + " questions du même type.";
+      document.getElementById("rechercheMessage").textContent = "";
+      ouvrirFenetreEtape();
       poserVerification();
     }
 
@@ -2264,7 +2380,8 @@
         q.niveau = exercice.niveau || 1;
         recherche.q = q;
         recherche.posees = recherche.posees + 1;
-        document.getElementById("rechercheProgression").textContent = "Vérification " + (recherche.verifFaites + 1) + " sur " + NB_VERIFICATIONS + " · " + NOTIONS[cle].nom;
+        document.getElementById("rechercheProgression").textContent = "Question " + (recherche.verifFaites + 1) + " sur " + NB_VERIFICATIONS + " · " + NOTIONS[cle].nom;
+        majEtape();
         document.getElementById("rechercheQuestion").textContent = q.enonce;
         let champ = document.getElementById("rechercheReponse");
         champ.value = "";
@@ -2285,10 +2402,12 @@
         toast("🏅 Compris : " + NOTIONS[cle].nom);
         confettis();
         enregistrerLacune(cle, recherche.chemin.slice(), "validee");
+        finEtape(4, "🏅 Compris !", "Ta compréhension est validée.", "Continuer", "#2d8a4e");
       } else {
         document.getElementById("rechercheQuestion").textContent = "« " + NOTIONS[cle].nom + " » n'est pas encore tout à fait solide.";
         document.getElementById("rechercheMessage").textContent = "📏 Rappel : " + NOTIONS[cle].rappel + " Relis-le, puis entraîne-toi sur d'autres questions de ce chapitre.";
         enregistrerLacune(cle, recherche.chemin.slice(), "a_revoir");
+        finEtape(4, "📏 Encore un peu d'entraînement", "La notion n'est pas encore validée.", "Continuer", "#c46a1c");
       }
     }
 
@@ -2312,6 +2431,7 @@
       document.getElementById("message").textContent = "🔁 À toi : écris ta nouvelle réponse.";
       document.getElementById("message").style.color = "";
       rouvrirExercice();
+      finEtape(3, "🔁 Reprends ton exercice", "Tu es remonté(e) jusqu'à l'exercice. Après l'avoir réussi, on testera ta compréhension.", "Reprendre l'exercice", "#2a7ab8");
     }
 
     function rouvrirExercice() {
@@ -2330,6 +2450,7 @@
       document.getElementById("rechercheMessage").textContent = "📏 Rappel : " + NOTIONS[cle].rappel + " Demande à ton enseignant de revoir cette notion avec toi avant de reprendre l'exercice.";
       rouvrirExercice();
       enregistrerLacune(cle, recherche.chemin.slice(), "enseignant");
+      finEtape(2, "🧑‍🏫 Ton enseignant va t'aider", "Cette notion demande une explication en classe.", "Revenir à l'exercice", "#c46a1c");
     }
 
     function enregistrerLacune(cle, chemin, type) {
